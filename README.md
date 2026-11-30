@@ -49,3 +49,7 @@ R7 accommodates the LD2450 and LD2410C combination. Builds with a different rada
 Use the [desktop USB installer](https://djlsbusa.com/smart-home/ceilingsense-duo/install/) to choose the sensor configuration and connection mode, name your device and create an individual device profile. A factory flash erases the connected board. The installer checks the ESP32-C6 and the image digest before writing. Save your generated setup details privately.
 
 The [firmware source](source/) contains the Matter sketch, Bluetooth beacon, recovery sketch and packaging script. The two [factory images and SHA-256 manifest](release/firmware.json) are unprovisioned. Matter over Thread needs a Thread border router. Matter over Wi-Fi needs a 2.4 GHz network. The Bluetooth option advertises local readings for a Home Assistant Bluetooth adapter or proxy.
+
+## Home Assistant companion
+
+After pairing the sensor through Matter or BTHome, install [CeilingSense Duo for Home Assistant](https://github.com/djlsb/ceilingsense-duo-home-assistant). It links a paired device to a local setup panel and creates an editable dashboard for that sensor. The [companion releases](https://github.com/djlsb/ceilingsense-duo-home-assistant/releases) include a manual installation ZIP.
