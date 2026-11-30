@@ -16,14 +16,14 @@ Eight configurations share four print kits. Each has a populated FreeCAD assembl
 
 | Build | Ceiling opening | Guide and downloads |
 | --- | ---: | --- |
-| Standard + LD2450 + LD2410C | 52 mm | [Open guide](hardware/housing/models/ld2450/build.md) |
-| Standard + LD2460 + LD2410C | 88 mm | [Open guide](hardware/housing/models/ld2460/build.md) |
-| Closet PIR | 76 mm | [Open guide](hardware/housing/models/closet-pir/build.md) |
-| Closet PIR + LD2410C | 76 mm | [Open guide](hardware/housing/models/closet-pir-2410c/build.md) |
-| Closet PIR + LD2450 | 76 mm | [Open guide](hardware/housing/models/closet-pir-2450/build.md) |
-| Closet PIR + LD2460 | 88 mm | [Open guide](hardware/housing/models/closet-pir-2460/build.md) |
-| Closet PIR + LD2450 + LD2410C | 76 mm | [Open guide](hardware/housing/models/closet-pir-2450-2410c/build.md) |
-| Closet PIR + LD2460 + LD2410C | 88 mm | [Open guide](hardware/housing/models/closet-pir-2460-2410c/build.md) |
+| Standard + LD2450 + LD2410C | 52 mm | [Open guide](hardware/housing/models/ld2450/build.md) · [CAD rendering](docs/images/variant-ld2450.webp) |
+| Standard + LD2460 + LD2410C | 88 mm | [Open guide](hardware/housing/models/ld2460/build.md) · [CAD rendering](docs/images/variant-ld2460.webp) |
+| Closet PIR | 76 mm | [Open guide](hardware/housing/models/closet-pir/build.md) · [CAD rendering](docs/images/variant-closet-pir.webp) |
+| Closet PIR + LD2410C | 76 mm | [Open guide](hardware/housing/models/closet-pir-2410c/build.md) · [CAD rendering](docs/images/variant-closet-pir-2410c.webp) |
+| Closet PIR + LD2450 | 76 mm | [Open guide](hardware/housing/models/closet-pir-2450/build.md) · [CAD rendering](docs/images/variant-closet-pir-2450.webp) |
+| Closet PIR + LD2460 | 88 mm | [Open guide](hardware/housing/models/closet-pir-2460/build.md) · [CAD rendering](docs/images/variant-closet-pir-2460.webp) |
+| Closet PIR + LD2450 + LD2410C | 76 mm | [Open guide](hardware/housing/models/closet-pir-2450-2410c/build.md) · [CAD rendering](docs/images/variant-closet-pir-2450-2410c.webp) |
+| Closet PIR + LD2460 + LD2410C | 88 mm | [Open guide](hardware/housing/models/closet-pir-2460-2410c/build.md) · [CAD rendering](docs/images/variant-closet-pir-2460-2410c.webp) |
 
 Start with the coupons before cutting a ceiling. Dimensions and clip clearances were checked in CAD. Twenty plates sliced successfully. Printed fit and in-room performance still need first-article testing. [Assembly sequence](hardware/housing/ASSEMBLY.md) · [Validation results](hardware/housing/STATUS.md) · [Parametric CAD source](hardware/housing/cad/)
 
