@@ -2,7 +2,7 @@
 
 ![CAD assembly views](assembly.png)
 
-**88 mm round cutout.** Trim Ø98.8 mm. Sleeve Ø87.1 mm. Modeled 12–32 mm drywall clamp range. Reserve 60.14 mm from the finished ceiling to the rear fork, or 81.9 mm to the back of the modeled USB plug, plus cable bend space. The trim is 3.1 mm proud. The room side has climate vents and a flush light inlet.
+**88 mm round cutout.** Trim Ø98.8 mm. Sleeve Ø87.1 mm. Modeled 12–32 mm drywall clamp range. Reserve 57.9 mm from the finished ceiling to the integral roof, or 81.2 mm to the back of the modeled USB plug, plus cable bend space. The trim is 3.1 mm proud. The room side has climate vents and a flush light inlet.
 
 [Five-plate print project](../ld2460/ld2460.3mf) · [STL set and coupons](../ld2460/ld2460-stl.zip) · [Aligned two-material assembly](../ld2460/ld2460-aligned.3mf) · [Editable assembly](ld2460.FCStd) · [Assembly sequence and fit checks](../../ASSEMBLY.md) · [Hardware configuration](https://djlsbusa.com/smart-home/ceilingsense-duo/install/?radar=ld2460&pir=0&still=1)
 
@@ -20,6 +20,8 @@ Use a common ground and insulated low-profile joints. Budget 5 ground connection
 
 ## Fixings
 
-- 4 × M3 × 30 mm 90° flat-head screws
-- 4 × M3 hex nuts (5.5 mm AF)
-- 2 × M2.5 × 8 mm pan-head screws
+- 2 × M3 × 40 mm fully threaded 90° countersunk screws, nominal 6 mm head
+- 2 × M3 DIN 985 nylon-insert locknuts
+- 2 × M3 DIN 562 thin square nuts, 5.5 × 5.5 × 1.8 mm
+
+[Complete hardware and consumables list](../../HARDWARE.md)

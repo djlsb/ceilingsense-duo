@@ -42,9 +42,9 @@ LAND_Z = 56.0
 USB_ROOF = LAND_Z + 5.0
 XIAO_W, XIAO_L, XIAO_T = 17.78, 20.955, 1.6
 SHELL_W, SHELL_H, SHELL_L, NOSE = 8.9, 3.2, 7.3, 1.543
-PCB_NOSE = USB_ROOF - 0.55
+PCB_NOSE = USB_ROOF - 1.25
 HEEL = PCB_NOSE - XIAO_L
-PLUG_W, PLUG_H, PLUG_L, CORD_D = 13.0, 8.0, 23.0, 4.5
+PLUG_W, USB_PLUG_H, PLUG_L, CORD_D = 13.0, 8.0, 23.0, 4.5
 
 def box(x,y,z,w,d,h):
     return Part.makeBox(w,d,h,V(x,y,z))
@@ -73,6 +73,19 @@ def cut(s,tools):
     return s.cut(Part.makeCompound(tools)).removeSplitter()
 def side_bore(x,y,z,r,length,axis):
     return Part.makeCylinder(r,length,V(x,y,z),V(*axis))
+# LD2450 side-entry service layout, millimetres. The flexible wire bundle
+# turns toward the cavity at the plug exit. All overhangs include the wires.
+PLUG_END_X = 24.55
+PLUG_WIDTH = 8.8
+PLUG_CY = -2.89
+PLUG_Z = 7.15
+PLUG_H = 4.5
+PLUG_STROKE = 12.0
+LATCH_ANGLE = 26.0
+USE_SIDE_SOCKET = VARIANT == "ld2450"
+def front_angle(sign):
+    return LATCH_ANGLE if sign>0 and USE_SIDE_SOCKET else (0 if sign>0 else 180)
+
 def clamp_coords(s):
     return rotate(s,CLAMP_ANGLE)
 
@@ -96,24 +109,60 @@ nose=nose.fuse(cyl(0,0,11.94,25.55+EXTRA,CLAMP_RISE+.03).cut(
 outer=cyl(0,0,11.9,25.55+EXTRA,2.35)
 inner=profile(24.45+EXTRA,17.45+EXTRA,12.1,2.3)
 step=outer.cut(cyl(0,0,11.8,24.45+EXTRA,.3)).cut(inner)
-for s in (-1,1):
-    for x in (-4.3,4.3):
-        y=s*(22.15+EXTRA)
-        step=step.cut(cyl(x,y,12,1.7,3)).cut(Part.makeCone(3.2,1.7,1.5,V(x,y,12.099)))
+for sign in (-1,1):
+    x,y=sign*-2.7,sign*(21.95+EXTRA)
+    step=step.cut(cyl(x,y,12,1.75,3)).cut(Part.makeCone(3.20,1.70,1.5,V(x,y,12.099)))
 step=translate(step,z=CLAMP_RISE)
 tube=profile(25.1+EXTRA,18.65+EXTRA,14.2+CLAMP_RISE,USB_ROOF-14.2-CLAMP_RISE).cut(profile(23.9+EXTRA,17.45+EXTRA,14.1+CLAMP_RISE,USB_ROOF))
-# Two inward screw lands at the open back. The lid enters from the room and
-# seats against their undersides; bosses overlap the wall in the bore flats.
-if EXTRA:
-    # Same cassette opening and fasteners across all builds.
-    adapter=profile(25.1+EXTRA,18.65+EXTRA,LAND_Z,5).cut(profile(23.9,17.45,LAND_Z-.1,5.2))
-    tube=tube.fuse(adapter)
-land_y=14.5
-for s in (-1,1):
-    land=cyl(0,s*land_y,LAND_Z,3.4,5).fuse(box(-3.4,14.95 if s>0 else -18.4,LAND_Z,6.8,3.45,5))
-    tube=tube.fuse(land).cut(cyl(0,s*land_y,LAND_Z-.1,1.1,5.3))
+# The room-side screw rotates and translates a pre-fitted old-work clamp.
+# Its head bears on the front seat; the locknut above the rear bearing keeps
+# the screw axially captive on release. Viewed from the room, CW deploys.
+DOG_X, DOG_Y = -2.7, 21.95+EXTRA
+HEAD_Z = 12.1+CLAMP_RISE
+SCREW_LENGTH = 40.0
+BEARING_Z = HEAD_Z+SCREW_LENGTH-4.5-0.5-2.6
+DOG_H = 5.4
+PARK_Z = BEARING_Z-DOG_H-.20
+def dog_pose(s,angle,z,side=0):
+    return clamp_coords(rotate(translate(rotate(s,angle),DOG_X,DOG_Y,z),side))
+
+outline=[(-3.30,0),(-3.30,2.5),(-2.50,3.15),(4.7,3.15),(11.4,1.65),
+         (13.2,.35),(13.2,-2.0),(12.2,-3.30),(0,-3.30),(0,0)]
+poly=Part.makePolygon([V(x,y,0) for x,y in outline+[outline[0]]])
+dog=Part.Face(poly).extrude(V(0,0,DOG_H)).fuse(cyl(0,0,0,3.30,DOG_H))
+# A real square steel nut supplies the axial thread. The shaft is clearance fit.
+dog=dog.fuse(box(-3.25,-3.25,0,6.5,6.5,DOG_H))
+nut_pocket=box(-2.86,-2.86,1.65,5.72,5.72,2.02)
+nut_entry=box(-2.86,-5,1.65,5.72,5,2.02)
+dog=cut(dog,[cyl(0,0,-.1,1.65,DOG_H+.2),nut_pocket,nut_entry])
+dog=dog.fuse(box(-5.0,-.80,.15,2.4,1.60,1.35)).removeSplitter()
+
+bearing=hull_strip(DOG_X,DOG_Y-4.25,DOG_X,DOG_Y,3.15,BEARING_Z,2.6)
+bearing=bearing.cut(cyl(DOG_X,DOG_Y,BEARING_Z-.1,1.72,2.8))
+# Keyed guide: the heel tongue can turn only in the upper curved pocket.
+# Below that pocket a vertical slot captures the deployed tongue on both sides.
+guide_land=box(DOG_X-2.1,DOG_Y-5.8,PARK_Z-.08,4.2,3.1,1.8)
+tube=combine([tube,guide_land,rotate(guide_land,180)])
+turn_pocket=cyl(DOG_X,DOG_Y,PARK_Z-.10,4.65,DOG_H+.4)
+turn_keys=[]
+for angle in range(0,91,2):
+    clearance=box(-5.12,-.94,.06,2.7,1.88,1.90)
+    turn_keys.append(translate(rotate(clearance,angle),DOG_X,DOG_Y,PARK_Z))
+guide=box(DOG_X-.94,DOG_Y-5.12,CEILING+WALL_MIN,1.88,2.7,PARK_Z+1.96-CEILING-WALL_MIN)
+relief=combine([turn_pocket,guide,*turn_keys])
+tube=cut(tube,[relief,rotate(relief,180)])
+tube=combine([tube,bearing,rotate(bearing,180)])
 sleeve=combine([nose,clamp_coords(step.fuse(tube))])
 sleeve=cut(sleeve,[box(x,-2.9,1.09,3.0,5.8,1.0) for x in (27.9+EXTRA,-30.9-EXTRA)])
+if USE_SIDE_SOCKET:
+    # An extra latch window preserves the former window and the new wall mount.
+    slot=rotate(box(22+EXTRA,-3.05,8.50,4,6.10,3.02),LATCH_ANGLE)
+    pick=rotate(box(27.9+EXTRA,-2.9,1.09,3.0,5.8,1.0),LATCH_ANGLE)
+    # Relieve the bore and inner flange down to the entry. The continuous
+    # outer flange covers the cutout. Allow .30 mm on the wide plug envelope.
+    socket_relief=box(19.,PLUG_CY-PLUG_WIDTH/2-.30,1.0,
+                      PLUG_END_X+.30-19.,PLUG_WIDTH+.60,13.0)
+    sleeve=cut(sleeve,[slot,pick,socket_relief])
 # Opposing small pry entries on the skirt, directly beneath the snap beams.
 nose_skin=Part.makeCone(30.7+EXTRA,31.4+EXTRA,FACE_SKIN)
 skirt=cyl(0,0,FACE_SKIN-.05,31.4+EXTRA,CEILING-FACE_SKIN+.05).cut(cyl(0,0,FACE_SKIN-.1,30.55+EXTRA,3))
@@ -155,7 +204,7 @@ for sign in (-1,1):
     beam=prism_xz([(21.88,1.02),(24.25,1.02),(24.25,8.81),(24.80,9.52),
                    (24.25,10.79),(24.25,11.35),(22.55,11.35),(22.55,2.72),
                    (22.49,2.32),(22.34,1.84),(22.14,1.48)],5.20)
-    beam=rotate(translate(beam,x=EXTRA),0 if sign>0 else 180)
+    beam=rotate(translate(beam,x=EXTRA),front_angle(sign))
     trim_beams.append((sign,beam))
     face_parts.append(beam)
 
@@ -176,6 +225,7 @@ tracker=('2460',49.5,32.0,0.,-5.5) if LARGE_RADAR else ('2450',44.,15.,0.,-2.89)
 still_y=20.7 if LARGE_RADAR else 13.55
 RADARS=[tracker,('2410C',22.,16.,0.,still_y)]
 tracker_mounts=[]
+connector_stations=[]
 for name,w,d,cx,cy in RADARS:
     keep('PCB_'+name,box(cx-w/2,cy-d/2,RF_Z,w,d,PCB_T))
     keep('Room_aperture_'+name,box(cx-w/2+.8,cy-d/2+.8,FACE_SKIN,w-1.6,d-1.6,RF_Z-FACE_SKIN))
@@ -193,12 +243,17 @@ for name,w,d,cx,cy in RADARS:
             radar_clips.append((name,shape,x,y,angle))
             station_parts=[place_edge(foot,x,y,angle),shape]
             face_parts.extend(station_parts)
+            if USE_SIDE_SOCKET and name=="2450" and x>0:
+                connector_stations.extend(station_parts)
             if name=="2460":tracker_mounts.extend(station_parts)
         if name!='2410C':
             stop=prism_xz([(-.67,1.02),(1.88,1.02),(1.88,3.3),(1.64,RF_Z+.9),
                            (.22,RF_Z+.9),(.22,RF_Z),(-.67,RF_Z)],3.5)
-            end_wall=place_edge(stop,side*w/2,cy-1.65,0 if side>0 else 180).common(cyl(0,0,1.0,24.22+EXTRA,RF_Z+.1))
+            stop_y=cy+5.55 if USE_SIDE_SOCKET and name=="2450" and side>0 else cy-1.65
+            end_wall=place_edge(stop,side*w/2,stop_y,0 if side>0 else 180).common(cyl(0,0,1.0,24.22+EXTRA,RF_Z+.1))
             face_parts.append(end_wall)
+            if USE_SIDE_SOCKET and name=="2450" and side>0:
+                connector_stations.append(end_wall)
             if name=="2460":tracker_mounts.append(end_wall)
         else:
             # A broad common shelf supports both adjacent PCB edges. Only its
@@ -212,7 +267,11 @@ for name,w,d,cx,cy in RADARS:
                                (.20,RF_Z+.9),(.20,RF_Z),(-.66,RF_Z)],5.0)
                 face_parts.append(place_edge(stop,2.0,cy+d/2,90))
 # Active harness on +X end, returns inboard; opposite connector left bare.
-if not LARGE_RADAR:
+if USE_SIDE_SOCKET:
+    keep('LD2450_mated_end',box(15.8,PLUG_CY-PLUG_WIDTH/2,PLUG_Z,PLUG_END_X-15.8,PLUG_WIDTH,PLUG_H))
+    keep('LD2450_inward_leads',box(9.0,PLUG_CY-2.25,PLUG_Z+PLUG_H,PLUG_END_X-9.,4.5,1.3))
+    keep('LD2450_other_header',box(-21.6,-7.34,RF_Z+1.6,4.8,8.8,5.0))
+elif not LARGE_RADAR:
     keep('LD2450_mated_end',box(15.8,-7.34,RF_Z+1.6,5.7,8.6,5.4))
     keep('LD2450_inward_leads',box(9.0,-6.64,RF_Z+7.0,12.3,4.5,3.5))
     keep('LD2450_other_header',box(-21.6,-7.34,RF_Z+1.6,4.8,8.8,5.0))
@@ -345,6 +404,8 @@ keep('GY302_die',lux(box(-1.55,DIE_OFFSET-1,LUX_Z-.85,3.1,2,.85)))
 keep('GY302_header',lux(box(-6,-LUX_L/2+.25,LUX_Z+1.6,12,2.75,6.5)))
 # Skirt scallops only at the ceiling edge; the visible disk stays continuous.
 pry=[box(x,-2.8,2.0,2.25,5.6,1.3) for x in (30.0+EXTRA,-32.25-EXTRA)]
+if USE_SIDE_SOCKET:
+    pry[0]=rotate(pry[0],LATCH_ANGLE)
 face=cut(combine(face_parts),vents+pry+optical_cuts)
 # Adafruit 4871 HC-SR312 / AM312. Keep the OEM Fresnel lens and holder.
 # Drawing lists 10 x 8 PCB; Adafruit lists 13.8 diameter. Crown profile,
@@ -387,63 +448,71 @@ if PIR:
     coupon_plate=coupon_plate.fuse(cyl(px,py,0,9.4,FACE_SKIN))
     pir_coupon=cut(coupon_plate.fuse(seat),[lens_cut]+pilots)
     keep('Ground_splice_space',box(-12,-6,30.1,24,12,6))
-# Bulkhead: use the same clipped profile, undersize so it retracts through
-# both clamp seats. The XIAO nose rests in a shallow blind PCB shoulder;
-# only the metal receptacle projects through the panel to the exterior.
+# XIAO locates USB-first, then snaps toward the wall on carrier-style tabs.
+# In this local frame X is across the board, +Y faces the barrel flat and
+# +Z points to the ceiling cavity. The short tabs project from the wall.
 top=USB_ROOF
-def notch(s,r,z,h):
-    return cyl(0,s*land_y,z,r,h).fuse(box(-r,land_y if s>0 else -30,z,2*r,15,h))
-# The two fixing ears are recessed; the centre panel is flush with the sleeve end.
-base=profile(23.48,17.0,top-2.6,2.6)
+board_y=8.0+EXTRA
+inner_flat=17.45+EXTRA
+usb_floor=top-.70
+roof=profile(25.1+EXTRA,18.65+EXTRA,top-2.2,2.2)
+# Recess inside the roof clears the PCB, solder and both nose switches.
+roof=roof.cut(box(-10.1,board_y-5.0,top-2.3,20.2,11.7,1.60))
+usb_hole=box(-SHELL_W/2-.45,board_y+XIAO_T-.28,top-3.0,SHELL_W+.90,SHELL_H+.56,4.0)
+roof=roof.cut(usb_hole)
+nose_pocket=box(-XIAO_W/2-.32,board_y-.30,top-3.,XIAO_W+.64,XIAO_T+.6,2.)
+# Only the cut FR4 nose edge beside the USB shell bears against the end stops.
 for sign in (-1,1):
-    base=base.cut(notch(sign,3.85,top-2.8,3.1))
-    tab=profile(23.48,17.0,LAND_Z-2.6,2.6).common(notch(sign,5.2,LAND_Z-2.7,2.8))
-    web=profile(23.48,17.0,LAND_Z-.05,5.05).common(notch(sign,5.2,LAND_Z-.1,5.2))
-    web=web.cut(notch(sign,3.85,LAND_Z-.1,5.2))
-    base=base.fuse(tab).fuse(web).cut(cyl(0,sign*land_y,LAND_Z-3,1.4,4))
-cap=base.removeSplitter()
-usb_hole=box(-SHELL_W/2-.45,XIAO_T-.22,top-3.2,SHELL_W+.9,SHELL_H+.67,4.0)
-nose_pocket=box(-XIAO_W/2-.28,-.25,top-3,XIAO_W+.56,XIAO_T+.50,PCB_NOSE+.14-(top-3))
-cap=cut(cap,[usb_hole,nose_pocket])
-forkx=11.9
-for x in (-forkx,forkx):
-    cap=cap.cut(box(x-2.85,-4.55,top-3,5.70,3.20,4))
-# The heel fork slides on from the non-USB end. Only the PCB's ends are
-# captured; the two castellated rows remain open to the wiring harness.
-pieces=[box(-forkx-2.35,-1.0,HEEL-2.35,2*forkx+4.7,4.3,2.18),
-        box(-6,-1.02,HEEL-2.3,12,.84,3.65),box(-6,XIAO_T+.22,HEEL-2.3,12,1.0,3.65)]
-for s in (-1,1):
-    x=s*forkx
-    pieces.append(box(x-2.35,-1.0,HEEL-2.35,4.7,4.3,top-2.6-(HEEL-2.35)))
-fork=combine(pieces)
-fork_hooks=[]
-for x in (-forkx,forkx):
-    # Tabs extend through the panel. Push them toward the socket for removal.
-    root=box(x-2.52,-4.22,top-16.20,5.04,4.55,2.05)
-    profile_pts=[(2.10,top-15.55),(4.22,top-15.55),(4.22,top+.24),
-                 (5.08,top+.24),(5.08,top+.70),(4.18,top+2.24),(2.50,top+2.24),(2.50,top-12.70),(2.40,top-13.27),(2.18,top-13.85)]
-    tab=place_edge(prism_xz(profile_pts,5.04),x,0,-90)
-    fork_hooks.append(clamp_coords(tab))
-    fork=combine([fork,root,tab])
-
-keep('XIAO_PCB',box(-XIAO_W/2,0,HEEL,XIAO_W,XIAO_T,XIAO_L))
-keep('XIAO_USB_C_shell',box(-SHELL_W/2,XIAO_T,PCB_NOSE+NOSE-SHELL_L,SHELL_W,SHELL_H,SHELL_L))
-keep('XIAO_radio_and_parts',box(-7.1,1.6,HEEL+1.7,14.2,3.65,12.1))
-for s in (-1,1):
-    keep('XIAO_wire_row_'+('L' if s<0 else 'R'),box(s*7.62-1.28,-7.1,HEEL+2,2.56,7.1,16.9))
-plug_y=XIAO_T+SHELL_H/2
-keep('External_plug_overmold',box(-PLUG_W/2,plug_y-PLUG_H/2,PCB_NOSE+NOSE,PLUG_W,PLUG_H,PLUG_L))
+    roof=roof.fuse(box(sign*5.35-.42,board_y+.15,PCB_NOSE+.12,.84,XIAO_T-.30,top-PCB_NOSE-.12))
+mount_roots=[]
+wall_springs=[]
+# Reuse the carrier's cantilever-hook section, pointing from wall into cavity.
+# X remains across the PCB; the original section height becomes -Y.
+def on_wall(shape):
+    return translate(rotate(shape,90,V(1,0,0)),y=inner_flat)
+seat_depth=inner_flat-(board_y+XIAO_T)
+for x in (-6.2,6.2):
+    local=place_edge(edge_clip(0,seat_depth,3.4),x,HEEL,270)
+    wall_springs.append(on_wall(local))
+# Short-edge pads keep headers and the populated board faces clear.
+for x in (-6.8,6.3):
+    mount_roots.append(box(x,board_y+XIAO_T+.12,HEEL-.15,.5,inner_flat-board_y-XIAO_T-.02,.8))
+    mount_roots.append(box(-4.98 if x<0 else 4.60,board_y+XIAO_T+.12,PCB_NOSE-.6,.38,inner_flat-board_y-XIAO_T-.02,.6))
+# A straight recess in the inside roof lets the USB nose swing into its opening.
+roof=roof.cut(box(-10.15,board_y-4.2,PCB_NOSE-1.0,20.3,4.2,2.7))
+mount=combine([roof,*mount_roots,*wall_springs])
+sleeve=combine([sleeve,clamp_coords(mount)])
+# Gerber Edge.Cuts: 17.78 x 20.955 mm, 1.905 mm corner radii, Seeed v1.0.
+pcb=box(-XIAO_W/2,board_y,HEEL,XIAO_W,XIAO_T,XIAO_L)
+pcb=pcb.makeFillet(1.905,[e for e in pcb.Edges if e.BoundBox.YLength>1.5 and e.BoundBox.XLength<.001 and e.BoundBox.ZLength<.001])
+keep('XIAO_PCB',pcb)
+keep('XIAO_USB_C_shell',box(-SHELL_W/2,board_y+XIAO_T,PCB_NOSE+NOSE-SHELL_L,SHELL_W,SHELL_H,SHELL_L))
+# Broad component volumes, registered to vendor placement: include the rear
+# antenna, u.FL, radio, PMIC and two buttons. Bounds are assembly allowances.
+for name,x,w,z,h,height in [('Radio_and_passives',-6.1,12.2,HEEL+2.4,12.0,4.0),
+                            ('Ceramic_antenna',.35,5.65,HEEL-.05,2.48,2.2),
+                            ('UFL',-5.85,3.15,HEEL-.05,3.15,3.4),
+                            ('Boot',-7.95,2.85,PCB_NOSE-2.65,2.88,1.60),
+                            ('Reset',5.2,2.85,PCB_NOSE-2.65,2.88,1.60)]:
+    keep('XIAO_'+name,box(x,board_y+XIAO_T,z,w,height,h))
+keep('XIAO_back_parts',box(-6.05,board_y-3.3,HEEL+.85,12.1,3.3,XIAO_L-2.2))
+for sign in (-1,1):
+    keep('XIAO_wire_row_'+('L' if sign<0 else 'R'),
+         box(sign*7.62-1.28,board_y-9.0,HEEL+1.40,2.56,9.,17.9))
+plug_y=board_y+XIAO_T+SHELL_H/2
+keep('External_plug_overmold',box(-PLUG_W/2,plug_y-USB_PLUG_H/2,PCB_NOSE+NOSE,PLUG_W,USB_PLUG_H,PLUG_L))
 keep('External_USB_jacket',cyl(0,plug_y,PCB_NOSE+NOSE+PLUG_L,CORD_D/2,16))
-cap,fork=map(clamp_coords,(cap,fork))
 for name in list(env):
     if name.startswith(('XIAO_','External_')):
         env[name]=clamp_coords(env[name])
-backer=translate(seed('backer'),y=EXTRA)
+# Real wall, rear port and both snap tabs in the actual print orientation.
+coupon_shell=profile(25.1+EXTRA,18.65+EXTRA,HEEL-4.5,top-HEEL+4.5).cut(profile(23.9+EXTRA,17.45+EXTRA,HEEL-4.6,top-HEEL+5.5))
+xiao_coupon=combine([mount,coupon_shell.common(box(-12.2,inner_flat-.15,HEEL-4.6,24.4,2.2,top-HEEL+5.5))]).common(box(-12.2,board_y-5.2,HEEL-4.6,24.4,inner_flat-board_y+6.5,top-HEEL+5.5)).removeSplitter()
 # Combined first-print gauge: insertion diameter, port shoulder, lux alignment
 # and air-board thickness. Gauges share a thin crossbar to stay one piece.
 gauge=cyl(0,0,0,29.3+EXTRA,1.0).fuse(cyl(0,0,.98,25.55+EXTRA,3.22)).cut(cyl(0,0,-.1,23.9+EXTRA,5.1))
 web=box(-24.6-EXTRA,-4,0,49.2+2*EXTRA,11.2,2.6)
-web=cut(web,[translate(usb_hole,z=2.6-top),translate(nose_pocket,z=2.6-top)])
+web=cut(web,[translate(usb_hole,y=-board_y,z=2.6-top),translate(nose_pocket,y=-board_y,z=2.6-top)])
 gauge=gauge.fuse(web)
 # Three targets on the coupon match the two GY-302 holes and die projection.
 target=box(-7,-15.5,0,14,12.2,1.2)
@@ -477,9 +546,23 @@ if LARGE_RADAR:
     coupon_bits=[coupon_bits[0],*coupon_bits[3:7]]
 clip_coupon=combine(coupon_bits)
 
-parts={'Carrier':face,'Light_pipe':pipe,'Upright_control':pipe,'Optic_fixture':optic_fixture,'Lux_saddle':saddle,'Sleeve':sleeve,'Drywall_backer_x2':backer,
-       'Air_pod_lid':cover,'USB_bulkhead':cap,'XIAO_heel_fork':fork,'Fit_coupon':gauge,'Clip_coupon':clip_coupon}
+parts={'Carrier':face,'Light_pipe':pipe,'Upright_control':pipe,'Optic_fixture':optic_fixture,'Lux_saddle':saddle,'Sleeve':sleeve,'Swing_clamp_x2':dog,
+       'Air_pod_lid':cover,'XIAO_wall_coupon':xiao_coupon,'Fit_coupon':gauge,'Clip_coupon':clip_coupon}
 
+if USE_SIDE_SOCKET:
+    # Section through a production screw seat, both angle stops and rear bearing.
+    # Bench-test a single mechanism with the actual screw, nut and wing.
+    local_sleeve=rotate(sleeve,-CLAMP_ANGLE)
+    parts['Swing_wall_coupon']=local_sleeve.common(
+        box(DOG_X-4.35,DOG_Y-6.0,HEAD_Z-1.25,18.8,12.1,BEARING_Z+2.60-HEAD_Z+1.25)
+    ).removeSplitter()
+    # Cut a matched pair from the finished solids. The free end of the board
+    # overhangs this gauge. Both production-side spring stations are retained.
+    coupon_front=cut(combine([nose_skin,skirt,trim_beams[1][1],*connector_stations]),pry)
+    # Keep both complete spring feet. Omit the neighbouring air pod and still-radar seat.
+    sample=box(7.,-16.,-.1,27.7,33.,16.1)
+    parts['Connector_carrier_coupon']=coupon_front.common(sample).removeSplitter()
+    parts['Connector_sleeve_coupon']=sleeve.common(sample).removeSplitter()
 if PIR:parts.update(PIR_keeper=yoke,PIR_coupon=pir_coupon)
 if LARGE_RADAR:parts["Tracker_fit"]=tracker_fit
 
@@ -494,13 +577,15 @@ def validate():
         if not a.BoundBox.intersect(b.BoundBox): return
         shared=a.common(b).Volume
         assert abs(shared)<tol,(label,round(shared,4),a.common(b).BoundBox)
-    fixed={'Sleeve':sleeve,'Carrier':face,'Pipe':pipe,'Lux saddle':saddle,'Pod lid':cover,'Bulkhead':cap,'Fork':fork}
+    fixed={'Sleeve':sleeve,'Carrier':face,'Pipe':pipe,'Lux saddle':saddle,'Pod lid':cover}
     if PIR:fixed["Closet PIR keeper"]=yoke
     for name,p in parts.items():
         assert p.isValid() and len(p.Solids)==1,(name,len(p.Solids),p.isValid())
     all_shapes={**fixed,**env}
     for i,(name,a) in enumerate(all_shapes.items()):
         for other,b in list(all_shapes.items())[i+1:]:
+            if name.startswith('XIAO_') and other.startswith('XIAO_'):
+                continue  # Overlapping allowances belong to the same populated board.
             clear(a,b,name+' / '+other)
     # Opening a latch is modeled as lateral shear about its root. This checks
     # geometric access and positive capture; printed spring force needs a coupon.
@@ -553,6 +638,11 @@ def validate():
                 if key not in ('Carrier','Sleeve','Closet PIR keeper','Ground_splice_space'):
                     clear(driver,item,'PIR driver on lowered carrier / '+key)
             assert yoke_z-3>.72
+    if USE_SIDE_SOCKET:
+        # Mate or release with the face lowered, using the full lateral stroke.
+        travel=box(20., PLUG_CY-PLUG_WIDTH/2, PLUG_Z, PLUG_END_X-20.+PLUG_STROKE, PLUG_WIDTH, PLUG_H)
+        for n,obstacle in fixed.items():
+            if n!='Sleeve':clear(travel,obstacle,'Side-entry mating stroke / '+n)
     for ch in (('LD2460_eight_pin','LD2460_two_pin') if LARGE_RADAR else ('LD2450_mated_end','LD2450_other_header'))+('LD2410C_rear_header',):
         clear(swept_up(env[ch],32),face,ch+' insertion')
     # The saddle is loaded from above. With its tab flexed outward the fixed
@@ -584,14 +674,6 @@ def validate():
         released=bent(tab,az,0,-side*.66/(az-13.32))
         for dz in (0,.5,1.4,2.8,5.0):
             clear(translate(released,z=dz),face,'Lid tab releases')
-    fork_rigid=fork.cut(Part.makeCompound(fork_hooks))
-    catches(fork,cap,-.7,'Heel fork locked to panel')
-    catches(env['XIAO_PCB'],fork,-.55,'XIAO captured at heel')
-    for tab in fork_hooks:
-        opened=bent(tab,top-14.15,90+CLAMP_ANGLE,.83/(14.15+.24))
-        for dz in (0,-.45,-1.1,-2.2,-3.4,-4.5,-6):
-            clear(translate(opened,z=dz),cap,'Fork tab through slot')
-        clear(opened.common(slab(top-13.9,18)),fork_rigid,'Fork tab release space')
     # A pull toward -Z enters successively wider sections until the lip is
     # reached. Check the geometric envelope against each swept aperture.
     nose_ob=slab(1.101,110).cut(cyl(0,0,1.05,24.45+EXTRA,111))
@@ -600,63 +682,98 @@ def validate():
     pull={k:v for k,v in all_shapes.items() if k not in ('Sleeve','Carrier')}
     pull['Carrier above hooks']=face.common(slab(11.55,100))
     pull['Carrier except moving hooks']=face.cut(Part.makeCompound([b for _,b in trim_beams])).common(slab(1.101,100)).common(cyl(0,0,1.10,29.8+EXTRA,100))
+    if USE_SIDE_SOCKET:
+        # The entry pocket is open all the way to the underside of the flange.
+        # Only its straight, finite bore extension can be added to the pull path.
+        channel=box(19.,PLUG_CY-PLUG_WIDTH/2-.30,1.,PLUG_END_X+.30-19.,PLUG_WIDTH+.60,13.0)
+        nose_ob=nose_ob.cut(channel)
+        shelf_ob=shelf_ob.cut(channel)
+        hole_obstacle=slab(CEILING,90).cut(cyl(0,0,CEILING-.1,HOLE/2,91))
+        for cable_name in ('LD2450_mated_end','LD2450_inward_leads'):
+            clear(env[cable_name],hole_obstacle,'Drywall / '+cable_name)
     for name,v in pull.items():
         for obstacle in (nose_ob,rear_ob,shelf_ob):
             clear(obstacle,v,'Withdrawal / '+name)
     clear(sleeve.common(slab(CEILING+.001,105)),slab(CEILING,106).cut(cyl(0,0,CEILING-.1,HOLE/2,108)),'Hole passage')
-    # A single loose backer goes through flat, centred, before screws/sleeve.
-    clear(translate(backer,y=-26.7-EXTRA),slab(-.1,6).cut(cyl(0,0,-.2,HOLE/2,7)),'Loose backer insertion')
-    bearings=[]
-    for t in (WALL_MIN,14,19,25,WALL_MAX):
-        for sign in (1,-1):
-            b=clamp_coords(rotate(translate(backer,z=CEILING+t),0 if sign==1 else 180))
-            clear(b,sleeve,'Backer travel '+str(t))
-        bearings.append(backer.common(slab(.05,.1).cut(cyl(0,0,0,HOLE/2,1))).Volume/.1)
-        assert CEILING+t>=14.25+CLAMP_RISE and CEILING+t+5.2 <= 12.1+CLAMP_RISE+30-1, 'Nut engagement'
-    # Clamp tangent planes and screw axes are constant through the full interval.
-    for sign in (-1,1):
-        for x in (-4.3,4.3):
-            screw=cyl(x,sign*(22.15+EXTRA),13.6,1.5,28.5).fuse(Part.makeCone(3,1.5,1.5,V(x,sign*(22.15+EXTRA),12.1)))
-            screw=clamp_coords(translate(screw,z=CLAMP_RISE))
-            for name,a in all_shapes.items():
-                clear(screw,a,'M3 / '+name)
+    # Form each pawl's M3 thread on the bench. Once mounted, opposing flats on
+    # its heel hit the tube at 0 and 90 degrees and prevent continuous spinning.
+    hole_obs=slab(CEILING,85).cut(cyl(0,0,CEILING-.1,HOLE/2,86))
+    for side in (0,180):
+        clear(dog_pose(dog,0,PARK_Z,side),hole_obs,'Parked pawl passes cutout')
+        assert dog_pose(dog,90,CEILING+14,side).common(hole_obs).Volume/DOG_H>38
+        for angle in range(0,91,3):
+            clear(dog_pose(dog,angle,PARK_Z,side),sleeve,'Pawl deploys over plaster')
+            clear(dog_pose(dog,angle,PARK_Z+.20,side),sleeve,'Wing rotates against upper bearing')
+        for angle in (-5,95):
+            assert dog_pose(dog,angle,PARK_Z,side).common(sleeve).Volume>.001,'Pawl rotation stop'
+        for thickness in (12,14,19,25,32):
+            clear(dog_pose(dog,90,CEILING+thickness,side),sleeve,'Pawl translation')
+            for n,obstacle in env.items():
+                clear(dog_pose(dog,90,CEILING+thickness,side),obstacle,'Moving clamp / '+n)
+            for locked_angle in (80,100):
+                assert dog_pose(dog,locked_angle,CEILING+thickness,side).common(sleeve).Volume>.01,'Guide prevents wing rotation during travel'
+        assert PARK_Z>CEILING+WALL_MAX+2
+        shank=cyl(0,0,HEAD_Z+1.5,1.5,SCREW_LENGTH-1.5)
+        cs=Part.makeCone(3.,1.5,1.5,V(0,0,HEAD_Z))
+        screw=dog_pose(shank.fuse(cs),0,0,side)
+        tipnut=dog_pose(cyl(0,0,BEARING_Z+2.9,3.2,4.0),0,0,side)
+        clear(tipnut,sleeve,'Distal keeper clearance')
+        clear(tipnut,hole_obs,'Distal keeper inside cutout')
+        for name,a in all_shapes.items():clear(screw,a,'Captive M3 / '+name)
+        driver=dog_pose(cyl(0,0,-1,2.1,HEAD_Z+1),0,0,side)
+        clear(driver,sleeve,'Driver access from below')
+    for z in [CEILING+12+i*.5 for i in range(50)]+[PARK_Z]:
+        if z>PARK_Z:continue
+        clear(dog_pose(dog,90,z),sleeve,'Guided travel at half-mm intervals')
+    steel_nut=box(-2.75,-2.75,1.76,5.5,5.5,1.8).cut(cyl(0,0,1.6,1.5,2.1))
+    clear(steel_nut,dog,'Square nut fits pocket')
+    assert translate(steel_nut,z=.3).common(dog).Volume>.1
+    assert translate(steel_nut,z=-.3).common(dog).Volume>.1
     # Flatten each snap just enough to pass the entry bore. The shear is a
     # kinematic deflected envelope, not a polymer stress or fatigue simulation.
     for sign,shape in trim_beams:
+        if USE_SIDE_SOCKET:
+            catches(shape,sleeve,-.9,'Trim hook catches behind sleeve window')
         beam=shape.common(slab(1.101,12))
-        assert .33 < max(abs(beam.BoundBox.XMax),abs(beam.BoundBox.XMin))-(24.45+EXTRA) < .40
+        radial=rotate(beam,-front_angle(sign))
+        assert .33 < radial.BoundBox.XMax-(24.45+EXTRA) < .40
         deflection=A.Matrix()
-        deflection.A13=-sign*.065
-        deflection.A14=sign*.065*1.1
-        flexed=beam.transformGeometry(deflection)
+        deflection.A13=-.065
+        deflection.A14=.065*1.1
+        flexed=rotate(radial.transformGeometry(deflection),front_angle(sign))
         clear(flexed,nose_ob,'Deflected hook passing sleeve')
         for name,board in env.items():
             clear(flexed,board,'Deflected hook / '+name)
-    for sign in (-1,1):
-        head_z=LAND_Z-2.6
-        head=clamp_coords(cyl(0,sign*land_y,head_z-2.1,2.55,2.1))
-        shank=clamp_coords(cyl(0,sign*land_y,head_z,1.25,8))
-        for name,a in all_shapes.items():
-            clear(head,a,'Rear screw head / '+name)
-            if name!='Sleeve':clear(shank,a,'Rear screw shank / '+name)
-    # Test driver access with the face off and then the front cartridge removed.
-    for sign in (-1,1):
-        driver=clamp_coords(cyl(0,sign*land_y,-1,2.15,LAND_Z-1.6))
-        for p in (sleeve,fork):clear(driver,p,'Rear screw driver')
-    for s in (-1,1):
-        # Swept rear bosses during withdrawal of the external plug and jacket.
-        land=clamp_coords(cyl(0,s*land_y,LAND_Z,3.4,70).fuse(box(-3.4,14.95 if s>0 else -18.4,LAND_Z,6.8,3.45,70)))
-        for body in (env['External_plug_overmold'],env['External_USB_jacket']):
-            clear(body,land,'Mated USB through rear lands')
-    # A mounted XIAO and plug must push into the cap from inside/outside.
-    for name in ('XIAO_PCB','XIAO_USB_C_shell'):
-        for dz in (-8,-4,-1.5,0):
-            clear(translate(env[name],z=dz),cap,'USB installation '+name)
-    for dz in (0,4,15,30):
-        for fixed_part in (cap, fork, sleeve):
-            clear(translate(env['External_plug_overmold'],z=dz),fixed_part,'External mating stroke')
-    print('PASS: pairwise solids, withdrawal bores, screws, clamp range, USB access; bearing mm2:',round(bearings[0],1),flush=True)
-
+    # The board is tipped USB-first into the roof opening, then pressed sideways.
+    local_sleeve=rotate(sleeve,-CLAMP_ANGLE)
+    rigid=local_sleeve.cut(Part.makeCompound(wall_springs))
+    local_pcb=rotate(env['XIAO_PCB'],-CLAMP_ANGLE)
+    for index,arm in enumerate(wall_springs):
+        sign=-1
+        m=A.Matrix()
+        m.A32=.70/seat_depth
+        m.A34=-m.A32*inner_flat
+        opened=arm.transformGeometry(m)
+        clear(opened.common(box(-20,board_y-5,HEEL-5,40,inner_flat-board_y+4,8)),rigid,'XIAO tab flex clearance')
+        assert translate(local_pcb,y=-.6).common(arm).Volume>.01,'Wall hook captures PCB'
+        for name,item in env.items():
+            if not name.startswith('XIAO_'):continue
+            local=rotate(item,-CLAMP_ANGLE)
+            for shift in (0,-.5,-1.,-1.5):
+                clear(translate(local,y=shift),opened,'XIAO snap approach / '+name)
+    # USB end locates first. Check the complete populated board tipping about the nose.
+    for angle in (0,1,2,3,4):
+        for name,item in env.items():
+            if not name.startswith('XIAO_'):continue
+            local=rotate(item,-CLAMP_ANGLE)
+            tipped=local.rotated(V(0,board_y,PCB_NOSE),V(1,0,0),-angle)
+            clear(tipped,rigid,'USB-first tilt / '+name)
+    for name,item in env.items():
+        if not name.startswith('XIAO_'):continue
+        tilted=rotate(item,-CLAMP_ANGLE).rotated(V(0,board_y,PCB_NOSE),V(1,0,0),-4)
+        for dz in (0,-.5,-1,-2,-4,-8,-16,-24,-32):
+            clear(translate(tilted,z=dz),rigid,'XIAO insertion through barrel / '+name)
+    print('PASS: preassembled clamps, 12–32 mm travel, 0/90 stops, PCB tilt and snap, edge retention and USB access',flush=True)
 VISIBLE_HARDWARE = {'PCB_2450', 'PCB_2460', 'PCB_2410C', 'Factory_Fresnel',
                     'PIR_lens_rim', 'PIR_neck', 'PIR_PCB', 'GY302_PCB', 'GY302_die',
                     'AHT20_BMP280', 'AHT_sensor_packages', 'XIAO_PCB', 'XIAO_USB_C_shell'}
@@ -673,13 +790,13 @@ def export():
     if shell_owner:stl.mkdir(exist_ok=True)
     for name,s in parts.items():
         sh=s.removeSplitter()
-        view=clamp_coords(translate(sh,z=CEILING+14)) if name=='Drywall_backer_x2' else sh
-        if name not in ('Fit_coupon','Clip_coupon','Upright_control','Optic_fixture','PIR_coupon','Tracker_fit'):add(name,view,printed)
-        if name=='Drywall_backer_x2':add('Opposite_backer',rotate(view,180),printed)
+        view=dog_pose(sh,90,CEILING+14) if name=='Swing_clamp_x2' else sh
+        if name not in ('XIAO_wall_coupon','Fit_coupon','Clip_coupon','Swing_wall_coupon','Upright_control','Optic_fixture','PIR_coupon','Tracker_fit','Connector_carrier_coupon','Connector_sleeve_coupon'):add(name,view,printed)
+        if name=='Swing_clamp_x2':add('Opposite_clamp',rotate(view,180),printed)
+        if name=='Swing_wall_coupon':sh=rotate(sh,-90,V(0,1,0))
         if name=='Light_pipe':sh=rotate(sh,90,V(0,1,0))
         if not shell_owner:continue
-        if name in ('USB_bulkhead','Air_pod_lid'):sh=rotate(sh,180,V(1,0,0))
-        if name=='XIAO_heel_fork':sh=rotate(rotate(sh,-CLAMP_ANGLE),-90,V(1,0,0))
+        if name in ('Sleeve','XIAO_wall_coupon','Air_pod_lid'):sh=rotate(sh,180,V(1,0,0))
         sh=translate(sh,z=-sh.BoundBox.ZMin)
         if name!='Carrier':
             sh=translate(sh,x=-sh.BoundBox.Center.x,y=-sh.BoundBox.Center.y)

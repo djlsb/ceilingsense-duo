@@ -2,7 +2,7 @@
 
 ![CAD assembly views](assembly.png)
 
-**76 mm round cutout.** Trim Ø86.8 mm. Sleeve Ø75.1 mm. Modeled 12–32 mm drywall clamp range. Reserve 60.14 mm from the finished ceiling to the rear fork, or 81.9 mm to the back of the modeled USB plug, plus cable bend space. The trim is 3.1 mm proud. The provisional factory dome projects a further 4.73 mm.
+**76 mm round cutout.** Trim Ø86.8 mm. Sleeve Ø75.1 mm. Modeled 12–32 mm drywall clamp range. Reserve 57.9 mm from the finished ceiling to the integral roof, or 81.2 mm to the back of the modeled USB plug, plus cable bend space. The trim is 3.1 mm proud. The provisional factory dome projects a further 4.73 mm.
 
 [Five-plate print project](../closet-pir-2450-2410c/closet-pir-2450-2410c.3mf) · [STL set and coupons](../closet-pir-2450-2410c/closet-pir-2450-2410c-stl.zip) · [Aligned two-material assembly](../closet-pir-2450-2410c/closet-pir-2450-2410c-aligned.3mf) · [Editable assembly](closet-pir-2450.FCStd) · [Assembly sequence and fit checks](../../ASSEMBLY.md) · [Hardware configuration](https://djlsbusa.com/smart-home/ceilingsense-duo/install/?radar=ld2450&pir=1&still=0)
 
@@ -20,9 +20,9 @@ Use a common ground and insulated low-profile joints. Budget 5 ground connection
 
 ## Fixings
 
-- 4 × M3 × 30 mm 90° flat-head screws
-- 4 × M3 hex nuts (5.5 mm AF)
-- 2 × M2.5 × 8 mm pan-head screws
+- 2 × M3 × 40 mm fully threaded 90° countersunk screws, nominal 6 mm head
+- 2 × M3 DIN 985 nylon-insert locknuts
+- 2 × M3 DIN 562 thin square nuts, 5.5 × 5.5 × 1.8 mm
 - 2 × M2 × 5 mm pan-head screws for the PIR keeper
 
-The same Closet PIR print kit serves several populations. Leave the unlisted radar positions empty. Print the lens coupon and keeper first. Verify the factory rim seats without force and the keeper restrains the module by its rear shoulder. The model is specific to [Adafruit #4871](https://www.adafruit.com/product/4871), also available as [DigiKey 1528-4871-ND](https://www.digikey.com/en/products/detail/adafruit-industries-llc/4871/13922055). AM312-labelled substitutes require a new fit check.
+[Complete hardware and consumables list](../../HARDWARE.md)

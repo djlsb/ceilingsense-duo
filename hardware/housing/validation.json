@@ -1,5 +1,5 @@
 {
-  "date": "2026-11-29",
+  "date": "2026-11-30",
   "physical_test": "pending",
   "configurations": {
     "ld2450": {
@@ -37,61 +37,341 @@
   },
   "print_kits": {
     "ld2450": {
-      "validated_STL_meshes": 12,
-      "print_plates_sliced": 5,
-      "slicer_return_code": 0,
-      "slicer_message": "Success.",
-      "per_plate_material": [
-        "PLA",
-        "PETG",
-        "PLA",
-        "PLA",
-        "PLA"
-      ],
-      "installed_coordinates_checked_against_CAD": true
-    },
-    "ld2460": {
-      "validated_STL_meshes": 13,
-      "print_plates_sliced": 5,
-      "slicer_return_code": 0,
-      "slicer_message": "Success.",
-      "per_plate_material": [
-        "PLA",
-        "PETG",
-        "PLA",
-        "PLA",
-        "PLA"
-      ],
-      "installed_coordinates_checked_against_CAD": true
-    },
-    "closet-pir-2450-2410c": {
       "validated_STL_meshes": 14,
       "print_plates_sliced": 5,
       "slicer_return_code": 0,
       "slicer_message": "Success.",
       "per_plate_material": [
-        "PLA",
-        "PETG",
-        "PLA",
-        "PLA",
-        "PLA"
+        [
+          "GFL99",
+          "GFS02"
+        ],
+        [
+          "GFG99"
+        ],
+        [
+          "GFL99"
+        ],
+        [
+          "GFL99",
+          "GFS02"
+        ],
+        [
+          "GFL99",
+          "GFS02"
+        ]
       ],
-      "installed_coordinates_checked_against_CAD": true
+      "installed_coordinates_checked_against_CAD": true,
+      "support_toolpath_checks": [
+        {
+          "plate": 1,
+          "support_base_slots": [
+            1
+          ],
+          "support_interface_slots": [
+            3
+          ]
+        },
+        {
+          "plate": 2,
+          "support_base_slots": [],
+          "support_interface_slots": []
+        },
+        {
+          "plate": 3,
+          "support_base_slots": [],
+          "support_interface_slots": []
+        },
+        {
+          "plate": 4,
+          "support_base_slots": [
+            1
+          ],
+          "support_interface_slots": [
+            3
+          ]
+        },
+        {
+          "plate": 5,
+          "support_base_slots": [
+            1
+          ],
+          "support_interface_slots": [
+            3
+          ]
+        }
+      ],
+      "side_entry_coupon_sliced": true,
+      "checked_nominal_pigtail_overhang_mm": 2.55,
+      "axial_mating_stroke_mm": 12,
+      "sleeve_clearance_mm": 0.3,
+      "trim_latch_rotation_deg": 26,
+      "cable_physical_fit": "pending",
+      "ld2450-connector-fit": {
+        "slicer_result": "Success",
+        "toolpath_checks": [
+          {
+            "plate": 1,
+            "support_base_slots": [
+              1
+            ],
+            "support_interface_slots": [
+              3
+            ]
+          }
+        ]
+      },
+      "ld2450-mount-test": {
+        "slicer_result": "Success",
+        "toolpath_checks": [
+          {
+            "plate": 1,
+            "support_base_slots": [
+              1
+            ],
+            "support_interface_slots": [
+              3
+            ]
+          }
+        ]
+      }
     },
-    "closet-pir-2460-2410c": {
-      "validated_STL_meshes": 15,
+    "ld2460": {
+      "validated_STL_meshes": 12,
       "print_plates_sliced": 5,
       "slicer_return_code": 0,
       "slicer_message": "Success.",
       "per_plate_material": [
-        "PLA",
-        "PETG",
-        "PLA",
-        "PLA",
-        "PLA"
+        [
+          "GFL99",
+          "GFS02"
+        ],
+        [
+          "GFG99"
+        ],
+        [
+          "GFL99"
+        ],
+        [
+          "GFL99",
+          "GFS02"
+        ],
+        [
+          "GFL99",
+          "GFS02"
+        ]
       ],
-      "installed_coordinates_checked_against_CAD": true
+      "installed_coordinates_checked_against_CAD": true,
+      "support_toolpath_checks": [
+        {
+          "plate": 1,
+          "support_base_slots": [
+            1
+          ],
+          "support_interface_slots": [
+            3
+          ]
+        },
+        {
+          "plate": 2,
+          "support_base_slots": [],
+          "support_interface_slots": []
+        },
+        {
+          "plate": 3,
+          "support_base_slots": [],
+          "support_interface_slots": []
+        },
+        {
+          "plate": 4,
+          "support_base_slots": [
+            1
+          ],
+          "support_interface_slots": [
+            3
+          ]
+        },
+        {
+          "plate": 5,
+          "support_base_slots": [
+            1
+          ],
+          "support_interface_slots": [
+            3
+          ]
+        }
+      ]
+    },
+    "closet-pir-2450-2410c": {
+      "validated_STL_meshes": 13,
+      "print_plates_sliced": 5,
+      "slicer_return_code": 0,
+      "slicer_message": "Success.",
+      "per_plate_material": [
+        [
+          "GFL99",
+          "GFS02"
+        ],
+        [
+          "GFG99"
+        ],
+        [
+          "GFL99"
+        ],
+        [
+          "GFL99",
+          "GFS02"
+        ],
+        [
+          "GFL99",
+          "GFS02"
+        ]
+      ],
+      "installed_coordinates_checked_against_CAD": true,
+      "support_toolpath_checks": [
+        {
+          "plate": 1,
+          "support_base_slots": [
+            1
+          ],
+          "support_interface_slots": [
+            3
+          ]
+        },
+        {
+          "plate": 2,
+          "support_base_slots": [],
+          "support_interface_slots": []
+        },
+        {
+          "plate": 3,
+          "support_base_slots": [],
+          "support_interface_slots": []
+        },
+        {
+          "plate": 4,
+          "support_base_slots": [
+            1
+          ],
+          "support_interface_slots": [
+            3
+          ]
+        },
+        {
+          "plate": 5,
+          "support_base_slots": [
+            1
+          ],
+          "support_interface_slots": [
+            3
+          ]
+        }
+      ]
+    },
+    "closet-pir-2460-2410c": {
+      "validated_STL_meshes": 14,
+      "print_plates_sliced": 5,
+      "slicer_return_code": 0,
+      "slicer_message": "Success.",
+      "per_plate_material": [
+        [
+          "GFL99",
+          "GFS02"
+        ],
+        [
+          "GFG99"
+        ],
+        [
+          "GFL99"
+        ],
+        [
+          "GFL99",
+          "GFS02"
+        ],
+        [
+          "GFL99",
+          "GFS02"
+        ]
+      ],
+      "installed_coordinates_checked_against_CAD": true,
+      "support_toolpath_checks": [
+        {
+          "plate": 1,
+          "support_base_slots": [
+            1
+          ],
+          "support_interface_slots": [
+            3
+          ]
+        },
+        {
+          "plate": 2,
+          "support_base_slots": [],
+          "support_interface_slots": []
+        },
+        {
+          "plate": 3,
+          "support_base_slots": [],
+          "support_interface_slots": []
+        },
+        {
+          "plate": 4,
+          "support_base_slots": [
+            1
+          ],
+          "support_interface_slots": [
+            3
+          ]
+        },
+        {
+          "plate": 5,
+          "support_base_slots": [
+            1
+          ],
+          "support_interface_slots": [
+            3
+          ]
+        }
+      ]
     }
+  },
+  "scope": "Digital fit and slicer validation. Physical fit, clamp holding force, creep, heat and RF tests pending.",
+  "motion": {
+    "clamp_drywall_mm": [
+      12,
+      14,
+      19,
+      25,
+      32
+    ],
+    "parked_wing_bearing_height_from_ceiling_mm": 36.52,
+    "rotation_sweep_deg": [
+      0,
+      90,
+      3
+    ],
+    "rotational_stops_tested_at_deg": [
+      -5,
+      95
+    ],
+    "xiao_hook_release_mm": 0.7,
+    "xiao_USB_first_tilt_deg": 4,
+    "square_nut_mm": [
+      5.5,
+      5.5,
+      1.8
+    ],
+    "guided_travel_checked_step_mm": 0.5,
+    "xiao_shell_projection_mm": 0.293,
+    "board_outline_mm": [
+      17.78,
+      20.955,
+      1.6
+    ],
+    "usb_roof_opening_mm": [
+      9.8,
+      3.76
+    ]
   },
   "slicer_note": "Bambu Studio returned Success for all plates. During preview its G-code processor logged T65535 on the stock H3C tool-unload command. Projects contain geometry and settings. Slice for the target machine."
 }

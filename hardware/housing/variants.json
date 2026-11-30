@@ -1,6 +1,6 @@
 {
   "product": "DJLsb CeilingSense Duo",
-  "revision": "Duo mechanical 1",
+  "revision": "Duo mechanical 4 — guided metal-nut clamps and wall snap tabs",
   "default": "ld2450",
   "variants": [
     {
@@ -22,8 +22,7 @@
         32
       ],
       "rear_roof_from_ceiling_mm": 57.9,
-      "rear_fork_from_ceiling_mm": 60.14,
-      "rear_depth_with_modeled_plug_mm": 81.9,
+      "rear_depth_with_modeled_plug_mm": 81.2,
       "pcb_bom": [
         "Seeed XIAO ESP32C6",
         "GY-302 BH1750",
@@ -32,9 +31,9 @@
         "HLK-LD2410C"
       ],
       "fasteners": [
-        "4 \u00d7 M3 \u00d7 30 mm 90\u00b0 flat-head screws",
-        "4 \u00d7 M3 hex nuts (5.5 mm AF)",
-        "2 \u00d7 M2.5 \u00d7 8 mm pan-head screws"
+        "2 × M3 × 40 mm fully threaded 90° countersunk screws, nominal 6 mm head",
+        "2 × M3 DIN 985 nylon-insert locknuts",
+        "2 × M3 DIN 562 thin square nuts, 5.5 × 5.5 × 1.8 mm"
       ],
       "installer": "https://djlsbusa.com/smart-home/ceilingsense-duo/install/?radar=ld2450&pir=0&still=1",
       "freecad": "models/ld2450/ld2450.FCStd",
@@ -45,7 +44,12 @@
       "guide": "models/ld2450/build.md",
       "physical_fit": "first article pending",
       "pir_part": null,
-      "aligned_3mf": "models/ld2450/ld2450-aligned.3mf"
+      "aligned_3mf": "models/ld2450/ld2450-aligned.3mf",
+      "connector_fit_project": "models/ld2450/ld2450-connector-fit.3mf",
+      "connector_fit_image": "models/ld2450/connector-fit.png",
+      "mechanical_revision": "Duo mechanical 4 — guided metal-nut clamps and wall snap tabs",
+      "mount_guide": "ASSEMBLY.md#clamp-install-and-service",
+      "mount_coupon_project": "models/ld2450/ld2450-mount-test.3mf"
     },
     {
       "id": "ld2460",
@@ -66,8 +70,7 @@
         32
       ],
       "rear_roof_from_ceiling_mm": 57.9,
-      "rear_fork_from_ceiling_mm": 60.14,
-      "rear_depth_with_modeled_plug_mm": 81.9,
+      "rear_depth_with_modeled_plug_mm": 81.2,
       "pcb_bom": [
         "Seeed XIAO ESP32C6",
         "GY-302 BH1750",
@@ -76,9 +79,9 @@
         "HLK-LD2410C"
       ],
       "fasteners": [
-        "4 \u00d7 M3 \u00d7 30 mm 90\u00b0 flat-head screws",
-        "4 \u00d7 M3 hex nuts (5.5 mm AF)",
-        "2 \u00d7 M2.5 \u00d7 8 mm pan-head screws"
+        "2 × M3 × 40 mm fully threaded 90° countersunk screws, nominal 6 mm head",
+        "2 × M3 DIN 985 nylon-insert locknuts",
+        "2 × M3 DIN 562 thin square nuts, 5.5 × 5.5 × 1.8 mm"
       ],
       "installer": "https://djlsbusa.com/smart-home/ceilingsense-duo/install/?radar=ld2460&pir=0&still=1",
       "freecad": "models/ld2460/ld2460.FCStd",
@@ -89,7 +92,9 @@
       "guide": "models/ld2460/build.md",
       "physical_fit": "first article pending",
       "pir_part": null,
-      "aligned_3mf": "models/ld2460/ld2460-aligned.3mf"
+      "aligned_3mf": "models/ld2460/ld2460-aligned.3mf",
+      "mechanical_revision": "Duo mechanical 4 — guided metal-nut clamps and wall snap tabs",
+      "mount_guide": "ASSEMBLY.md#clamp-install-and-service"
     },
     {
       "id": "closet-pir",
@@ -110,8 +115,7 @@
         32
       ],
       "rear_roof_from_ceiling_mm": 57.9,
-      "rear_fork_from_ceiling_mm": 60.14,
-      "rear_depth_with_modeled_plug_mm": 81.9,
+      "rear_depth_with_modeled_plug_mm": 81.2,
       "pcb_bom": [
         "Seeed XIAO ESP32C6",
         "GY-302 BH1750",
@@ -119,10 +123,10 @@
         "Adafruit #4871 Mini PIR"
       ],
       "fasteners": [
-        "4 \u00d7 M3 \u00d7 30 mm 90\u00b0 flat-head screws",
-        "4 \u00d7 M3 hex nuts (5.5 mm AF)",
-        "2 \u00d7 M2.5 \u00d7 8 mm pan-head screws",
-        "2 \u00d7 M2 \u00d7 5 mm pan-head screws for the PIR keeper"
+        "2 × M3 × 40 mm fully threaded 90° countersunk screws, nominal 6 mm head",
+        "2 × M3 DIN 985 nylon-insert locknuts",
+        "2 × M2 × 5 mm pan-head screws for the PIR keeper",
+        "2 × M3 DIN 562 thin square nuts, 5.5 × 5.5 × 1.8 mm"
       ],
       "installer": "https://djlsbusa.com/smart-home/ceilingsense-duo/install/?radar=none&pir=1&still=0",
       "freecad": "models/closet-pir/closet-pir.FCStd",
@@ -133,7 +137,9 @@
       "guide": "models/closet-pir/build.md",
       "physical_fit": "first article pending",
       "pir_part": "Adafruit 4871",
-      "aligned_3mf": "models/closet-pir-2450-2410c/closet-pir-2450-2410c-aligned.3mf"
+      "aligned_3mf": "models/closet-pir-2450-2410c/closet-pir-2450-2410c-aligned.3mf",
+      "mechanical_revision": "Duo mechanical 4 — guided metal-nut clamps and wall snap tabs",
+      "mount_guide": "ASSEMBLY.md#clamp-install-and-service"
     },
     {
       "id": "closet-pir-2410c",
@@ -154,8 +160,7 @@
         32
       ],
       "rear_roof_from_ceiling_mm": 57.9,
-      "rear_fork_from_ceiling_mm": 60.14,
-      "rear_depth_with_modeled_plug_mm": 81.9,
+      "rear_depth_with_modeled_plug_mm": 81.2,
       "pcb_bom": [
         "Seeed XIAO ESP32C6",
         "GY-302 BH1750",
@@ -164,10 +169,10 @@
         "Adafruit #4871 Mini PIR"
       ],
       "fasteners": [
-        "4 \u00d7 M3 \u00d7 30 mm 90\u00b0 flat-head screws",
-        "4 \u00d7 M3 hex nuts (5.5 mm AF)",
-        "2 \u00d7 M2.5 \u00d7 8 mm pan-head screws",
-        "2 \u00d7 M2 \u00d7 5 mm pan-head screws for the PIR keeper"
+        "2 × M3 × 40 mm fully threaded 90° countersunk screws, nominal 6 mm head",
+        "2 × M3 DIN 985 nylon-insert locknuts",
+        "2 × M2 × 5 mm pan-head screws for the PIR keeper",
+        "2 × M3 DIN 562 thin square nuts, 5.5 × 5.5 × 1.8 mm"
       ],
       "installer": "https://djlsbusa.com/smart-home/ceilingsense-duo/install/?radar=none&pir=1&still=1",
       "freecad": "models/closet-pir-2410c/closet-pir-2410c.FCStd",
@@ -178,7 +183,9 @@
       "guide": "models/closet-pir-2410c/build.md",
       "physical_fit": "first article pending",
       "pir_part": "Adafruit 4871",
-      "aligned_3mf": "models/closet-pir-2450-2410c/closet-pir-2450-2410c-aligned.3mf"
+      "aligned_3mf": "models/closet-pir-2450-2410c/closet-pir-2450-2410c-aligned.3mf",
+      "mechanical_revision": "Duo mechanical 4 — guided metal-nut clamps and wall snap tabs",
+      "mount_guide": "ASSEMBLY.md#clamp-install-and-service"
     },
     {
       "id": "closet-pir-2450",
@@ -199,8 +206,7 @@
         32
       ],
       "rear_roof_from_ceiling_mm": 57.9,
-      "rear_fork_from_ceiling_mm": 60.14,
-      "rear_depth_with_modeled_plug_mm": 81.9,
+      "rear_depth_with_modeled_plug_mm": 81.2,
       "pcb_bom": [
         "Seeed XIAO ESP32C6",
         "GY-302 BH1750",
@@ -209,10 +215,10 @@
         "Adafruit #4871 Mini PIR"
       ],
       "fasteners": [
-        "4 \u00d7 M3 \u00d7 30 mm 90\u00b0 flat-head screws",
-        "4 \u00d7 M3 hex nuts (5.5 mm AF)",
-        "2 \u00d7 M2.5 \u00d7 8 mm pan-head screws",
-        "2 \u00d7 M2 \u00d7 5 mm pan-head screws for the PIR keeper"
+        "2 × M3 × 40 mm fully threaded 90° countersunk screws, nominal 6 mm head",
+        "2 × M3 DIN 985 nylon-insert locknuts",
+        "2 × M2 × 5 mm pan-head screws for the PIR keeper",
+        "2 × M3 DIN 562 thin square nuts, 5.5 × 5.5 × 1.8 mm"
       ],
       "installer": "https://djlsbusa.com/smart-home/ceilingsense-duo/install/?radar=ld2450&pir=1&still=0",
       "freecad": "models/closet-pir-2450/closet-pir-2450.FCStd",
@@ -223,7 +229,9 @@
       "guide": "models/closet-pir-2450/build.md",
       "physical_fit": "first article pending",
       "pir_part": "Adafruit 4871",
-      "aligned_3mf": "models/closet-pir-2450-2410c/closet-pir-2450-2410c-aligned.3mf"
+      "aligned_3mf": "models/closet-pir-2450-2410c/closet-pir-2450-2410c-aligned.3mf",
+      "mechanical_revision": "Duo mechanical 4 — guided metal-nut clamps and wall snap tabs",
+      "mount_guide": "ASSEMBLY.md#clamp-install-and-service"
     },
     {
       "id": "closet-pir-2460",
@@ -244,8 +252,7 @@
         32
       ],
       "rear_roof_from_ceiling_mm": 57.9,
-      "rear_fork_from_ceiling_mm": 60.14,
-      "rear_depth_with_modeled_plug_mm": 81.9,
+      "rear_depth_with_modeled_plug_mm": 81.2,
       "pcb_bom": [
         "Seeed XIAO ESP32C6",
         "GY-302 BH1750",
@@ -254,10 +261,10 @@
         "Adafruit #4871 Mini PIR"
       ],
       "fasteners": [
-        "4 \u00d7 M3 \u00d7 30 mm 90\u00b0 flat-head screws",
-        "4 \u00d7 M3 hex nuts (5.5 mm AF)",
-        "2 \u00d7 M2.5 \u00d7 8 mm pan-head screws",
-        "2 \u00d7 M2 \u00d7 5 mm pan-head screws for the PIR keeper"
+        "2 × M3 × 40 mm fully threaded 90° countersunk screws, nominal 6 mm head",
+        "2 × M3 DIN 985 nylon-insert locknuts",
+        "2 × M2 × 5 mm pan-head screws for the PIR keeper",
+        "2 × M3 DIN 562 thin square nuts, 5.5 × 5.5 × 1.8 mm"
       ],
       "installer": "https://djlsbusa.com/smart-home/ceilingsense-duo/install/?radar=ld2460&pir=1&still=0",
       "freecad": "models/closet-pir-2460/closet-pir-2460.FCStd",
@@ -268,7 +275,9 @@
       "guide": "models/closet-pir-2460/build.md",
       "physical_fit": "first article pending",
       "pir_part": "Adafruit 4871",
-      "aligned_3mf": "models/closet-pir-2460-2410c/closet-pir-2460-2410c-aligned.3mf"
+      "aligned_3mf": "models/closet-pir-2460-2410c/closet-pir-2460-2410c-aligned.3mf",
+      "mechanical_revision": "Duo mechanical 4 — guided metal-nut clamps and wall snap tabs",
+      "mount_guide": "ASSEMBLY.md#clamp-install-and-service"
     },
     {
       "id": "closet-pir-2450-2410c",
@@ -289,8 +298,7 @@
         32
       ],
       "rear_roof_from_ceiling_mm": 57.9,
-      "rear_fork_from_ceiling_mm": 60.14,
-      "rear_depth_with_modeled_plug_mm": 81.9,
+      "rear_depth_with_modeled_plug_mm": 81.2,
       "pcb_bom": [
         "Seeed XIAO ESP32C6",
         "GY-302 BH1750",
@@ -300,10 +308,10 @@
         "Adafruit #4871 Mini PIR"
       ],
       "fasteners": [
-        "4 \u00d7 M3 \u00d7 30 mm 90\u00b0 flat-head screws",
-        "4 \u00d7 M3 hex nuts (5.5 mm AF)",
-        "2 \u00d7 M2.5 \u00d7 8 mm pan-head screws",
-        "2 \u00d7 M2 \u00d7 5 mm pan-head screws for the PIR keeper"
+        "2 × M3 × 40 mm fully threaded 90° countersunk screws, nominal 6 mm head",
+        "2 × M3 DIN 985 nylon-insert locknuts",
+        "2 × M2 × 5 mm pan-head screws for the PIR keeper",
+        "2 × M3 DIN 562 thin square nuts, 5.5 × 5.5 × 1.8 mm"
       ],
       "installer": "https://djlsbusa.com/smart-home/ceilingsense-duo/install/?radar=ld2450&pir=1&still=1",
       "freecad": "models/closet-pir-2450-2410c/closet-pir-2450-2410c.FCStd",
@@ -314,7 +322,9 @@
       "guide": "models/closet-pir-2450-2410c/build.md",
       "physical_fit": "first article pending",
       "pir_part": "Adafruit 4871",
-      "aligned_3mf": "models/closet-pir-2450-2410c/closet-pir-2450-2410c-aligned.3mf"
+      "aligned_3mf": "models/closet-pir-2450-2410c/closet-pir-2450-2410c-aligned.3mf",
+      "mechanical_revision": "Duo mechanical 4 — guided metal-nut clamps and wall snap tabs",
+      "mount_guide": "ASSEMBLY.md#clamp-install-and-service"
     },
     {
       "id": "closet-pir-2460-2410c",
@@ -335,8 +345,7 @@
         32
       ],
       "rear_roof_from_ceiling_mm": 57.9,
-      "rear_fork_from_ceiling_mm": 60.14,
-      "rear_depth_with_modeled_plug_mm": 81.9,
+      "rear_depth_with_modeled_plug_mm": 81.2,
       "pcb_bom": [
         "Seeed XIAO ESP32C6",
         "GY-302 BH1750",
@@ -346,10 +355,10 @@
         "Adafruit #4871 Mini PIR"
       ],
       "fasteners": [
-        "4 \u00d7 M3 \u00d7 30 mm 90\u00b0 flat-head screws",
-        "4 \u00d7 M3 hex nuts (5.5 mm AF)",
-        "2 \u00d7 M2.5 \u00d7 8 mm pan-head screws",
-        "2 \u00d7 M2 \u00d7 5 mm pan-head screws for the PIR keeper"
+        "2 × M3 × 40 mm fully threaded 90° countersunk screws, nominal 6 mm head",
+        "2 × M3 DIN 985 nylon-insert locknuts",
+        "2 × M2 × 5 mm pan-head screws for the PIR keeper",
+        "2 × M3 DIN 562 thin square nuts, 5.5 × 5.5 × 1.8 mm"
       ],
       "installer": "https://djlsbusa.com/smart-home/ceilingsense-duo/install/?radar=ld2460&pir=1&still=1",
       "freecad": "models/closet-pir-2460-2410c/closet-pir-2460-2410c.FCStd",
@@ -360,18 +369,20 @@
       "guide": "models/closet-pir-2460-2410c/build.md",
       "physical_fit": "first article pending",
       "pir_part": "Adafruit 4871",
-      "aligned_3mf": "models/closet-pir-2460-2410c/closet-pir-2460-2410c-aligned.3mf"
+      "aligned_3mf": "models/closet-pir-2460-2410c/closet-pir-2460-2410c-aligned.3mf",
+      "mechanical_revision": "Duo mechanical 4 — guided metal-nut clamps and wall snap tabs",
+      "mount_guide": "ASSEMBLY.md#clamp-install-and-service"
     }
   ],
   "print_kits": {
     "ld2450": {
       "cutout_mm": 52,
-      "stl_count": 12,
+      "stl_count": 14,
       "plates_sliced": 5,
       "plate_estimates": [
         {
           "plate": 1,
-          "time": "18m 46s",
+          "time": "25m 15s",
           "model_g": 1.21
         },
         {
@@ -381,29 +392,29 @@
         },
         {
           "plate": 3,
-          "time": "40m 24s",
-          "model_g": 7.76
+          "time": "40m 29s",
+          "model_g": 7.77
         },
         {
           "plate": 4,
-          "time": "1h 41m 17s",
-          "model_g": 29.18
+          "time": "3h 6m 11s",
+          "model_g": 43.48
         },
         {
           "plate": 5,
-          "time": "25m 50s",
-          "model_g": 4.91
+          "time": "1h 36m 3s",
+          "model_g": 13.25
         }
       ]
     },
     "ld2460": {
       "cutout_mm": 88,
-      "stl_count": 13,
+      "stl_count": 12,
       "plates_sliced": 5,
       "plate_estimates": [
         {
           "plate": 1,
-          "time": "18m 47s",
+          "time": "25m 15s",
           "model_g": 1.21
         },
         {
@@ -418,24 +429,24 @@
         },
         {
           "plate": 4,
-          "time": "3h 17m 42s",
-          "model_g": 88.09
+          "time": "4h 5m 59s",
+          "model_g": 73.95
         },
         {
           "plate": 5,
-          "time": "36m 35s",
-          "model_g": 8.24
+          "time": "1h 7m 43s",
+          "model_g": 11.07
         }
       ]
     },
     "closet-pir-2450-2410c": {
       "cutout_mm": 76,
-      "stl_count": 14,
+      "stl_count": 13,
       "plates_sliced": 5,
       "plate_estimates": [
         {
           "plate": 1,
-          "time": "18m 46s",
+          "time": "25m 15s",
           "model_g": 1.21
         },
         {
@@ -450,24 +461,24 @@
         },
         {
           "plate": 4,
-          "time": "2h 45m 0s",
-          "model_g": 66.35
+          "time": "3h 48m 1s",
+          "model_g": 63.49
         },
         {
           "plate": 5,
-          "time": "34m 30s",
-          "model_g": 7.41
+          "time": "1h 5m 28s",
+          "model_g": 10.23
         }
       ]
     },
     "closet-pir-2460-2410c": {
       "cutout_mm": 88,
-      "stl_count": 15,
+      "stl_count": 14,
       "plates_sliced": 5,
       "plate_estimates": [
         {
           "plate": 1,
-          "time": "18m 47s",
+          "time": "25m 15s",
           "model_g": 1.21
         },
         {
@@ -482,18 +493,20 @@
         },
         {
           "plate": 4,
-          "time": "3h 17m 42s",
-          "model_g": 88.09
+          "time": "4h 5m 55s",
+          "model_g": 73.95
         },
         {
           "plate": 5,
-          "time": "41m 27s",
-          "model_g": 9.11
+          "time": "1h 12m 41s",
+          "model_g": 11.93
         }
       ]
     }
   },
   "validation": "validation.json",
   "status": "STATUS.md",
-  "assembly_guide": "ASSEMBLY.md"
+  "assembly_guide": "ASSEMBLY.md",
+  "support_interface_filament": "Bambu Support For PLA",
+  "hardware_guide": "HARDWARE.md"
 }

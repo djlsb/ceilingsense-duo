@@ -2,9 +2,21 @@
 
 ![CAD assembly views](assembly.png)
 
-**52 mm round cutout.** Trim Ø62.8 mm. Sleeve Ø51.1 mm. Modeled 12–32 mm drywall clamp range. Reserve 60.14 mm from the finished ceiling to the rear fork, or 81.9 mm to the back of the modeled USB plug, plus cable bend space. The trim is 3.1 mm proud. The room side has climate vents and a flush light inlet.
+**52 mm round cutout.** Trim Ø62.8 mm. Sleeve Ø51.1 mm. Modeled 12–32 mm drywall clamp range. Reserve 57.9 mm from the finished ceiling to the integral roof, or 81.2 mm to the back of the modeled USB plug, plus cable bend space. The trim is 3.1 mm proud. The room side has climate vents and a flush light inlet.
 
 [Five-plate print project](../ld2450/ld2450.3mf) · [STL set and coupons](../ld2450/ld2450-stl.zip) · [Aligned two-material assembly](../ld2450/ld2450-aligned.3mf) · [Editable assembly](ld2450.FCStd) · [Assembly sequence and fit checks](../../ASSEMBLY.md) · [Hardware configuration](https://djlsbusa.com/smart-home/ceilingsense-duo/install/?radar=ld2450&pir=0&still=1)
+
+## LD2450 cable fit
+
+The black header takes a **1×4 female socket on 2.00 mm pitch** for 0.50 mm square posts. The white side-entry socket takes the **1.50 mm ZH-style four-pin cable**. Either interface supplies the same four signals. Use one and follow the board markings for 5V, GND, TX and RX. The existing face can be used with the exposed pins if the female body and inward-routed leads clear the sleeve and light-board saddle. At the assumed header centre, an 8.2 × 3.2 mm body 5.5 mm tall above the PCB cleared the sleeve in CAD. At 6.0 mm it hit the clamp shelf. Check the assembled height, including the wire exit, on the actual plug. [Hi-Link manual §4](https://catalog.tinytronics.nl/product_files/006000_HLK-LD2450-Instruction-Manual.pdf)
+
+**For the purchased Cermant Celent_CL619 pigtail**, the revised carrier moves the face latch 26° and puts the board stop beside the cable opening. A matching sleeve pocket clears the plug as the face seats or lowers. The two revised parts are a pair. The latch is part of the face retention system. Use the new carrier and sleeve together when upgrading. [Purchased cable, ASIN B0FQ5PVKQH](https://www.amazon.com/dp/B0FQ5PVKQH)
+
+[Print just the two mating coupons](ld2450-connector-fit.3mf) · [Close-up](connector-fit.png)
+
+1. Print the two-piece PLA coupon at 100% with the supplied orientation. Remove support from the sleeve window. With power disconnected, clip the socket end of the LD2450 into the carrier coupon. Support the other end of the board.
+2. With the sleeve coupon off, grip the pigtail housing and insert it horizontally. Turn the leads toward the cavity in a relaxed bend. Slide the sleeve coupon over the assembly, engage the offset latch, then release and withdraw it. Check for pinched insulation, a tilted plug or a board lifted off its ledges.
+3. The model reserves 8.8 mm across the connector, 4.5 mm in height and 2.55 mm beyond the PCB end, including the outward wire turn. The lowered carrier gives 12 mm of straight mating travel. The mated envelope has 0.30 mm minimum clearance to the sleeve. JST’s reference ZHR-4 housing is 7.5 mm wide. The Cermant listing confirms contact pitch and wire length. Its seated overhang and cable bend need the real coupon. If it binds, measure from the PCB end to the outermost point of the seated plug or relaxed wires. [JST ZH dimensional drawing](https://www.jst.com/wp-content/uploads/2021/01/eZH-new.pdf)
 
 ## Fitted electronics and connections
 
@@ -20,6 +32,8 @@ Use a common ground and insulated low-profile joints. Budget 5 ground connection
 
 ## Fixings
 
-- 4 × M3 × 30 mm 90° flat-head screws
-- 4 × M3 hex nuts (5.5 mm AF)
-- 2 × M2.5 × 8 mm pan-head screws
+- 2 × M3 × 40 mm fully threaded 90° countersunk screws, nominal 6 mm head
+- 2 × M3 DIN 985 nylon-insert locknuts
+- 2 × M3 DIN 562 thin square nuts, 5.5 × 5.5 × 1.8 mm
+
+[Complete hardware and consumables list](../../HARDWARE.md)

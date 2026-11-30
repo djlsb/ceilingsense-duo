@@ -8,9 +8,16 @@ import xml.etree.ElementTree as ET
 import argparse
 parser=argparse.ArgumentParser(description="Build a five-plate portable Bambu Studio project from one mechanical kit.")
 parser.add_argument("kit",choices=['ld2450','ld2460','closet-pir-2450-2410c','closet-pir-2460-2410c'])
-kit=parser.parse_args().kit
+parser.add_argument('--connector-coupon', action='store_true',
+                    help='Export just the 52 mm LD2450 plug-fit test plate.')
+parser.add_argument('--mount-test', action='store_true', help='Bench-test the XIAO wall mount and, for the 52 mm kit, a working clamp section.')
+args=parser.parse_args()
+if args.mount_test and args.connector_coupon:parser.error('Choose one test plate.')
+kit=args.kit
+if args.connector_coupon and kit!='ld2450':
+    parser.error('The plug-fit test plate belongs to the 52 mm LD2450 kit.')
 root=Path(__file__).resolve().parent.parent/'models'/kit
-project_name=kit+'.3mf' 
+project_name=kit+('-connector-fit.3mf' if args.connector_coupon else '-mount-test.3mf' if args.mount_test else '.3mf') 
 scratch=TemporaryDirectory(prefix='hallway-project-')
 temp=Path(scratch.name)
 app=Path('/Applications/BambuStudio.app/Contents')
@@ -38,9 +45,13 @@ pr.update(wall_loops='4',brim_type='no_brim',curr_bed_type='Textured PEI Plate',
           outer_wall_speed=['50']*3,inner_wall_speed=['80']*3,
           outer_wall_acceleration=['1600']*3,inner_wall_acceleration=['2300']*3,
           small_perimeter_speed=['35']*3,small_perimeter_threshold=['10']*3,
-          reduce_crossing_wall='1')
+          reduce_crossing_wall='1',support_filament='1',support_interface_filament='3',
+          support_interface_top_layers='2',support_interface_bottom_layers='2',
+          support_top_z_distance='0',support_bottom_z_distance='0',
+          support_interface_spacing='0',support_bottom_interface_spacing='0')
 process=dump(temp/'process.json',pr)
-materials=[('Generic PLA @BBL H3C','#ECEBE6'),('Generic PETG @BBL H3C','#C6E6E9')]
+materials=[('Generic PLA @BBL H3C','#ECEBE6'),('Generic PETG @BBL H3C','#C6E6E9'),
+           ('Bambu Support For PLA @BBL H3C','#B4C3A4')]
 fils=[dump(temp/('fil'+str(i)+'.json'),dict(profile('filament',name),filament_colour=[color]))
       for i,(name,color) in enumerate(materials)]
 def obj(name,slot=1,support=False):
@@ -55,14 +66,23 @@ def obj(name,slot=1,support=False):
             d['print_params'].update(brim_type='outer_only',brim_width='3',brim_object_gap='0.15')
     return d
 def plate(name,objs):return dict(plate_name=name,need_arrange=True,objects=objs)
-hardware=[obj(k,support=k in ('Sleeve','USB_bulkhead','XIAO_heel_fork'))
-          for k in ('Sleeve','Drywall_backer_x2','Air_pod_lid','USB_bulkhead','XIAO_heel_fork')]
+hardware=[obj('Sleeve',support=True),obj('Swing_clamp_x2'),obj('Air_pod_lid')]
 hardware[1]['count']=2
 plates=[plate('01 - PLA optical test socket and saddle',[obj('Optic_fixture'),obj('Lux_saddle',support=True)]),
         plate('02 - Clear PETG light pipe and upright control',[obj('Light_pipe',2),obj('Upright_control',2)]),
         plate('03 - PLA room-side carrier',[obj('Carrier')]),
         plate('04 - PLA sleeve and service hardware',hardware),
-        plate('05 - PLA gauges and optional keeper',[obj('Clip_coupon'),obj('Fit_coupon')]+([obj('Tracker_fit')] if '2460' in kit else [])+([obj('PIR_keeper'),obj('PIR_coupon')] if kit.startswith('closet') else []))]
+        plate('05 - PLA gauges and optional keeper',[obj('Clip_coupon'),obj('Fit_coupon'),obj('XIAO_wall_coupon',support=True)]+([obj('Tracker_fit')] if '2460' in kit else [])+([obj('PIR_keeper'),obj('PIR_coupon')] if kit.startswith('closet') else []))]
+if kit=='ld2450':
+    connector_test=[obj('Connector_carrier_coupon'),obj('Connector_sleeve_coupon',support=True)]
+    if args.connector_coupon:
+        plates=[plate('52 mm LD2450 side-entry fit test',connector_test)]
+    else:
+        plates[-1]['objects'].extend(connector_test+[obj('Swing_wall_coupon',support=True)])
+if args.mount_test:
+    samples=[obj('XIAO_wall_coupon',support=True)]
+    if kit=='ld2450':samples.extend([obj('Swing_wall_coupon',support=True),obj('Swing_clamp_x2')])
+    plates=[plate('Bench test - wall clips and captive clamp',samples)]
 job=dump(temp/'assembly.json',dict(plates=plates))
 args=[str(app/'MacOS/BambuStudio'),'--debug','2','--load-settings',';'.join((machine,process)),'--load-filaments',';'.join(fils),'--load-assemble-list',job,'--outputdir',str(temp),'--export-3mf',project_name]
 subprocess.run(args,check=True)
@@ -75,13 +95,13 @@ with zipfile.ZipFile(temp/project_name) as src, zipfile.ZipFile(root/project_nam
             settings=json.loads(data)
             settings.update(extruder_nozzle_slot=['0','1'],extruder_nozzle_count=['2'],
                             extruder_nozzle_diameter=['0.4','0.4'],extruder_nozzle_volume_type=['Standard']*2,
-                            filament_map=['1','1'],filament_map_2=['1','1'],filament_volume_map=['0','0'],
-                            filament_nozzle_map=['1','2'])
+                            filament_map=['1','1','1'],filament_map_2=['1','1','1'],filament_volume_map=['0','0','0'],
+                            filament_nozzle_map=['1','2','2'])
             data=json.dumps(settings,indent=2).encode()
         if item.filename=='Metadata/model_settings.config':
             layout=ET.fromstring(data)
             for plate_node in layout.findall('plate'):
-                for key,value in [('filament_maps','1 1'),('filament_volume_maps','0 0'),('filament_nozzle_maps','1 2')]:
+                for key,value in [('filament_maps','1 1 1'),('filament_volume_maps','0 0 0'),('filament_nozzle_maps','1 2 2')]:
                     ET.SubElement(plate_node,'metadata',key=key,value=value)
             data=ET.tostring(layout,encoding='utf-8',xml_declaration=True)
         dst.writestr(item,data)
