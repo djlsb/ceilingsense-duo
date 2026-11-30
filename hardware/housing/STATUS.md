@@ -10,3 +10,5 @@ The 2026-11-30 mechanical package is ready for first-article printing. [Variant 
 - Printed fit and in-room performance await a first article. Start with the supplied coupons. For the PIR, confirm neck diameter and dome-tip-to-rear-shoulder distance. For the LD2460, confirm PCB thickness and height of the fully mated connector with its lead bent for installation. Check the actual ceiling thickness at both clamp positions.
 
 The 52 mm LD2450 carrier and sleeve now include a side-entry pigtail pocket. The matched two-piece [connector coupon](models/ld2450/ld2450-connector-fit.3mf) also sliced as its own PLA plate. The ordered Cermant cable still needs a bench fit. [Two connector options and dimensions](models/ld2450/build.md#ld2450-cable-fit)
+
+The 52 mm LD2450 hallway carrier and matching sleeve use three face snaps in revision 4.1. CAD checks the added hook in its seated and flexed positions. Confirm three-point retention and sequential release with the printed pair. [Placement and removal](models/ld2450/build.md#three-tab-face-retention)

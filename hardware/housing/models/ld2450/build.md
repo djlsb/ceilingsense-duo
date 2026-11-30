@@ -6,6 +6,12 @@
 
 [Five-plate print project](../ld2450/ld2450.3mf) · [STL set and coupons](../ld2450/ld2450-stl.zip) · [Aligned two-material assembly](../ld2450/ld2450-aligned.3mf) · [Editable assembly](ld2450.FCStd) · [Assembly sequence and fit checks](../../ASSEMBLY.md) · [Hardware configuration](https://djlsbusa.com/smart-home/ceilingsense-duo/install/?radar=ld2450&pir=0&still=1)
 
+## Three-tab face retention
+
+The tab beside the climate chamber seats in the third window of the matching 52 mm sleeve. Use the [two-plate replacement project](ld2450-face-pair.3mf) or print **Carrier.stl** and **Sleeve.stl** together to upgrade the face retention. The screw and nut quantities are the same. Seat the carrier evenly and check engagement at all three points. For removal, support the disk, release one notch at a time with a thin plastic pick and hold that edge slightly lowered while moving to the next. Check all three on the bench with the wiring installed.
+
+![Added tab and its barrel window](third-tab.png)
+
 ## LD2450 cable fit
 
 The black header takes a **1×4 female socket on 2.00 mm pitch** for 0.50 mm square posts. The white side-entry socket takes the **1.50 mm ZH-style four-pin cable**. Either interface supplies the same four signals. Use one and follow the board markings for 5V, GND, TX and RX. The existing face can be used with the exposed pins if the female body and inward-routed leads clear the sleeve and light-board saddle. At the assumed header centre, an 8.2 × 3.2 mm body 5.5 mm tall above the PCB cleared the sleeve in CAD. At 6.0 mm it hit the clamp shelf. Check the assembled height, including the wire exit, on the actual plug. [Hi-Link manual §4](https://catalog.tinytronics.nl/product_files/006000_HLK-LD2450-Instruction-Manual.pdf)

@@ -11,13 +11,16 @@ parser.add_argument("kit",choices=['ld2450','ld2460','closet-pir-2450-2410c','cl
 parser.add_argument('--connector-coupon', action='store_true',
                     help='Export just the 52 mm LD2450 plug-fit test plate.')
 parser.add_argument('--mount-test', action='store_true', help='Bench-test the XIAO wall mount and, for the 52 mm kit, a working clamp section.')
+parser.add_argument('--face-pair', action='store_true', help='52 mm replacement carrier and sleeve only.')
 args=parser.parse_args()
+if args.face_pair and (args.mount_test or args.connector_coupon or args.kit!='ld2450'):
+    parser.error('Select the 52 mm kit and only the face-pair option.')
 if args.mount_test and args.connector_coupon:parser.error('Choose one test plate.')
 kit=args.kit
 if args.connector_coupon and kit!='ld2450':
     parser.error('The plug-fit test plate belongs to the 52 mm LD2450 kit.')
 root=Path(__file__).resolve().parent.parent/'models'/kit
-project_name=kit+('-connector-fit.3mf' if args.connector_coupon else '-mount-test.3mf' if args.mount_test else '.3mf') 
+project_name=kit+('-connector-fit.3mf' if args.connector_coupon else '-mount-test.3mf' if args.mount_test else '-face-pair.3mf' if args.face_pair else '.3mf') 
 scratch=TemporaryDirectory(prefix='hallway-project-')
 temp=Path(scratch.name)
 app=Path('/Applications/BambuStudio.app/Contents')
@@ -83,6 +86,9 @@ if args.mount_test:
     samples=[obj('XIAO_wall_coupon',support=True)]
     if kit=='ld2450':samples.extend([obj('Swing_wall_coupon',support=True),obj('Swing_clamp_x2')])
     plates=[plate('Bench test - wall clips and captive clamp',samples)]
+if args.face_pair:
+    plates=[plate('52 mm three-tab carrier',[obj('Carrier')]),
+            plate('Matching barrel and roof',[obj('Sleeve',support=True)])]
 job=dump(temp/'assembly.json',dict(plates=plates))
 args=[str(app/'MacOS/BambuStudio'),'--debug','2','--load-settings',';'.join((machine,process)),'--load-filaments',';'.join(fils),'--load-assemble-list',job,'--outputdir',str(temp),'--export-3mf',project_name]
 subprocess.run(args,check=True)

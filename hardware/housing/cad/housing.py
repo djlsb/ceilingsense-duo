@@ -83,8 +83,8 @@ PLUG_H = 4.5
 PLUG_STROKE = 12.0
 LATCH_ANGLE = 26.0
 USE_SIDE_SOCKET = VARIANT == "ld2450"
-def front_angle(sign):
-    return LATCH_ANGLE if sign>0 and USE_SIDE_SOCKET else (0 if sign>0 else 180)
+THIRD_LATCH_ANGLE = -38.0  # Between the climate chamber and the LD2450 socket.
+trim_angles = (180, LATCH_ANGLE, THIRD_LATCH_ANGLE) if USE_SIDE_SOCKET else (180, 0)
 
 def clamp_coords(s):
     return rotate(s,CLAMP_ANGLE)
@@ -155,14 +155,15 @@ tube=combine([tube,bearing,rotate(bearing,180)])
 sleeve=combine([nose,clamp_coords(step.fuse(tube))])
 sleeve=cut(sleeve,[box(x,-2.9,1.09,3.0,5.8,1.0) for x in (27.9+EXTRA,-30.9-EXTRA)])
 if USE_SIDE_SOCKET:
-    # An extra latch window preserves the former window and the new wall mount.
-    slot=rotate(box(22+EXTRA,-3.05,8.50,4,6.10,3.02),LATCH_ANGLE)
-    pick=rotate(box(27.9+EXTRA,-2.9,1.09,3.0,5.8,1.0),LATCH_ANGLE)
+    latch_windows = []
+    for angle in trim_angles[1:]:
+        latch_windows.append(rotate(box(22+EXTRA,-3.05,8.50,4,6.10,3.02),angle))
+        latch_windows.append(rotate(box(27.9+EXTRA,-2.9,1.09,3.0,5.8,1.0),angle))
     # Relieve the bore and inner flange down to the entry. The continuous
     # outer flange covers the cutout. Allow .30 mm on the wide plug envelope.
     socket_relief=box(19.,PLUG_CY-PLUG_WIDTH/2-.30,1.0,
                       PLUG_END_X+.30-19.,PLUG_WIDTH+.60,13.0)
-    sleeve=cut(sleeve,[slot,pick,socket_relief])
+    sleeve=cut(sleeve,latch_windows+[socket_relief])
 # Opposing small pry entries on the skirt, directly beneath the snap beams.
 nose_skin=Part.makeCone(30.7+EXTRA,31.4+EXTRA,FACE_SKIN)
 skirt=cyl(0,0,FACE_SKIN-.05,31.4+EXTRA,CEILING-FACE_SKIN+.05).cut(cyl(0,0,FACE_SKIN-.1,30.55+EXTRA,3))
@@ -199,13 +200,13 @@ def place_edge(shape,x,y,angle):
     return translate(rotate(shape,angle),x,y)
 
 trim_beams=[]
-for sign in (-1,1):
+for angle in trim_angles:
     # A deeper window allows a longer flexure with a 1.70 mm thick web.
     beam=prism_xz([(21.88,1.02),(24.25,1.02),(24.25,8.81),(24.80,9.52),
                    (24.25,10.79),(24.25,11.35),(22.55,11.35),(22.55,2.72),
                    (22.49,2.32),(22.34,1.84),(22.14,1.48)],5.20)
-    beam=rotate(translate(beam,x=EXTRA),front_angle(sign))
-    trim_beams.append((sign,beam))
+    beam=rotate(translate(beam,x=EXTRA),angle)
+    trim_beams.append((angle,beam))
     face_parts.append(beam)
 
 def cradle_station(width,pad_sign):
@@ -403,9 +404,7 @@ keep('GY302_PCB',cut(lux_pcb,[cyl(*lux_xy(s*LUX_HOLE_HALF,LUX_HOLE_Y),LUX_Z-.1,1
 keep('GY302_die',lux(box(-1.55,DIE_OFFSET-1,LUX_Z-.85,3.1,2,.85)))
 keep('GY302_header',lux(box(-6,-LUX_L/2+.25,LUX_Z+1.6,12,2.75,6.5)))
 # Skirt scallops only at the ceiling edge; the visible disk stays continuous.
-pry=[box(x,-2.8,2.0,2.25,5.6,1.3) for x in (30.0+EXTRA,-32.25-EXTRA)]
-if USE_SIDE_SOCKET:
-    pry[0]=rotate(pry[0],LATCH_ANGLE)
+pry=[rotate(box(30.0+EXTRA,-2.8,2.0,2.25,5.6,1.3),angle) for angle in trim_angles]
 face=cut(combine(face_parts),vents+pry+optical_cuts)
 # Adafruit 4871 HC-SR312 / AM312. Keep the OEM Fresnel lens and holder.
 # Drawing lists 10 x 8 PCB; Adafruit lists 13.8 diameter. Crown profile,
@@ -731,17 +730,20 @@ def validate():
     assert translate(steel_nut,z=-.3).common(dog).Volume>.1
     # Flatten each snap just enough to pass the entry bore. The shear is a
     # kinematic deflected envelope, not a polymer stress or fatigue simulation.
-    for sign,shape in trim_beams:
+    for angle,shape in trim_beams:
         if USE_SIDE_SOCKET:
             catches(shape,sleeve,-.9,'Trim hook catches behind sleeve window')
         beam=shape.common(slab(1.101,12))
-        radial=rotate(beam,-front_angle(sign))
+        radial=rotate(beam,-angle)
         assert .33 < radial.BoundBox.XMax-(24.45+EXTRA) < .40
         deflection=A.Matrix()
         deflection.A13=-.065
         deflection.A14=.065*1.1
-        flexed=rotate(radial.transformGeometry(deflection),front_angle(sign))
+        flexed=rotate(radial.transformGeometry(deflection),angle)
         clear(flexed,nose_ob,'Deflected hook passing sleeve')
+        if USE_SIDE_SOCKET and angle==THIRD_LATCH_ANGLE:
+            stationary=face.cut(shape).common(slab(2.8,12))
+            clear(flexed,stationary,'Third hook clears neighbouring mounts when released')
         for name,board in env.items():
             clear(flexed,board,'Deflected hook / '+name)
     # The board is tipped USB-first into the roof opening, then pressed sideways.

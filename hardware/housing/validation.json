@@ -121,6 +121,25 @@
           }
         ]
       },
+      "ld2450-face-pair": {
+        "slicer_result": "Success",
+        "toolpath_checks": [
+          {
+            "plate": 1,
+            "support_base_slots": [],
+            "support_interface_slots": []
+          },
+          {
+            "plate": 2,
+            "support_base_slots": [
+              1
+            ],
+            "support_interface_slots": [
+              3
+            ]
+          }
+        ]
+      },
       "ld2450-mount-test": {
         "slicer_result": "Success",
         "toolpath_checks": [
@@ -134,7 +153,10 @@
             ]
           }
         ]
-      }
+      },
+      "face_snap_count": 3,
+      "added_snap_angle_deg": -38,
+      "physical_three_snap_fit": "pending"
     },
     "ld2460": {
       "validated_STL_meshes": 12,

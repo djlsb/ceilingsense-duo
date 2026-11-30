@@ -1,6 +1,6 @@
 {
   "product": "DJLsb CeilingSense Duo",
-  "revision": "Duo mechanical 4 — guided metal-nut clamps and wall snap tabs",
+  "revision": "Duo mechanical 4 family, 52 mm hallway kit revision 4.1",
   "default": "ld2450",
   "variants": [
     {
@@ -47,9 +47,12 @@
       "aligned_3mf": "models/ld2450/ld2450-aligned.3mf",
       "connector_fit_project": "models/ld2450/ld2450-connector-fit.3mf",
       "connector_fit_image": "models/ld2450/connector-fit.png",
-      "mechanical_revision": "Duo mechanical 4 — guided metal-nut clamps and wall snap tabs",
+      "mechanical_revision": "Duo mechanical 4.1 — three-tab 52 mm carrier and sleeve",
       "mount_guide": "ASSEMBLY.md#clamp-install-and-service",
-      "mount_coupon_project": "models/ld2450/ld2450-mount-test.3mf"
+      "mount_coupon_project": "models/ld2450/ld2450-mount-test.3mf",
+      "face_snap_count": 3,
+      "face_snap_image": "models/ld2450/third-tab.png",
+      "face_pair_project": "models/ld2450/ld2450-face-pair.3mf"
     },
     {
       "id": "ld2460",
@@ -392,18 +395,18 @@
         },
         {
           "plate": 3,
-          "time": "40m 29s",
-          "model_g": 7.77
+          "time": "40m 55s",
+          "model_g": 7.87
         },
         {
           "plate": 4,
-          "time": "3h 6m 11s",
-          "model_g": 43.48
+          "time": "3h 8m 34s",
+          "model_g": 43.8
         },
         {
           "plate": 5,
-          "time": "1h 36m 3s",
-          "model_g": 13.25
+          "time": "1h 36m 14s",
+          "model_g": 13.3
         }
       ]
     },
