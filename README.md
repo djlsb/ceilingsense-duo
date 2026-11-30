@@ -52,4 +52,4 @@ The [firmware source](source/) contains the Matter sketch, Bluetooth beacon, rec
 
 ## Home Assistant companion
 
-After pairing the sensor through Matter or BTHome, install [CeilingSense Duo for Home Assistant](https://github.com/djlsb/ceilingsense-duo-home-assistant). It links a paired device to a local setup panel and creates an editable dashboard for that sensor. The [companion releases](https://github.com/djlsb/ceilingsense-duo-home-assistant/releases) include a manual installation ZIP.
+[Open the dashboard installation guide](https://djlsbusa.com/smart-home/ceilingsense-duo/release/dashboard.html). After pairing the sensor through Matter or BTHome, install [CeilingSense Duo for Home Assistant](https://github.com/djlsb/ceilingsense-duo-home-assistant). It links a paired device to a local setup panel and creates an editable dashboard for that sensor. The [companion releases](https://github.com/djlsb/ceilingsense-duo-home-assistant/releases) include a manual installation ZIP.
