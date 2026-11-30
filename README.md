@@ -1,6 +1,6 @@
 # DJLsb CeilingSense Duo
 
-A recessed DIY presence sensor for Home Assistant. The R7 enclosure brings an LD2450 multi-target radar, an LD2410C presence radar, a BH1750 light sensor and an AHT20 + BMP280 environmental board together behind a circular ceiling trim. A Seeed Studio XIAO ESP32C6 provides control and a rear USB-C connection.
+A recessed DIY presence sensor for Home Assistant. Choose a standard dual-radar face or a closet model with a projecting PIR lens. A Seeed Studio XIAO ESP32C6 connects the selected motion sensors, BH1750 light sensor and AHT20 + BMP280 environmental board. The USB-C connection is accessible from the rear.
 
 ![Generated product illustration of the standard CeilingSense Duo kit and its electronics](docs/images/standard-components.webp)
 
@@ -10,7 +10,24 @@ These product illustrations use the enclosure CAD and component photographs as r
 
 Component photo references include Hi-Link’s [LD2450](https://www.hlktech.net/index.php?cateid=755&id=1157) and [LD2410C](https://www.hlktech.com/Goods-239.html), Seeed Studio’s [XIAO ESP32C6](https://wiki.seeedstudio.com/xiao_esp32c6_getting_started/), ElectroPeak’s [GY-302 BH1750 board](https://electropeak.com/gy-302-bh1750-digital-light-intensity-illuminance-module), and the [AHT20 + BMP280 breakout](https://lab-rocks.com/product/86).
 
-## Build the LD2450 enclosure
+## Choose an enclosure and sensor combination
+
+Eight configurations share four print kits. Each has a populated FreeCAD assembly and build guide. The print kit includes fit coupons, a five-plate Bambu Studio project, an aligned two-material 3MF and separate STLs.
+
+| Build | Ceiling opening | Guide and downloads |
+| --- | ---: | --- |
+| Standard + LD2450 + LD2410C | 52 mm | [Open guide](hardware/housing/models/ld2450/build.md) |
+| Standard + LD2460 + LD2410C | 88 mm | [Open guide](hardware/housing/models/ld2460/build.md) |
+| Closet PIR | 76 mm | [Open guide](hardware/housing/models/closet-pir/build.md) |
+| Closet PIR + LD2410C | 76 mm | [Open guide](hardware/housing/models/closet-pir-2410c/build.md) |
+| Closet PIR + LD2450 | 76 mm | [Open guide](hardware/housing/models/closet-pir-2450/build.md) |
+| Closet PIR + LD2460 | 88 mm | [Open guide](hardware/housing/models/closet-pir-2460/build.md) |
+| Closet PIR + LD2450 + LD2410C | 76 mm | [Open guide](hardware/housing/models/closet-pir-2450-2410c/build.md) |
+| Closet PIR + LD2460 + LD2410C | 88 mm | [Open guide](hardware/housing/models/closet-pir-2460-2410c/build.md) |
+
+Start with the coupons before cutting a ceiling. Dimensions and clip clearances were checked in CAD. Twenty plates sliced successfully. Printed fit and in-room performance still need first-article testing. [Assembly sequence](hardware/housing/ASSEMBLY.md) · [Validation results](hardware/housing/STATUS.md) · [Parametric CAD source](hardware/housing/cad/)
+
+## Earlier R7 LD2450 files
 
 - [Editable FreeCAD assembly](hardware/r7/ceilingsense-duo-r7.FCStd)
 - [Five-plate Bambu Studio project](hardware/r7/ceilingsense-duo-r7.3mf)

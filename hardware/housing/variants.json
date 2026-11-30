@@ -1,0 +1,499 @@
+{
+  "product": "DJLsb CeilingSense Duo",
+  "revision": "Duo mechanical 1",
+  "default": "ld2450",
+  "variants": [
+    {
+      "id": "ld2450",
+      "label": "Standard + LD2450 + LD2410C",
+      "default": true,
+      "room": "standard",
+      "radar": "ld2450",
+      "pir": false,
+      "still": true,
+      "kit": "ld2450",
+      "cutout_mm": 52,
+      "trim_od_mm": 62.8,
+      "sleeve_od_mm": 51.1,
+      "projection_mm": 3.1,
+      "lens_projection_beyond_trim_mm": 0,
+      "drywall_range_mm": [
+        12,
+        32
+      ],
+      "rear_roof_from_ceiling_mm": 57.9,
+      "rear_fork_from_ceiling_mm": 60.14,
+      "rear_depth_with_modeled_plug_mm": 81.9,
+      "pcb_bom": [
+        "Seeed XIAO ESP32C6",
+        "GY-302 BH1750",
+        "AHT20 + BMP280 breakout",
+        "HLK-LD2450",
+        "HLK-LD2410C"
+      ],
+      "fasteners": [
+        "4 \u00d7 M3 \u00d7 30 mm 90\u00b0 flat-head screws",
+        "4 \u00d7 M3 hex nuts (5.5 mm AF)",
+        "2 \u00d7 M2.5 \u00d7 8 mm pan-head screws"
+      ],
+      "installer": "https://djlsbusa.com/smart-home/ceilingsense-duo/install/?radar=ld2450&pir=0&still=1",
+      "freecad": "models/ld2450/ld2450.FCStd",
+      "parametric_source": "cad/housing.py",
+      "stl_zip": "models/ld2450/ld2450-stl.zip",
+      "project_3mf": "models/ld2450/ld2450.3mf",
+      "assembly_image": "models/ld2450/assembly.png",
+      "guide": "models/ld2450/build.md",
+      "physical_fit": "first article pending",
+      "pir_part": null,
+      "aligned_3mf": "models/ld2450/ld2450-aligned.3mf"
+    },
+    {
+      "id": "ld2460",
+      "label": "Standard + LD2460 + LD2410C",
+      "default": false,
+      "room": "standard",
+      "radar": "ld2460",
+      "pir": false,
+      "still": true,
+      "kit": "ld2460",
+      "cutout_mm": 88,
+      "trim_od_mm": 98.8,
+      "sleeve_od_mm": 87.1,
+      "projection_mm": 3.1,
+      "lens_projection_beyond_trim_mm": 0,
+      "drywall_range_mm": [
+        12,
+        32
+      ],
+      "rear_roof_from_ceiling_mm": 57.9,
+      "rear_fork_from_ceiling_mm": 60.14,
+      "rear_depth_with_modeled_plug_mm": 81.9,
+      "pcb_bom": [
+        "Seeed XIAO ESP32C6",
+        "GY-302 BH1750",
+        "AHT20 + BMP280 breakout",
+        "HLK-LD2460",
+        "HLK-LD2410C"
+      ],
+      "fasteners": [
+        "4 \u00d7 M3 \u00d7 30 mm 90\u00b0 flat-head screws",
+        "4 \u00d7 M3 hex nuts (5.5 mm AF)",
+        "2 \u00d7 M2.5 \u00d7 8 mm pan-head screws"
+      ],
+      "installer": "https://djlsbusa.com/smart-home/ceilingsense-duo/install/?radar=ld2460&pir=0&still=1",
+      "freecad": "models/ld2460/ld2460.FCStd",
+      "parametric_source": "cad/housing.py",
+      "stl_zip": "models/ld2460/ld2460-stl.zip",
+      "project_3mf": "models/ld2460/ld2460.3mf",
+      "assembly_image": "models/ld2460/assembly.png",
+      "guide": "models/ld2460/build.md",
+      "physical_fit": "first article pending",
+      "pir_part": null,
+      "aligned_3mf": "models/ld2460/ld2460-aligned.3mf"
+    },
+    {
+      "id": "closet-pir",
+      "label": "Closet PIR",
+      "default": false,
+      "room": "closet",
+      "radar": "none",
+      "pir": true,
+      "still": false,
+      "kit": "closet-pir-2450-2410c",
+      "cutout_mm": 76,
+      "trim_od_mm": 86.8,
+      "sleeve_od_mm": 75.1,
+      "projection_mm": 7.83,
+      "lens_projection_beyond_trim_mm": 4.73,
+      "drywall_range_mm": [
+        12,
+        32
+      ],
+      "rear_roof_from_ceiling_mm": 57.9,
+      "rear_fork_from_ceiling_mm": 60.14,
+      "rear_depth_with_modeled_plug_mm": 81.9,
+      "pcb_bom": [
+        "Seeed XIAO ESP32C6",
+        "GY-302 BH1750",
+        "AHT20 + BMP280 breakout",
+        "Adafruit #4871 Mini PIR"
+      ],
+      "fasteners": [
+        "4 \u00d7 M3 \u00d7 30 mm 90\u00b0 flat-head screws",
+        "4 \u00d7 M3 hex nuts (5.5 mm AF)",
+        "2 \u00d7 M2.5 \u00d7 8 mm pan-head screws",
+        "2 \u00d7 M2 \u00d7 5 mm pan-head screws for the PIR keeper"
+      ],
+      "installer": "https://djlsbusa.com/smart-home/ceilingsense-duo/install/?radar=none&pir=1&still=0",
+      "freecad": "models/closet-pir/closet-pir.FCStd",
+      "parametric_source": "cad/housing.py",
+      "stl_zip": "models/closet-pir-2450-2410c/closet-pir-2450-2410c-stl.zip",
+      "project_3mf": "models/closet-pir-2450-2410c/closet-pir-2450-2410c.3mf",
+      "assembly_image": "models/closet-pir/assembly.png",
+      "guide": "models/closet-pir/build.md",
+      "physical_fit": "first article pending",
+      "pir_part": "Adafruit 4871",
+      "aligned_3mf": "models/closet-pir-2450-2410c/closet-pir-2450-2410c-aligned.3mf"
+    },
+    {
+      "id": "closet-pir-2410c",
+      "label": "Closet PIR + LD2410C",
+      "default": false,
+      "room": "closet",
+      "radar": "none",
+      "pir": true,
+      "still": true,
+      "kit": "closet-pir-2450-2410c",
+      "cutout_mm": 76,
+      "trim_od_mm": 86.8,
+      "sleeve_od_mm": 75.1,
+      "projection_mm": 7.83,
+      "lens_projection_beyond_trim_mm": 4.73,
+      "drywall_range_mm": [
+        12,
+        32
+      ],
+      "rear_roof_from_ceiling_mm": 57.9,
+      "rear_fork_from_ceiling_mm": 60.14,
+      "rear_depth_with_modeled_plug_mm": 81.9,
+      "pcb_bom": [
+        "Seeed XIAO ESP32C6",
+        "GY-302 BH1750",
+        "AHT20 + BMP280 breakout",
+        "HLK-LD2410C",
+        "Adafruit #4871 Mini PIR"
+      ],
+      "fasteners": [
+        "4 \u00d7 M3 \u00d7 30 mm 90\u00b0 flat-head screws",
+        "4 \u00d7 M3 hex nuts (5.5 mm AF)",
+        "2 \u00d7 M2.5 \u00d7 8 mm pan-head screws",
+        "2 \u00d7 M2 \u00d7 5 mm pan-head screws for the PIR keeper"
+      ],
+      "installer": "https://djlsbusa.com/smart-home/ceilingsense-duo/install/?radar=none&pir=1&still=1",
+      "freecad": "models/closet-pir-2410c/closet-pir-2410c.FCStd",
+      "parametric_source": "cad/housing.py",
+      "stl_zip": "models/closet-pir-2450-2410c/closet-pir-2450-2410c-stl.zip",
+      "project_3mf": "models/closet-pir-2450-2410c/closet-pir-2450-2410c.3mf",
+      "assembly_image": "models/closet-pir-2410c/assembly.png",
+      "guide": "models/closet-pir-2410c/build.md",
+      "physical_fit": "first article pending",
+      "pir_part": "Adafruit 4871",
+      "aligned_3mf": "models/closet-pir-2450-2410c/closet-pir-2450-2410c-aligned.3mf"
+    },
+    {
+      "id": "closet-pir-2450",
+      "label": "Closet PIR + LD2450",
+      "default": false,
+      "room": "closet",
+      "radar": "ld2450",
+      "pir": true,
+      "still": false,
+      "kit": "closet-pir-2450-2410c",
+      "cutout_mm": 76,
+      "trim_od_mm": 86.8,
+      "sleeve_od_mm": 75.1,
+      "projection_mm": 7.83,
+      "lens_projection_beyond_trim_mm": 4.73,
+      "drywall_range_mm": [
+        12,
+        32
+      ],
+      "rear_roof_from_ceiling_mm": 57.9,
+      "rear_fork_from_ceiling_mm": 60.14,
+      "rear_depth_with_modeled_plug_mm": 81.9,
+      "pcb_bom": [
+        "Seeed XIAO ESP32C6",
+        "GY-302 BH1750",
+        "AHT20 + BMP280 breakout",
+        "HLK-LD2450",
+        "Adafruit #4871 Mini PIR"
+      ],
+      "fasteners": [
+        "4 \u00d7 M3 \u00d7 30 mm 90\u00b0 flat-head screws",
+        "4 \u00d7 M3 hex nuts (5.5 mm AF)",
+        "2 \u00d7 M2.5 \u00d7 8 mm pan-head screws",
+        "2 \u00d7 M2 \u00d7 5 mm pan-head screws for the PIR keeper"
+      ],
+      "installer": "https://djlsbusa.com/smart-home/ceilingsense-duo/install/?radar=ld2450&pir=1&still=0",
+      "freecad": "models/closet-pir-2450/closet-pir-2450.FCStd",
+      "parametric_source": "cad/housing.py",
+      "stl_zip": "models/closet-pir-2450-2410c/closet-pir-2450-2410c-stl.zip",
+      "project_3mf": "models/closet-pir-2450-2410c/closet-pir-2450-2410c.3mf",
+      "assembly_image": "models/closet-pir-2450/assembly.png",
+      "guide": "models/closet-pir-2450/build.md",
+      "physical_fit": "first article pending",
+      "pir_part": "Adafruit 4871",
+      "aligned_3mf": "models/closet-pir-2450-2410c/closet-pir-2450-2410c-aligned.3mf"
+    },
+    {
+      "id": "closet-pir-2460",
+      "label": "Closet PIR + LD2460",
+      "default": false,
+      "room": "closet",
+      "radar": "ld2460",
+      "pir": true,
+      "still": false,
+      "kit": "closet-pir-2460-2410c",
+      "cutout_mm": 88,
+      "trim_od_mm": 98.8,
+      "sleeve_od_mm": 87.1,
+      "projection_mm": 7.83,
+      "lens_projection_beyond_trim_mm": 4.73,
+      "drywall_range_mm": [
+        12,
+        32
+      ],
+      "rear_roof_from_ceiling_mm": 57.9,
+      "rear_fork_from_ceiling_mm": 60.14,
+      "rear_depth_with_modeled_plug_mm": 81.9,
+      "pcb_bom": [
+        "Seeed XIAO ESP32C6",
+        "GY-302 BH1750",
+        "AHT20 + BMP280 breakout",
+        "HLK-LD2460",
+        "Adafruit #4871 Mini PIR"
+      ],
+      "fasteners": [
+        "4 \u00d7 M3 \u00d7 30 mm 90\u00b0 flat-head screws",
+        "4 \u00d7 M3 hex nuts (5.5 mm AF)",
+        "2 \u00d7 M2.5 \u00d7 8 mm pan-head screws",
+        "2 \u00d7 M2 \u00d7 5 mm pan-head screws for the PIR keeper"
+      ],
+      "installer": "https://djlsbusa.com/smart-home/ceilingsense-duo/install/?radar=ld2460&pir=1&still=0",
+      "freecad": "models/closet-pir-2460/closet-pir-2460.FCStd",
+      "parametric_source": "cad/housing.py",
+      "stl_zip": "models/closet-pir-2460-2410c/closet-pir-2460-2410c-stl.zip",
+      "project_3mf": "models/closet-pir-2460-2410c/closet-pir-2460-2410c.3mf",
+      "assembly_image": "models/closet-pir-2460/assembly.png",
+      "guide": "models/closet-pir-2460/build.md",
+      "physical_fit": "first article pending",
+      "pir_part": "Adafruit 4871",
+      "aligned_3mf": "models/closet-pir-2460-2410c/closet-pir-2460-2410c-aligned.3mf"
+    },
+    {
+      "id": "closet-pir-2450-2410c",
+      "label": "Closet PIR + LD2450 + LD2410C",
+      "default": false,
+      "room": "closet",
+      "radar": "ld2450",
+      "pir": true,
+      "still": true,
+      "kit": "closet-pir-2450-2410c",
+      "cutout_mm": 76,
+      "trim_od_mm": 86.8,
+      "sleeve_od_mm": 75.1,
+      "projection_mm": 7.83,
+      "lens_projection_beyond_trim_mm": 4.73,
+      "drywall_range_mm": [
+        12,
+        32
+      ],
+      "rear_roof_from_ceiling_mm": 57.9,
+      "rear_fork_from_ceiling_mm": 60.14,
+      "rear_depth_with_modeled_plug_mm": 81.9,
+      "pcb_bom": [
+        "Seeed XIAO ESP32C6",
+        "GY-302 BH1750",
+        "AHT20 + BMP280 breakout",
+        "HLK-LD2450",
+        "HLK-LD2410C",
+        "Adafruit #4871 Mini PIR"
+      ],
+      "fasteners": [
+        "4 \u00d7 M3 \u00d7 30 mm 90\u00b0 flat-head screws",
+        "4 \u00d7 M3 hex nuts (5.5 mm AF)",
+        "2 \u00d7 M2.5 \u00d7 8 mm pan-head screws",
+        "2 \u00d7 M2 \u00d7 5 mm pan-head screws for the PIR keeper"
+      ],
+      "installer": "https://djlsbusa.com/smart-home/ceilingsense-duo/install/?radar=ld2450&pir=1&still=1",
+      "freecad": "models/closet-pir-2450-2410c/closet-pir-2450-2410c.FCStd",
+      "parametric_source": "cad/housing.py",
+      "stl_zip": "models/closet-pir-2450-2410c/closet-pir-2450-2410c-stl.zip",
+      "project_3mf": "models/closet-pir-2450-2410c/closet-pir-2450-2410c.3mf",
+      "assembly_image": "models/closet-pir-2450-2410c/assembly.png",
+      "guide": "models/closet-pir-2450-2410c/build.md",
+      "physical_fit": "first article pending",
+      "pir_part": "Adafruit 4871",
+      "aligned_3mf": "models/closet-pir-2450-2410c/closet-pir-2450-2410c-aligned.3mf"
+    },
+    {
+      "id": "closet-pir-2460-2410c",
+      "label": "Closet PIR + LD2460 + LD2410C",
+      "default": false,
+      "room": "closet",
+      "radar": "ld2460",
+      "pir": true,
+      "still": true,
+      "kit": "closet-pir-2460-2410c",
+      "cutout_mm": 88,
+      "trim_od_mm": 98.8,
+      "sleeve_od_mm": 87.1,
+      "projection_mm": 7.83,
+      "lens_projection_beyond_trim_mm": 4.73,
+      "drywall_range_mm": [
+        12,
+        32
+      ],
+      "rear_roof_from_ceiling_mm": 57.9,
+      "rear_fork_from_ceiling_mm": 60.14,
+      "rear_depth_with_modeled_plug_mm": 81.9,
+      "pcb_bom": [
+        "Seeed XIAO ESP32C6",
+        "GY-302 BH1750",
+        "AHT20 + BMP280 breakout",
+        "HLK-LD2460",
+        "HLK-LD2410C",
+        "Adafruit #4871 Mini PIR"
+      ],
+      "fasteners": [
+        "4 \u00d7 M3 \u00d7 30 mm 90\u00b0 flat-head screws",
+        "4 \u00d7 M3 hex nuts (5.5 mm AF)",
+        "2 \u00d7 M2.5 \u00d7 8 mm pan-head screws",
+        "2 \u00d7 M2 \u00d7 5 mm pan-head screws for the PIR keeper"
+      ],
+      "installer": "https://djlsbusa.com/smart-home/ceilingsense-duo/install/?radar=ld2460&pir=1&still=1",
+      "freecad": "models/closet-pir-2460-2410c/closet-pir-2460-2410c.FCStd",
+      "parametric_source": "cad/housing.py",
+      "stl_zip": "models/closet-pir-2460-2410c/closet-pir-2460-2410c-stl.zip",
+      "project_3mf": "models/closet-pir-2460-2410c/closet-pir-2460-2410c.3mf",
+      "assembly_image": "models/closet-pir-2460-2410c/assembly.png",
+      "guide": "models/closet-pir-2460-2410c/build.md",
+      "physical_fit": "first article pending",
+      "pir_part": "Adafruit 4871",
+      "aligned_3mf": "models/closet-pir-2460-2410c/closet-pir-2460-2410c-aligned.3mf"
+    }
+  ],
+  "print_kits": {
+    "ld2450": {
+      "cutout_mm": 52,
+      "stl_count": 12,
+      "plates_sliced": 5,
+      "plate_estimates": [
+        {
+          "plate": 1,
+          "time": "18m 46s",
+          "model_g": 1.21
+        },
+        {
+          "plate": 2,
+          "time": "10m 22s",
+          "model_g": 0.31
+        },
+        {
+          "plate": 3,
+          "time": "40m 24s",
+          "model_g": 7.76
+        },
+        {
+          "plate": 4,
+          "time": "1h 41m 17s",
+          "model_g": 29.18
+        },
+        {
+          "plate": 5,
+          "time": "25m 50s",
+          "model_g": 4.91
+        }
+      ]
+    },
+    "ld2460": {
+      "cutout_mm": 88,
+      "stl_count": 13,
+      "plates_sliced": 5,
+      "plate_estimates": [
+        {
+          "plate": 1,
+          "time": "18m 47s",
+          "model_g": 1.21
+        },
+        {
+          "plate": 2,
+          "time": "10m 22s",
+          "model_g": 0.31
+        },
+        {
+          "plate": 3,
+          "time": "49m 19s",
+          "model_g": 14.59
+        },
+        {
+          "plate": 4,
+          "time": "3h 17m 42s",
+          "model_g": 88.09
+        },
+        {
+          "plate": 5,
+          "time": "36m 35s",
+          "model_g": 8.24
+        }
+      ]
+    },
+    "closet-pir-2450-2410c": {
+      "cutout_mm": 76,
+      "stl_count": 14,
+      "plates_sliced": 5,
+      "plate_estimates": [
+        {
+          "plate": 1,
+          "time": "18m 46s",
+          "model_g": 1.21
+        },
+        {
+          "plate": 2,
+          "time": "10m 22s",
+          "model_g": 0.31
+        },
+        {
+          "plate": 3,
+          "time": "48m 29s",
+          "model_g": 12.08
+        },
+        {
+          "plate": 4,
+          "time": "2h 45m 0s",
+          "model_g": 66.35
+        },
+        {
+          "plate": 5,
+          "time": "34m 30s",
+          "model_g": 7.41
+        }
+      ]
+    },
+    "closet-pir-2460-2410c": {
+      "cutout_mm": 88,
+      "stl_count": 15,
+      "plates_sliced": 5,
+      "plate_estimates": [
+        {
+          "plate": 1,
+          "time": "18m 47s",
+          "model_g": 1.21
+        },
+        {
+          "plate": 2,
+          "time": "10m 22s",
+          "model_g": 0.31
+        },
+        {
+          "plate": 3,
+          "time": "51m 30s",
+          "model_g": 14.68
+        },
+        {
+          "plate": 4,
+          "time": "3h 17m 42s",
+          "model_g": 88.09
+        },
+        {
+          "plate": 5,
+          "time": "41m 27s",
+          "model_g": 9.11
+        }
+      ]
+    }
+  },
+  "validation": "validation.json",
+  "status": "STATUS.md",
+  "assembly_guide": "ASSEMBLY.md"
+}

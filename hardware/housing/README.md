@@ -1,0 +1,18 @@
+# DJLsb CeilingSense Duo housing
+
+Select the fitted sensors before selecting a cutout. Standard hallway, kitchen and dining builds have a closed radar face. Closet PIR builds expose the Adafruit #4871 factory lens. Eight hardware configurations use four print kits. Each configuration has its own editable populated assembly, illustration and fitted-only wiring list.
+
+| Configuration | Cutout | Trim | Files and fit guide |
+|---|---:|---:|---|
+| Standard + LD2450 + LD2410C | 52 mm | 62.8 mm | [Open](models/ld2450/build.md) |
+| Standard + LD2460 + LD2410C | 88 mm | 98.8 mm | [Open](models/ld2460/build.md) |
+| Closet PIR | 76 mm | 86.8 mm | [Open](models/closet-pir/build.md) |
+| Closet PIR + LD2410C | 76 mm | 86.8 mm | [Open](models/closet-pir-2410c/build.md) |
+| Closet PIR + LD2450 | 76 mm | 86.8 mm | [Open](models/closet-pir-2450/build.md) |
+| Closet PIR + LD2460 | 88 mm | 98.8 mm | [Open](models/closet-pir-2460/build.md) |
+| Closet PIR + LD2450 + LD2410C | 76 mm | 86.8 mm | [Open](models/closet-pir-2450-2410c/build.md) |
+| Closet PIR + LD2460 + LD2410C | 88 mm | 98.8 mm | [Open](models/closet-pir-2460-2410c/build.md) |
+
+[Assembly and first-article checks](ASSEMBLY.md) · [Machine-readable catalog](variants.json) · [Parametric FreeCAD source](cad/housing.py)
+
+[Verification and open fit measurements](STATUS.md) · [PCB clip and release close-ups](illustrations/retainers.png) · [Light pipe installation](illustrations/light-pipe.png)

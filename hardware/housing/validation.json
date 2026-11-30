@@ -1,0 +1,97 @@
+{
+  "date": "2026-11-29",
+  "physical_test": "pending",
+  "configurations": {
+    "ld2450": {
+      "solid_clearances_and_insertion": "pass",
+      "saved_CAD_reopened_with_fitted_board_selection": true
+    },
+    "ld2460": {
+      "solid_clearances_and_insertion": "pass",
+      "saved_CAD_reopened_with_fitted_board_selection": true
+    },
+    "closet-pir": {
+      "solid_clearances_and_insertion": "pass",
+      "saved_CAD_reopened_with_fitted_board_selection": true
+    },
+    "closet-pir-2410c": {
+      "solid_clearances_and_insertion": "pass",
+      "saved_CAD_reopened_with_fitted_board_selection": true
+    },
+    "closet-pir-2450": {
+      "solid_clearances_and_insertion": "pass",
+      "saved_CAD_reopened_with_fitted_board_selection": true
+    },
+    "closet-pir-2460": {
+      "solid_clearances_and_insertion": "pass",
+      "saved_CAD_reopened_with_fitted_board_selection": true
+    },
+    "closet-pir-2450-2410c": {
+      "solid_clearances_and_insertion": "pass",
+      "saved_CAD_reopened_with_fitted_board_selection": true
+    },
+    "closet-pir-2460-2410c": {
+      "solid_clearances_and_insertion": "pass",
+      "saved_CAD_reopened_with_fitted_board_selection": true
+    }
+  },
+  "print_kits": {
+    "ld2450": {
+      "validated_STL_meshes": 12,
+      "print_plates_sliced": 5,
+      "slicer_return_code": 0,
+      "slicer_message": "Success.",
+      "per_plate_material": [
+        "PLA",
+        "PETG",
+        "PLA",
+        "PLA",
+        "PLA"
+      ],
+      "installed_coordinates_checked_against_CAD": true
+    },
+    "ld2460": {
+      "validated_STL_meshes": 13,
+      "print_plates_sliced": 5,
+      "slicer_return_code": 0,
+      "slicer_message": "Success.",
+      "per_plate_material": [
+        "PLA",
+        "PETG",
+        "PLA",
+        "PLA",
+        "PLA"
+      ],
+      "installed_coordinates_checked_against_CAD": true
+    },
+    "closet-pir-2450-2410c": {
+      "validated_STL_meshes": 14,
+      "print_plates_sliced": 5,
+      "slicer_return_code": 0,
+      "slicer_message": "Success.",
+      "per_plate_material": [
+        "PLA",
+        "PETG",
+        "PLA",
+        "PLA",
+        "PLA"
+      ],
+      "installed_coordinates_checked_against_CAD": true
+    },
+    "closet-pir-2460-2410c": {
+      "validated_STL_meshes": 15,
+      "print_plates_sliced": 5,
+      "slicer_return_code": 0,
+      "slicer_message": "Success.",
+      "per_plate_material": [
+        "PLA",
+        "PETG",
+        "PLA",
+        "PLA",
+        "PLA"
+      ],
+      "installed_coordinates_checked_against_CAD": true
+    }
+  },
+  "slicer_note": "Bambu Studio returned Success for all plates. During preview its G-code processor logged T65535 on the stock H3C tool-unload command. Projects contain geometry and settings. Slice for the target machine."
+}
