@@ -2,7 +2,13 @@
 
 A recessed DIY presence sensor for Home Assistant. The R7 enclosure brings an LD2450 multi-target radar, an LD2410C presence radar, a BH1750 light sensor and an AHT20 + BMP280 environmental board together behind a circular ceiling trim. A Seeed Studio XIAO ESP32C6 provides control and a rear USB-C connection.
 
-![CAD rendering of the fully assembled R7 ceiling sensor, showing the room-facing trim and the recessed sleeve](docs/images/assembly-hero.webp)
+![Generated product illustration of the standard CeilingSense Duo kit and its electronics](docs/images/standard-components.webp)
+
+![Generated service-side assembly illustration showing the radar boards on the open carrier](docs/images/populated-service-view.webp)
+
+These product illustrations use the enclosure CAD and component photographs as references. For the modeled fit, see the [assembled enclosure](docs/images/assembly-hero.webp) and [open carrier with the board envelopes](docs/images/inside-carrier.webp).
+
+Component photo references include Hi-Link’s [LD2450](https://www.hlktech.net/index.php?cateid=755&id=1157) and [LD2410C](https://www.hlktech.com/Goods-239.html), Seeed Studio’s [XIAO ESP32C6](https://wiki.seeedstudio.com/xiao_esp32c6_getting_started/), ElectroPeak’s [GY-302 BH1750 board](https://electropeak.com/gy-302-bh1750-digital-light-intensity-illuminance-module), and the [AHT20 + BMP280 breakout](https://lab-rocks.com/product/86).
 
 ## Build the LD2450 enclosure
 
