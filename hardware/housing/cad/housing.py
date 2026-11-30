@@ -942,9 +942,8 @@ def export():
         if name not in ('XIAO_wall_coupon','Fit_coupon','Clip_coupon','Swing_wall_coupon','Upright_control','Optic_fixture','PIR_coupon','Tracker_fit','Connector_carrier_coupon','Connector_sleeve_coupon'):add(name,view,printed)
         if name=='Swing_clamp_x2':add('Opposite_clamp',rotate(view,180),printed)
         if name=='XIAO_heel_keeper':sh=gate
-        # The side slot opens in -Y. Place that plane on the bed so its back
-        # wall spans only the 2.02 mm pocket height in the new print frame.
-        if name=='Swing_clamp_x2':sh=rotate(sh,90,V(1,0,0))
+        # The square nut loads along +Y. Expose its -Y mouth on top of the print.
+        if name=='Swing_clamp_x2':sh=rotate(sh,-90,V(1,0,0))
         if name=='Swing_wall_coupon':sh=rotate(sh,-90,V(0,1,0))
         if name=='Light_pipe':sh=rotate(sh,90,V(0,1,0))
         if not shell_owner:continue

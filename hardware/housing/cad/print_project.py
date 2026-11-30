@@ -14,7 +14,7 @@ parser.add_argument('--mount-test', action='store_true', help='Bench-test the XI
 parser.add_argument('--face-pair', action='store_true', help='52 mm replacement carrier and sleeve only.')
 parser.add_argument('--barrel', action='store_true', help='52 mm reinforced replacement barrel only.')
 parser.add_argument('--xiao-fit',action='store_true',help='Actual 52 mm USB wall and removable heel keeper.')
-parser.add_argument('--wings', action='store_true', help='Matched pair of common swing wings, nut mouths down.')
+parser.add_argument('--wings', action='store_true', help='Matched pair of common swing wings, nut mouths up.')
 args=parser.parse_args()
 if args.wings and (args.kit!='ld2450' or args.barrel or args.face_pair or args.mount_test or args.connector_coupon or args.xiao_fit):
     parser.error('Use ld2450 --wings for the common pair.')
@@ -80,10 +80,13 @@ def obj(name,slot=1,support=False):
             if name=='Sleeve':
                 d['print_params'].update(wall_loops='5')
     if name=='Swing_clamp_x2':
-        d['print_params'].update(support_type='tree(auto)',support_style='tree_slim',
-            support_on_build_plate_only='1',support_object_xy_distance='0.48',
-            support_remove_small_overhang='0',support_threshold_angle='46',
-            tree_support_wall_count='1',tree_support_tip_diameter='0.8')
+        # The tapered free end has a shallow external underside. Bed-only trees
+        # can reach it from below while the blind nut pocket opens at the top.
+        d['print_params']={'enable_support':'1','support_type':'tree(auto)',
+                           'support_style':'tree_slim','support_on_build_plate_only':'1',
+                           'support_threshold_angle':'28','support_object_xy_distance':'0.48',
+                           'tree_support_wall_count':'1','brim_type':'outer_only','brim_width':'3',
+                           'brim_object_gap':'0.10'}
     if slot==2:
         d['print_params']={'sparse_infill_density':'100%','wall_loops':'8',
                            'top_surface_pattern':'concentric','bottom_surface_pattern':'concentric'}
@@ -91,7 +94,7 @@ def obj(name,slot=1,support=False):
             d['print_params'].update(brim_type='outer_only',brim_width='3',brim_object_gap='0.15')
     return d
 def plate(name,objs):return dict(plate_name=name,need_arrange=True,objects=objs)
-hardware=[obj('Sleeve',support=True),obj('Swing_clamp_x2',support=True),obj('Air_pod_lid')]
+hardware=[obj('Sleeve',support=True),obj('Swing_clamp_x2'),obj('Air_pod_lid')]
 hardware[1]['count']=2
 if kit=='ld2450':hardware.append(obj('XIAO_heel_keeper'))
 plates=[plate('01 - PLA optical test socket and saddle',[obj('Optic_fixture'),obj('Lux_saddle',support=True)]),
@@ -107,7 +110,7 @@ if kit=='ld2450':
         plates[-1]['objects'].extend(connector_test+[obj('Swing_wall_coupon',support=True)])
 if args.mount_test:
     samples=[obj('XIAO_wall_coupon',support=True)]
-    if kit=='ld2450':samples.extend([obj('Swing_wall_coupon',support=True),obj('Swing_clamp_x2',support=True),obj('XIAO_heel_keeper')])
+    if kit=='ld2450':samples.extend([obj('Swing_wall_coupon',support=True),obj('Swing_clamp_x2'),obj('XIAO_heel_keeper')])
     plates=[plate('Bench test - wall clips and captive clamp',samples)]
 if args.face_pair:
     plates=[plate('52 mm three-tab carrier',[obj('Carrier')]),
@@ -117,9 +120,9 @@ if args.barrel:
 if args.xiao_fit:
     plates=[plate('XIAO - test the board and USB cable',[obj('XIAO_wall_coupon',support=True),obj('XIAO_heel_keeper')])]
 if args.wings:
-    pair=obj('Swing_clamp_x2',support=True)
+    pair=obj('Swing_clamp_x2')
     pair['count']=2
-    plates=[plate('Two drywall wings - nut mouths on plate',[pair])]
+    plates=[plate('Two drywall wings - nut mouths up',[pair])]
 job=dump(temp/'assembly.json',dict(plates=plates))
 args=[str(app/'MacOS/BambuStudio'),'--debug','2','--load-settings',';'.join((machine,process)),'--load-filaments',';'.join(fils),'--load-assemble-list',job,'--outputdir',str(temp),'--export-3mf',project_name]
 subprocess.run(args,check=True)

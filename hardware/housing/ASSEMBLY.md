@@ -44,7 +44,7 @@ The clamp sequence below also shows the earlier XIAO mount. The 52 mm revision u
 
 **Try the [52 mm bench-test plate](models/ld2450/ld2450-mount-test.3mf) first.** It contains a section of the actual screw seat and rear bearing, one wing, and the populated-board wall-mount coupon. Use one M3 × 40 screw, one M3 DIN 562 square nut and one locknut from the installation hardware. Test the guide, nut capture and full travel. Then fit the actual soldered XIAO with its sliding keeper and cycle its USB plug. The receptacle should fully mate, the overmold should clear the roof, and the PCB should stay captured when the cable is unplugged. The CAD allows 0.29 mm of metal shell beyond the roof. If the plug bottoms against the print before seating, check the nose projection with that board and cable.
 
-The common [two-wing print plate](models/ld2450/ld2450-wings.3mf) places the rectangular nut mouths on the bed. Pull the thin support out through each mouth after cooling. [Removal and nut fit](models/ld2450/build.md#where-the-square-nuts-go).
+Print both wings with the rectangular nut openings up. After cooling, peel away the outer brim and the supports under the exterior overhang. The nut slot and screw bore print clear. [Two-wing print plate](models/ld2450/ld2450-wings.3mf) · [Nut installation](models/ld2450/build.md#where-the-square-nuts-go)
 
 [See the nut entry slot and a cutaway of the seated nut](models/ld2450/clamp-nut.png).
 

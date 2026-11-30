@@ -17,4 +17,4 @@ Revision 4.2 supplies the [reinforced 52 mm barrel](models/ld2450/ld2450-barrel.
 
 Revision 4.3 applies to the 52 mm standard housing. An integral XIAO clip broke and the earlier mount failed to retain the actual board. The [wall coupon and removable keeper](models/ld2450/ld2450-xiao-fit.3mf) are ready for a physical cable-cycle test. The [wing detail](models/ld2450/clamp-nut.png) shows square-nut entry.
 
-All four print kits place both wing nut slots on the bed. The [dedicated two-wing project](models/ld2450/ld2450-wings.3mf) sliced with structural PLA support bases and Bambu Support For PLA contact layers inside both nut pockets. Confirm support release and nut fit on the printed pair.
+All four print kits, the mount test and the dedicated two-wing plate orient the nut openings up. A toolpath check found zero support inside the nut slots and screw bores of all 11 wing instances. Exterior contact layers use Bambu Support For PLA. Physical nut fit and support release await a bench print. [Two-wing project](models/ld2450/ld2450-wings.3mf)

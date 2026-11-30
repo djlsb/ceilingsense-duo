@@ -495,43 +495,54 @@
   },
   "slicer_note": "Bambu Studio returned Success for all plates. During preview its G-code processor logged T65535 on the stock H3C tool-unload command. Projects contain geometry and settings. Slice for the target machine.",
   "common_wings": {
-    "print_orientation": "Side loading slot down; screw hole horizontal.",
+    "print_orientation": "Rectangular nut opening up and screw bore horizontal.",
     "dedicated_pair": "models/ld2450/ld2450-wings.3mf",
     "wing_height_on_bed_mm": 6.6,
+    "estimated_pair_time": "18m 44s",
     "support_base_slot": 1,
     "support_interface_slot": 3,
-    "pocket_toolpath_hits_count_min_z_max_z": {
-      "(0, 'Support', 0)": [
-        236,
-        0.2,
-        5.4
-      ],
-      "(1, 'Support', 0)": [
-        236,
-        0.2,
-        5.4
-      ],
-      "(0, 'Support transition', 0)": [
-        35,
-        4.0,
-        6.0
-      ],
-      "(1, 'Support transition', 0)": [
-        33,
-        4.0,
-        6.0
-      ],
-      "(0, 'Support interface', 2)": [
-        58,
-        4.4,
-        6.0
-      ],
-      "(1, 'Support interface', 2)": [
-        58,
-        4.4,
-        6.0
-      ]
+    "support_interface": "Bambu Support For PLA",
+    "support_location": "Under exterior overhangs",
+    "toolpath_checks": {
+      "closet-pir-2450-2410c": {
+        "plate": 4,
+        "wings_checked": 2,
+        "support_samples_in_square_nut_slot": 0,
+        "support_samples_in_round_screw_bore": 0
+      },
+      "closet-pir-2460-2410c": {
+        "plate": 4,
+        "wings_checked": 2,
+        "support_samples_in_square_nut_slot": 0,
+        "support_samples_in_round_screw_bore": 0
+      },
+      "ld2450": {
+        "plate": 4,
+        "wings_checked": 2,
+        "support_samples_in_square_nut_slot": 0,
+        "support_samples_in_round_screw_bore": 0
+      },
+      "ld2450-mount-test": {
+        "plate": 1,
+        "wings_checked": 1,
+        "support_samples_in_square_nut_slot": 0,
+        "support_samples_in_round_screw_bore": 0
+      },
+      "ld2450-wings": {
+        "plate": 1,
+        "wings_checked": 2,
+        "support_samples_in_square_nut_slot": 0,
+        "support_samples_in_round_screw_bore": 0
+      },
+      "ld2460": {
+        "plate": 4,
+        "wings_checked": 2,
+        "support_samples_in_square_nut_slot": 0,
+        "support_samples_in_round_screw_bore": 0
+      }
     },
+    "nominal_nut_insertion_sweep_intersection_mm3": 0,
+    "exported_mesh_volume_mm3": 429.0074,
     "physical_nut_insertion_and_support_release": "pending"
   }
 }

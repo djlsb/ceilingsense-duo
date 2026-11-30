@@ -404,8 +404,8 @@
         },
         {
           "plate": 4,
-          "time": "3h 8m 49s",
-          "model_g": 33.32
+          "time": "3h 2m 57s",
+          "model_g": 33.21
         },
         {
           "plate": 5,
@@ -436,8 +436,8 @@
         },
         {
           "plate": 4,
-          "time": "4h 15m 8s",
-          "model_g": 74.75
+          "time": "4h 9m 38s",
+          "model_g": 74.67
         },
         {
           "plate": 5,
@@ -468,8 +468,8 @@
         },
         {
           "plate": 4,
-          "time": "3h 49m 10s",
-          "model_g": 63.55
+          "time": "3h 43m 42s",
+          "model_g": 63.47
         },
         {
           "plate": 5,
@@ -500,8 +500,8 @@
         },
         {
           "plate": 4,
-          "time": "4h 15m 8s",
-          "model_g": 74.75
+          "time": "4h 9m 38s",
+          "model_g": 74.67
         },
         {
           "plate": 5,
@@ -516,5 +516,6 @@
   "assembly_guide": "ASSEMBLY.md",
   "support_interface_filament": "Bambu Support For PLA",
   "hardware_guide": "HARDWARE.md",
-  "common_wing_project": "models/ld2450/ld2450-wings.3mf"
+  "common_wing_project": "models/ld2450/ld2450-wings.3mf",
+  "common_wing_print_orientation": "Rectangular nut opening up and screw bore horizontal."
 }
