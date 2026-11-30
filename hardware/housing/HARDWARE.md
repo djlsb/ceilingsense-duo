@@ -1,6 +1,6 @@
 # Hardware for one CeilingSense Duo
 
-This list applies to mechanical revision 4 with the integral roof, wall-mounted XIAO snap tabs and guided drywall wings. Select the sensor combination before ordering boards. Counts below are for one complete unit. The fit-test parts reuse the same fasteners.
+This list applies to mechanical revision 4 with the integral roof, wall-mounted XIAO and guided drywall wings. Select the sensor combination before ordering boards. Counts below are for one complete unit. The fit-test parts reuse the same fasteners.
 
 ## Fasteners
 
@@ -13,12 +13,15 @@ This list applies to mechanical revision 4 with the integral roof, wall-mounted 
 
 The square nuts are the thin DIN 562 form. Their width and thickness determine whether they fit the pocket. The screw and nut must have matching M3 × 0.5 threads. The digital design uses nominal head and nut envelopes. Check the purchased fasteners in the working clamp sample. [Square-nut manufacturer's drawing](https://www.ettinger.de/en/product-datasheet/16e91da729cb7bd9251411ae2f9ca43a/create)
 
+[Square-nut slot and seated cutaway](models/ld2450/clamp-nut.png)
+
 ## Printed installation parts
 
 | Quantity | Part | Material |
 |---:|---|---|
 | 1 | Carrier, with radar seats and climate chamber | Opaque PLA |
-| 1 | Sleeve, integral roof and XIAO wall tabs | Opaque PLA |
+| 1 | Sleeve, integral roof and XIAO guides | Opaque PLA |
+| 1 for 52 mm | XIAO_heel_keeper, removable wall-mount retainer | PLA |
 | 2 | Guided swing wing, named Swing_clamp_x2 in the STL set | PLA |
 | 1 | Air_pod_lid | PLA |
 | 1 | Lux_saddle | Opaque PLA |

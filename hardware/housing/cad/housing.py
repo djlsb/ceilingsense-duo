@@ -499,23 +499,76 @@ nose_pocket=box(-XIAO_W/2-.32,board_y-.30,top-3.,XIAO_W+.64,XIAO_T+.6,2.)
 # Only the cut FR4 nose edge beside the USB shell bears against the end stops.
 for sign in (-1,1):
     roof=roof.fuse(box(sign*5.35-.42,board_y+.15,PCB_NOSE+.12,.84,XIAO_T-.30,top-PCB_NOSE-.12))
-mount_roots=[]
-wall_springs=[]
-# Reuse the carrier's cantilever-hook section, pointing from wall into cavity.
-# X remains across the PCB; the original section height becomes -Y.
-def on_wall(shape):
-    return translate(rotate(shape,90,V(1,0,0)),y=inner_flat)
-seat_depth=inner_flat-(board_y+XIAO_T)
-for x in (-6.2,6.2):
-    local=place_edge(edge_clip(0,seat_depth,3.4),x,HEEL,270)
-    wall_springs.append(on_wall(local))
-# Short-edge pads keep headers and the populated board faces clear.
-for x in (-6.8,6.3):
-    mount_roots.append(box(x,board_y+XIAO_T+.12,HEEL-.15,.5,inner_flat-board_y-XIAO_T-.02,.8))
-    mount_roots.append(box(-4.98 if x<0 else 4.60,board_y+XIAO_T+.12,PCB_NOSE-.6,.38,inner_flat-board_y-XIAO_T-.02,.6))
 # A straight recess in the inside roof lets the USB nose swing into its opening.
 roof=roof.cut(box(-10.15,board_y-4.2,PCB_NOSE-1.0,20.3,4.2,2.7))
-mount=combine([roof,*mount_roots,*wall_springs])
+# The 52 mm mount has fixed guide cheeks and a removable transverse heel
+# keeper. Local +Y is the keeper's insertion direction. USB loads act in Z.
+if USE_SIDE_SOCKET:
+    plug_recess=box(-7.0,board_y+XIAO_T+SHELL_H/2-4.5,top-.42,14.,9.,.6)
+    roof=roof.cut(plug_recess)
+    side_gap = .38
+    edge_x = XIAO_W/2 + side_gap
+    gate_top, gate_h = HEEL-.26, 3.20
+    gate_z = gate_top-gate_h
+    def mirrored(s):
+        return s.mirror(V(0,0,0),V(1,0,0))
+    cheek=box(edge_x,board_y-.55,HEEL,2.5,inner_flat-board_y+.70,top-HEEL-.05)
+    # Front-side ledge contacts the clear edge strip behind the switch region.
+    ledge=box(XIAO_W/2-.58,board_y+XIAO_T+.26,HEEL+2.0,
+              2.0,inner_flat-board_y-XIAO_T-.11,XIAO_L-5.7)
+    # Only the first 0.76 mm of the unpopulated USB-end backside enters here.
+    pocket=box(-5.1,board_y-1.90,PCB_NOSE-.76,10.2,1.62,top-PCB_NOSE+.76)
+    # Each guide captures a margin of the keeper between two thick shelves.
+    # A solid lateral bridge at the far end ties each shelf to the barrel.
+    y0=board_y-5.9
+    d=inner_flat+.14-y0
+    rail_width=5.85
+    bottom=box(edge_x,y0,gate_z-2.22,rail_width,d,2.0)
+    upper=box(edge_x,y0,gate_top+.22,rail_width,d,2.0)
+    side_wall=box(14.43,y0,gate_z-2.22,1.60,d,gate_h+4.44)
+    left_wall=box(-15.12,y0,gate_z-2.22,1.85,d,gate_h+4.44)
+    # Right-hand tooth has an open side window behind a stout retaining post.
+    post=box(13.28,y0,gate_z-2.22,1.84,2.8,gate_h+4.44)
+    rails=combine([bottom,upper,side_wall,post,mirrored(bottom),mirrored(upper),left_wall,
+                   cheek,mirrored(cheek),ledge,mirrored(ledge),pocket,roof])
+    nose_bridge=box(-5.1,board_y-4.45,top-.97,10.2,4.17,.97).cut(plug_recess)
+    mount=combine([rails,nose_bridge])
+    # Prints flat. The long release tongue bends sideways in the layer plane.
+    # The shelves support the rigid plate directly on both sides.
+    deck=box(-12.98,board_y-4.85,gate_z,23.18,13.95,gate_h)
+    bridge=box(9.95,board_y+6.9,gate_z,3.10,2.20,gate_h)
+    tongue=box(11.55,board_y-7.50,gate_z,1.50,16.45,gate_h)
+    outline=[(12.8,5.20),(13.94,5.20),(13.94,5.58),(13.05,8.15),(12.8,8.15)]
+    wire=Part.makePolygon([V(x,y,gate_z) for x,y in outline+[outline[0]]])
+    tooth=Part.Face(wire).extrude(V(0,0,gate_h))
+    # An upstand overlaps the clear middle of the PCB heel on its rear face.
+    heel_lip=box(-4.8,board_y-2.38,gate_top-.10,9.6,2.12,1.04)
+    # Positive end stop at the barrel flat, at a small clearance to the tooth.
+    fillet_r=.65
+    root_y=board_y+6.90
+    round_root=box(11.55-fillet_r,root_y-fillet_r,gate_z,fillet_r,fillet_r,gate_h).cut(
+        cyl(11.55-fillet_r,root_y-fillet_r,gate_z-.1,fillet_r,gate_h+.2))
+    gate=combine([deck,bridge,tongue,tooth,heel_lip,round_root])
+    # The deployed clamp tongue runs below the flat, beside the wall slot.
+    gate=gate.cut(box(DOG_X-2.0,DOG_Y-6.1,gate_z-.1,4.0,4.0,gate_h+.2)).removeSplitter()
+    stop=box(-12.95,board_y+9.34,gate_z-.5,8.0,inner_flat+.16-(board_y+9.34),gate_h+1.0)
+    mount=combine([mount,stop]).cut(plug_recess).removeSplitter()
+else:
+    mount_roots=[]
+    wall_springs=[]
+    # Reuse the carrier's cantilever-hook section, pointing from wall into cavity.
+    # X remains across the PCB; the original section height becomes -Y.
+    def on_wall(shape):
+        return translate(rotate(shape,90,V(1,0,0)),y=inner_flat)
+    seat_depth=inner_flat-(board_y+XIAO_T)
+    for x in (-6.2,6.2):
+        local=place_edge(edge_clip(0,seat_depth,3.4),x,HEEL,270)
+        wall_springs.append(on_wall(local))
+    # Short-edge pads keep headers and the populated board faces clear.
+    for x in (-6.8,6.3):
+        mount_roots.append(box(x,board_y+XIAO_T+.12,HEEL-.15,.5,inner_flat-board_y-XIAO_T-.02,.8))
+        mount_roots.append(box(-4.98 if x<0 else 4.60,board_y+XIAO_T+.12,PCB_NOSE-.6,.38,inner_flat-board_y-XIAO_T-.02,.6))
+    mount=combine([roof,*mount_roots,*wall_springs])
 sleeve=combine([sleeve,clamp_coords(mount)])
 # Gerber Edge.Cuts: 17.78 x 20.955 mm, 1.905 mm corner radii, Seeed v1.0.
 pcb=box(-XIAO_W/2,board_y,HEEL,XIAO_W,XIAO_T,XIAO_L)
@@ -543,6 +596,9 @@ for name in list(env):
 # Real wall, rear port and both snap tabs in the actual print orientation.
 coupon_shell=profile(25.1+EXTRA,18.65+EXTRA,HEEL-4.5,top-HEEL+4.5).cut(profile(23.9+EXTRA,17.45+EXTRA,HEEL-4.6,top-HEEL+5.5))
 xiao_coupon=combine([mount,coupon_shell.common(box(-12.2,inner_flat-.15,HEEL-4.6,24.4,2.2,top-HEEL+5.5))]).common(box(-12.2,board_y-5.2,HEEL-4.6,24.4,inner_flat-board_y+6.5,top-HEEL+5.5)).removeSplitter()
+if USE_SIDE_SOCKET:
+    coupon_box=box(-16.3,board_y-6.5,gate_z-2.45,32.6,inner_flat-board_y+7.8,top-gate_z+2.6)
+    xiao_coupon=combine([mount,coupon_shell.common(coupon_box)]).common(coupon_box).removeSplitter()
 # Combined first-print gauge: insertion diameter, port shoulder, lux alignment
 # and air-board thickness. Gauges share a thin crossbar to stay one piece.
 gauge=cyl(0,0,0,29.3+EXTRA,1.0).fuse(cyl(0,0,.98,25.55+EXTRA,3.22)).cut(cyl(0,0,-.1,23.9+EXTRA,5.1))
@@ -585,6 +641,7 @@ parts={'Carrier':face,'Light_pipe':pipe,'Upright_control':pipe,'Optic_fixture':o
        'Air_pod_lid':cover,'XIAO_wall_coupon':xiao_coupon,'Fit_coupon':gauge,'Clip_coupon':clip_coupon}
 
 if USE_SIDE_SOCKET:
+    parts["XIAO_heel_keeper"]=clamp_coords(gate)
     # Section through a production screw seat, both angle stops and rear bearing.
     # Bench-test a single mechanism with the actual screw, nut and wing.
     local_sleeve=rotate(sleeve,-CLAMP_ANGLE)
@@ -739,6 +796,10 @@ def validate():
         for angle in range(0,91,3):
             clear(dog_pose(dog,angle,PARK_Z,side),sleeve,'Pawl deploys over plaster')
             clear(dog_pose(dog,angle,PARK_Z+.20,side),sleeve,'Wing rotates against upper bearing')
+        if USE_SIDE_SOCKET:
+            clear(dog_pose(dog,0,PARK_Z,side),clamp_coords(gate),'Parked wing / XIAO keeper')
+            for z in [CEILING+12+i*.5 for i in range(50)]:
+                clear(dog_pose(dog,90,z,side),clamp_coords(gate),'Travelling wing / XIAO keeper')
         for angle in (-5,95):
             assert dog_pose(dog,angle,PARK_Z,side).common(sleeve).Volume>.001,'Pawl rotation stop'
         for thickness in (12,14,19,25,32):
@@ -782,36 +843,85 @@ def validate():
             clear(flexed,stationary,'Third hook clears neighbouring mounts when released')
         for name,board in env.items():
             clear(flexed,board,'Deflected hook / '+name)
-    # The board is tipped USB-first into the roof opening, then pressed sideways.
-    local_sleeve=rotate(sleeve,-CLAMP_ANGLE)
-    rigid=local_sleeve.cut(Part.makeCompound(wall_springs))
-    local_pcb=rotate(env['XIAO_PCB'],-CLAMP_ANGLE)
-    for index,arm in enumerate(wall_springs):
-        sign=-1
-        m=A.Matrix()
-        m.A32=.70/seat_depth
-        m.A34=-m.A32*inner_flat
-        opened=arm.transformGeometry(m)
-        clear(opened.common(box(-20,board_y-5,HEEL-5,40,inner_flat-board_y+4,8)),rigid,'XIAO tab flex clearance')
-        assert translate(local_pcb,y=-.6).common(arm).Volume>.01,'Wall hook captures PCB'
+    if USE_SIDE_SOCKET:
+        # A straight translation of each keepout's enclosing box checks all
+        # intermediate USB-first insertion positions with the keeper removed.
+        local_sleeve=rotate(sleeve,-CLAMP_ANGLE)
         for name,item in env.items():
             if not name.startswith('XIAO_'):continue
-            local=rotate(item,-CLAMP_ANGLE)
-            for shift in (0,-.5,-1.,-1.5):
-                clear(translate(local,y=shift),opened,'XIAO snap approach / '+name)
-    # USB end locates first. Check the complete populated board tipping about the nose.
-    for angle in (0,1,2,3,4):
+            b=rotate(item,-CLAMP_ANGLE).optimalBoundingBox(False)
+            path=box(b.XMin,b.YMin,b.ZMin-48,b.XLength,b.YLength,b.ZLength+48)
+            clear(path,local_sleeve,'Straight board entry / '+name)
+            clear(rotate(item,-CLAMP_ANGLE),gate,'Seated keeper / '+name)
+        clear(gate,local_sleeve,'Seated heel keeper')
+        for dx,dy,dz in [(1,0,0),(-1,0,0),(0,1,0),(0,-1,0),(0,0,1),(0,0,-1)]:
+            catches_board=translate(rotate(env["XIAO_PCB"],-CLAMP_ANGLE),dx,dy,dz).common(local_sleeve.fuse(gate))
+            assert catches_board.Volume>.01,('Board capture',dx,dy,dz)
+        for dy in [-.8,.8]:
+            assert translate(gate,y=dy).common(local_sleeve).Volume>.01,'Keeper stop or detent'
+        for dz in [-.5,.5]:
+            assert translate(gate,z=dz).common(local_sleeve).Volume>.01,'Keeper shelf bearing'
+        # Fully squeezed tongue is bounded by the channel width over the entire
+        # post. Suppress its tooth in the rigid sweep and check the flex separately.
+        rigid_key=gate.cut(tooth).cut(tongue)
+        root_y=board_y+6.90
+        flex=A.Matrix()
+        flex.A12=.090
+        flex.A14=-.090*root_y
+        free_end=combine([tongue,tooth]).common(box(10,-1,gate_z-.1,5,root_y+1,gate_h+.2))
+        squeezed=free_end.transformGeometry(flex)
+        clear(squeezed,deck,'Keeper tongue has inward release travel')
+        pressed_key=Part.makeCompound([rigid_key,squeezed,bridge])
+        # Sweep planar faces over the full stroke between the open bore and
+        # the wall. A linear polyhedral extrusion covers intermediate positions.
+        def sweep_clear(shape,vector,obstacle,label):
+            clear(shape,obstacle,label)
+            for facet in shape.Faces:
+                sweep=facet.extrude(vector)
+                if sweep.Solids and abs(sweep.Volume)>.00001:
+                    if sweep.Volume<0:sweep.reverse()
+                    clear(sweep,obstacle,label)
+        sweep_clear(pressed_key,V(0,-16,0),local_sleeve,'Squeezed keeper entry')
+        sweep_clear(translate(pressed_key,y=-16),V(0,0,-42),local_sleeve,'Keeper through open barrel')
+        for name,item in env.items():
+            if name.startswith('XIAO_'):
+                sweep_clear(pressed_key,V(0,-16,0),rotate(item,-CLAMP_ANGLE),'Keeper insertion / '+name)
+        # Allow worst-case screw-free end play when checking cable engagement.
+        clear(translate(rotate(env['External_plug_overmold'],-CLAMP_ANGLE),z=-.49),
+              local_sleeve,'Overmold reaches fully seated USB at heel stop')
+        clear(box(-2.75,-8,1.76,5.5,10.75,1.8),dog,'Square nut slides in from side')
+        print('PASS: guided XIAO straight entry, positive six-direction capture, keeper track and USB clearance')
+    else:
+        # The board is tipped USB-first into the roof opening, then pressed sideways.
+        local_sleeve=rotate(sleeve,-CLAMP_ANGLE)
+        rigid=local_sleeve.cut(Part.makeCompound(wall_springs))
+        local_pcb=rotate(env['XIAO_PCB'],-CLAMP_ANGLE)
+        for index,arm in enumerate(wall_springs):
+            sign=-1
+            m=A.Matrix()
+            m.A32=.70/seat_depth
+            m.A34=-m.A32*inner_flat
+            opened=arm.transformGeometry(m)
+            clear(opened.common(box(-20,board_y-5,HEEL-5,40,inner_flat-board_y+4,8)),rigid,'XIAO tab flex clearance')
+            assert translate(local_pcb,y=-.6).common(arm).Volume>.01,'Wall hook captures PCB'
+            for name,item in env.items():
+                if not name.startswith('XIAO_'):continue
+                local=rotate(item,-CLAMP_ANGLE)
+                for shift in (0,-.5,-1.,-1.5):
+                    clear(translate(local,y=shift),opened,'XIAO snap approach / '+name)
+        # USB end locates first. Check the complete populated board tipping about the nose.
+        for angle in (0,1,2,3,4):
+            for name,item in env.items():
+                if not name.startswith('XIAO_'):continue
+                local=rotate(item,-CLAMP_ANGLE)
+                tipped=local.rotated(V(0,board_y,PCB_NOSE),V(1,0,0),-angle)
+                clear(tipped,rigid,'USB-first tilt / '+name)
         for name,item in env.items():
             if not name.startswith('XIAO_'):continue
-            local=rotate(item,-CLAMP_ANGLE)
-            tipped=local.rotated(V(0,board_y,PCB_NOSE),V(1,0,0),-angle)
-            clear(tipped,rigid,'USB-first tilt / '+name)
-    for name,item in env.items():
-        if not name.startswith('XIAO_'):continue
-        tilted=rotate(item,-CLAMP_ANGLE).rotated(V(0,board_y,PCB_NOSE),V(1,0,0),-4)
-        for dz in (0,-.5,-1,-2,-4,-8,-16,-24,-32):
-            clear(translate(tilted,z=dz),rigid,'XIAO insertion through barrel / '+name)
-    print('PASS: preassembled clamps, 12–32 mm travel, 0/90 stops, PCB tilt and snap, edge retention and USB access',flush=True)
+            tilted=rotate(item,-CLAMP_ANGLE).rotated(V(0,board_y,PCB_NOSE),V(1,0,0),-4)
+            for dz in (0,-.5,-1,-2,-4,-8,-16,-24,-32):
+                clear(translate(tilted,z=dz),rigid,'XIAO insertion through barrel / '+name)
+    print('PASS: clamp sweep and 12–32 mm travel, PCB retention and USB access',flush=True)
 VISIBLE_HARDWARE = {'PCB_2450', 'PCB_2460', 'PCB_2410C', 'Factory_Fresnel',
                     'PIR_lens_rim', 'PIR_neck', 'PIR_PCB', 'GY302_PCB', 'GY302_die',
                     'AHT20_BMP280', 'AHT_sensor_packages', 'XIAO_PCB', 'XIAO_USB_C_shell'}
@@ -831,6 +941,10 @@ def export():
         view=dog_pose(sh,90,CEILING+14) if name=='Swing_clamp_x2' else sh
         if name not in ('XIAO_wall_coupon','Fit_coupon','Clip_coupon','Swing_wall_coupon','Upright_control','Optic_fixture','PIR_coupon','Tracker_fit','Connector_carrier_coupon','Connector_sleeve_coupon'):add(name,view,printed)
         if name=='Swing_clamp_x2':add('Opposite_clamp',rotate(view,180),printed)
+        if name=='XIAO_heel_keeper':sh=gate
+        # The side slot opens in -Y. Place that plane on the bed so its back
+        # wall spans only the 2.02 mm pocket height in the new print frame.
+        if name=='Swing_clamp_x2':sh=rotate(sh,90,V(1,0,0))
         if name=='Swing_wall_coupon':sh=rotate(sh,-90,V(0,1,0))
         if name=='Light_pipe':sh=rotate(sh,90,V(0,1,0))
         if not shell_owner:continue

@@ -2,7 +2,9 @@
 
 The integral-roof barrel uses two captive swing clamps and a wall-mounted XIAO. Start with the [52 mm clamp and XIAO test plate](models/ld2450/ld2450-mount-test.3mf) and the [illustrated installation sequence](ASSEMBLY.md#clamp-install-and-service).
 
-For a replacement 52 mm barrel, use the [reinforced barrel-only project](models/ld2450/ld2450-barrel.3mf).
+For a replacement 52 mm barrel, use the [reinforced barrel and keeper project](models/ld2450/ld2450-barrel.3mf).
+
+Test the 52 mm [XIAO mount coupon with its removable keeper](models/ld2450/ld2450-xiao-fit.3mf) before printing the barrel.
 
 Select the fitted sensors before selecting a cutout. Standard hallway, kitchen and dining builds have a closed radar face. Closet PIR builds expose the Adafruit #4871 factory lens. Eight hardware configurations use four print kits. Each configuration has its own editable populated assembly, illustration and fitted-only wiring list.
 

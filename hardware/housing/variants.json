@@ -1,6 +1,6 @@
 {
   "product": "DJLsb CeilingSense Duo",
-  "revision": "Duo mechanical 4 family, 52 mm hallway kit revision 4.2",
+  "revision": "Duo mechanical 4 family, 52 mm hallway kit revision 4.3",
   "default": "ld2450",
   "variants": [
     {
@@ -47,13 +47,16 @@
       "aligned_3mf": "models/ld2450/ld2450-aligned.3mf",
       "connector_fit_project": "models/ld2450/ld2450-connector-fit.3mf",
       "connector_fit_image": "models/ld2450/connector-fit.png",
-      "mechanical_revision": "Duo mechanical 4.2 — reinforced 52 mm barrel with three-tab face",
+      "mechanical_revision": "Duo mechanical 4.3 — reinforced 52 mm barrel with sliding XIAO heel keeper",
       "mount_guide": "ASSEMBLY.md#clamp-install-and-service",
       "mount_coupon_project": "models/ld2450/ld2450-mount-test.3mf",
       "face_snap_count": 3,
       "face_snap_image": "models/ld2450/third-tab.png",
       "face_pair_project": "models/ld2450/ld2450-face-pair.3mf",
-      "barrel_project": "models/ld2450/ld2450-barrel.3mf"
+      "barrel_project": "models/ld2450/ld2450-barrel.3mf",
+      "xiao_fit_project": "models/ld2450/ld2450-xiao-fit.3mf",
+      "xiao_fit_image": "models/ld2450/xiao-keeper.png",
+      "clamp_nut_image": "models/ld2450/clamp-nut.png"
     },
     {
       "id": "ld2460",
@@ -381,7 +384,7 @@
   "print_kits": {
     "ld2450": {
       "cutout_mm": 52,
-      "stl_count": 14,
+      "stl_count": 15,
       "plates_sliced": 5,
       "plate_estimates": [
         {
@@ -401,13 +404,13 @@
         },
         {
           "plate": 4,
-          "time": "2h 36m 20s",
-          "model_g": 28.73
+          "time": "3h 8m 49s",
+          "model_g": 33.32
         },
         {
           "plate": 5,
-          "time": "1h 23m 33s",
-          "model_g": 11.68
+          "time": "1h 46m 7s",
+          "model_g": 15.81
         }
       ]
     },
@@ -433,8 +436,8 @@
         },
         {
           "plate": 4,
-          "time": "4h 5m 59s",
-          "model_g": 73.95
+          "time": "4h 15m 8s",
+          "model_g": 74.75
         },
         {
           "plate": 5,
@@ -465,8 +468,8 @@
         },
         {
           "plate": 4,
-          "time": "3h 48m 1s",
-          "model_g": 63.49
+          "time": "3h 49m 10s",
+          "model_g": 63.55
         },
         {
           "plate": 5,
@@ -497,8 +500,8 @@
         },
         {
           "plate": 4,
-          "time": "4h 5m 55s",
-          "model_g": 73.95
+          "time": "4h 15m 8s",
+          "model_g": 74.75
         },
         {
           "plate": 5,
@@ -512,5 +515,6 @@
   "status": "STATUS.md",
   "assembly_guide": "ASSEMBLY.md",
   "support_interface_filament": "Bambu Support For PLA",
-  "hardware_guide": "HARDWARE.md"
+  "hardware_guide": "HARDWARE.md",
+  "common_wing_project": "models/ld2450/ld2450-wings.3mf"
 }

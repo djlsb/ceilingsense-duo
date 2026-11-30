@@ -6,21 +6,43 @@
 
 [Five-plate print project](../ld2450/ld2450.3mf) · [STL set and coupons](../ld2450/ld2450-stl.zip) · [Aligned two-material assembly](../ld2450/ld2450-aligned.3mf) · [Editable assembly](ld2450.FCStd) · [Assembly sequence and fit checks](../../ASSEMBLY.md) · [Hardware configuration](https://djlsbusa.com/smart-home/ceilingsense-duo/install/?radar=ld2450&pir=0&still=1)
 
+## XIAO keeper and USB fit test
+
+Print the [mount coupon and keeper](ld2450-xiao-fit.3mf) first. It reproduces the 52 mm barrel wall, roof opening and keeper tracks at full scale. The earlier integral clip broke on a printed unit and failed to capture its XIAO. Revision 4.3 uses rigid guides and a separately printed heel keeper. The USB insertion load goes through the keeper into two fixed shelves. Only the keeper’s release tongue flexes. It prints flat and can be replaced on its own. [Keeper STL](XIAO_heel_keeper.stl)
+
+![XIAO entering the rigid mount and the removable keeper closing behind it](xiao-keeper.png)
+
+1. Use the supplied orientation, 100% size and 0.4 mm nozzle. Map structural PLA to slot 1 and Bambu Support For PLA to interface slot 3. Remove the interface from both keeper tracks and the USB opening. Try the keeper in the empty coupon. It should slide home, latch with its tooth behind the side post and release when you squeeze the free tip inward.
+2. Remove the keeper. With power disconnected, slide your populated XIAO along the guides, USB end first, with the metal socket facing the flat barrel wall. The connector enters the roof opening. Keep soldered wires and headers on the open side of the board. Push the keeper **toward the flat wall**, through the two tracks and across the short PCB edge opposite the USB connector. Its raised lip faces the board. Route loose wires around the exposed front edge of the keeper.
+3. On the bench, hold only the coupon and plug and unplug your actual USB cable five times. Check that the plug seats fully, the board stays captured with the cable removed, and neither solder nor a component is pinched. Release the keeper and remove the board once more. If the plate will not close, measure where the installed board or solder overhangs the short edge. If the port will not seat, measure how far the shell sits below the outside roof. Print the [matching barrel and keeper](ld2450-barrel.3mf) once the coupon passes.
+
+The new keeper requires its matching barrel. The three-tab face, swing wings and metal fixings carry over. Physical retention, solder clearance and cable fit still need this test on the real assembly.
+
+## Where the square nuts go
+
+Print the [common pair of wings](ld2450-wings.3mf) as oriented: the rectangular slot faces the build plate and the round screw bore runs horizontally. The standalone H3C slice estimates 25 minutes at 0.20 mm. Bed-grown slim trees have one wall and 0.48 mm side clearance. Structural PLA forms the tree trunks, and Bambu Support For PLA in slot 3 forms the two contact layers. Allow the plate to cool, lift each wing and grip the exposed support at the rectangular mouth with fine tweezers. Draw it straight out in small pieces. A clear screw bore and a nut that slides in flat by hand are the bench checks. If the nut binds, inspect the entrance lip for first-layer spread and the back of the pocket for a remaining interface strip.
+
+For assembly, stand the wing with its round screw hole vertical. Turn the long sides toward you in turn. On one side, directly below that hole, a rectangular slot leads into the wing. Slide one **M3 DIN 562 thin square nut, 5.5 × 5.5 × 1.8 mm**, flat into the slot, align the threads and engage the M3 screw by hand. Assemble both wings on the bench. The pocket holds the flats against rotation, and the screw keeps the nut in the wing. Assembly is glue-free.
+
+![Nut entering the side of the wing and cutaway with the nut seated](clamp-nut.png)
+
+The modeled opening is 5.72 mm wide and 2.02 mm high. If both long sides of your print are solid beneath the screw hole, use this [individual wing STL](Swing_clamp_x2.stl). Print two copies for a complete housing. The separate hex locknut goes on the screw tip above the barrel bearing.
+
 ## Reinforced replacement barrel
 
-For the standard 52 mm housing with a three-tab carrier, print [the barrel alone](ld2450-barrel.3mf). Reuse the carrier, roof-mounted XIAO board position, clamp wings and fasteners. The integral barrel has a tapered collar and four ribs across the change from the round neck to the flat-sided shell. Immediately above the shelf, the solid cross-section increased from 177 to 310 mm². The assembly cleared the modeled carrier withdrawal path, screw seats and full wing travel. Break force and support release still need a print test.
+For the standard 52 mm housing with a three-tab carrier, print [the barrel and its heel keeper](ld2450-barrel.3mf). Reuse the carrier, roof-mounted XIAO board position, clamp wings and fasteners. The integral barrel has a tapered collar and four ribs across the change from the round neck to the flat-sided shell. Immediately above the shelf, the solid cross-section increased from 177 to 310 mm². The assembly cleared the modeled carrier withdrawal path, screw seats and full wing travel. Break force and support release still need a print test.
 
 ![CAD cross-sections showing new PLA around the neck and where the four gussets meet the barrel](collar-sections.png)
 
 1. Open the 3MF as a **project** in Bambu Studio. Use the supplied roof-down orientation, 0.4 mm nozzle, 0.20 mm layers and five barrel walls. Assign structural PLA to slot 1 and **Bambu Support For PLA** to slot 3. Check the AMS mapping before printing. The slim trees use one perimeter and 0.48 mm side clearance. Two dense interface layers use the specialty filament.
-2. Let the print cool and lift it off the plate. Hold the solid barrel wall close to the branch. Snip the exposed trunks into short sections, working around the outside before reaching through the open front. Peel the remaining interface sideways in small pieces. Keep twisting force off the flange, XIAO clips and screw bearings.
+2. Let the print cool and lift it off the plate. Hold the solid barrel wall close to the branch. Snip the exposed trunks into short sections, working around the outside before reaching through the open front. Peel the remaining interface sideways in small pieces. Keep twisting force off the flange, XIAO guides and screw bearings.
 3. Check the collar all the way around for a split or whitening. Dry-fit the three-tab face, both M3 screws and the clamp wings on the bench. Pass the parked assembly through a 52 mm test hole, run the wings down onto scrap drywall and release them again. Use an intact barrel for ceiling installation.
 
-On the standalone barrel slice, the tree bases used 69% less extruded filament length than the previous barrel-only plate. This comparison excludes interfaces, transition layers and purge. Actual removal force depends on the print.
+On the revision 4.2 standalone barrel slice, the tree bases used 69% less extruded filament length than the previous barrel-only plate. This comparison excludes interfaces, transition layers and purge. Actual removal force depends on the print.
 
 ## Three-tab face retention
 
-The tab beside the climate chamber seats in the third window of the matching 52 mm sleeve. Use the [two-plate replacement project](ld2450-face-pair.3mf) or print **Carrier.stl** and **Sleeve.stl** together to upgrade the face retention. The screw and nut quantities are the same. Seat the carrier evenly and check engagement at all three points. For removal, support the disk, release one notch at a time with a thin plastic pick and hold that edge slightly lowered while moving to the next. Check all three on the bench with the wiring installed.
+The tab beside the climate chamber seats in the third window of the matching 52 mm sleeve. Use the [two-plate replacement project](ld2450-face-pair.3mf) or print **Carrier.stl**, **Sleeve.stl** and **XIAO_heel_keeper.stl** together to upgrade the face retention. The screw and nut quantities are the same. Seat the carrier evenly and check engagement at all three points. For removal, support the disk, release one notch at a time with a thin plastic pick and hold that edge slightly lowered while moving to the next. Check all three on the bench with the wiring installed.
 
 ![Added tab and its barrel window](third-tab.png)
 

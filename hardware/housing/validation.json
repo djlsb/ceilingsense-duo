@@ -37,7 +37,7 @@
   },
   "print_kits": {
     "ld2450": {
-      "validated_STL_meshes": 14,
+      "validated_STL_meshes": 15,
       "print_plates_sliced": 5,
       "slicer_return_code": 0,
       "slicer_message": "Success.",
@@ -163,6 +163,34 @@
           }
         ]
       },
+      "ld2450-wings": {
+        "slicer_result": "Success",
+        "toolpath_checks": [
+          {
+            "plate": 1,
+            "support_base_slots": [
+              1
+            ],
+            "support_interface_slots": [
+              3
+            ]
+          }
+        ]
+      },
+      "ld2450-xiao-fit": {
+        "slicer_result": "Success",
+        "toolpath_checks": [
+          {
+            "plate": 1,
+            "support_base_slots": [
+              1
+            ],
+            "support_interface_slots": [
+              3
+            ]
+          }
+        ]
+      },
       "face_snap_count": 3,
       "added_snap_angle_deg": -38,
       "physical_three_snap_fit": "pending",
@@ -210,6 +238,21 @@
         "all_revised_project_plates_sliced_and_toolpaths_checked": 10,
         "carrier_withdrawal_across_reinforcement": "axial sweep, including light board and saddle, clear",
         "physical_status": "Prior print fractured during support removal. Revised support removal, retention, strength and field fit await a physical test."
+      },
+      "xiao_revision_4_3": {
+        "integral_mount": "fixed rails with transverse printed heel keeper",
+        "nozzle_mm": 0.4,
+        "assembly_checks": [
+          "straight board insertion",
+          "six-direction PCB capture",
+          "keeper insertion and release envelope",
+          "axial access through the front",
+          "USB overmold at heel stop",
+          "square nut entry through wing slot"
+        ],
+        "support_interface_material": "Bambu Support For PLA",
+        "plates_resliced": 27,
+        "physical_status": "Previous clip broke; retention and real solder/USB geometry on keeper coupon pending."
       }
     },
     "ld2460": {
@@ -447,7 +490,48 @@
     "usb_roof_opening_mm": [
       9.8,
       3.76
-    ]
+    ],
+    "xiao_hook_release_mm_and_tilt_scope": "76 and 88 mm earlier mounts only"
   },
-  "slicer_note": "Bambu Studio returned Success for all plates. During preview its G-code processor logged T65535 on the stock H3C tool-unload command. Projects contain geometry and settings. Slice for the target machine."
+  "slicer_note": "Bambu Studio returned Success for all plates. During preview its G-code processor logged T65535 on the stock H3C tool-unload command. Projects contain geometry and settings. Slice for the target machine.",
+  "common_wings": {
+    "print_orientation": "Side loading slot down; screw hole horizontal.",
+    "dedicated_pair": "models/ld2450/ld2450-wings.3mf",
+    "wing_height_on_bed_mm": 6.6,
+    "support_base_slot": 1,
+    "support_interface_slot": 3,
+    "pocket_toolpath_hits_count_min_z_max_z": {
+      "(0, 'Support', 0)": [
+        236,
+        0.2,
+        5.4
+      ],
+      "(1, 'Support', 0)": [
+        236,
+        0.2,
+        5.4
+      ],
+      "(0, 'Support transition', 0)": [
+        35,
+        4.0,
+        6.0
+      ],
+      "(1, 'Support transition', 0)": [
+        33,
+        4.0,
+        6.0
+      ],
+      "(0, 'Support interface', 2)": [
+        58,
+        4.4,
+        6.0
+      ],
+      "(1, 'Support interface', 2)": [
+        58,
+        4.4,
+        6.0
+      ]
+    },
+    "physical_nut_insertion_and_support_release": "pending"
+  }
 }

@@ -13,7 +13,13 @@ parser.add_argument('--connector-coupon', action='store_true',
 parser.add_argument('--mount-test', action='store_true', help='Bench-test the XIAO wall mount and, for the 52 mm kit, a working clamp section.')
 parser.add_argument('--face-pair', action='store_true', help='52 mm replacement carrier and sleeve only.')
 parser.add_argument('--barrel', action='store_true', help='52 mm reinforced replacement barrel only.')
+parser.add_argument('--xiao-fit',action='store_true',help='Actual 52 mm USB wall and removable heel keeper.')
+parser.add_argument('--wings', action='store_true', help='Matched pair of common swing wings, nut mouths down.')
 args=parser.parse_args()
+if args.wings and (args.kit!='ld2450' or args.barrel or args.face_pair or args.mount_test or args.connector_coupon or args.xiao_fit):
+    parser.error('Use ld2450 --wings for the common pair.')
+if args.xiao_fit and (args.kit!='ld2450' or args.barrel or args.face_pair or args.mount_test or args.connector_coupon):
+    parser.error('Select just --xiao-fit with the 52 mm kit.')
 if args.barrel and (args.kit!='ld2450' or args.face_pair or args.mount_test or args.connector_coupon):
     parser.error('Select just --barrel with the 52 mm ld2450 kit.')
 if args.face_pair and (args.mount_test or args.connector_coupon or args.kit!='ld2450'):
@@ -23,7 +29,7 @@ kit=args.kit
 if args.connector_coupon and kit!='ld2450':
     parser.error('The plug-fit test plate belongs to the 52 mm LD2450 kit.')
 root=Path(__file__).resolve().parent.parent/'models'/kit
-project_name=kit+('-barrel.3mf' if args.barrel else '-connector-fit.3mf' if args.connector_coupon else '-mount-test.3mf' if args.mount_test else '-face-pair.3mf' if args.face_pair else '.3mf') 
+project_name=kit+('-wings.3mf' if args.wings else '-xiao-fit.3mf' if args.xiao_fit else '-barrel.3mf' if args.barrel else '-connector-fit.3mf' if args.connector_coupon else '-mount-test.3mf' if args.mount_test else '-face-pair.3mf' if args.face_pair else '.3mf') 
 scratch=TemporaryDirectory(prefix='hallway-project-')
 temp=Path(scratch.name)
 app=Path('/Applications/BambuStudio.app/Contents')
@@ -73,6 +79,11 @@ def obj(name,slot=1,support=False):
             d['print_params'].update(support_type='tree(auto)',support_style='tree_slim')
             if name=='Sleeve':
                 d['print_params'].update(wall_loops='5')
+    if name=='Swing_clamp_x2':
+        d['print_params'].update(support_type='tree(auto)',support_style='tree_slim',
+            support_on_build_plate_only='1',support_object_xy_distance='0.48',
+            support_remove_small_overhang='0',support_threshold_angle='46',
+            tree_support_wall_count='1',tree_support_tip_diameter='0.8')
     if slot==2:
         d['print_params']={'sparse_infill_density':'100%','wall_loops':'8',
                            'top_surface_pattern':'concentric','bottom_surface_pattern':'concentric'}
@@ -80,8 +91,9 @@ def obj(name,slot=1,support=False):
             d['print_params'].update(brim_type='outer_only',brim_width='3',brim_object_gap='0.15')
     return d
 def plate(name,objs):return dict(plate_name=name,need_arrange=True,objects=objs)
-hardware=[obj('Sleeve',support=True),obj('Swing_clamp_x2'),obj('Air_pod_lid')]
+hardware=[obj('Sleeve',support=True),obj('Swing_clamp_x2',support=True),obj('Air_pod_lid')]
 hardware[1]['count']=2
+if kit=='ld2450':hardware.append(obj('XIAO_heel_keeper'))
 plates=[plate('01 - PLA optical test socket and saddle',[obj('Optic_fixture'),obj('Lux_saddle',support=True)]),
         plate('02 - Clear PETG light pipe and upright control',[obj('Light_pipe',2),obj('Upright_control',2)]),
         plate('03 - PLA room-side carrier',[obj('Carrier')]),
@@ -95,13 +107,19 @@ if kit=='ld2450':
         plates[-1]['objects'].extend(connector_test+[obj('Swing_wall_coupon',support=True)])
 if args.mount_test:
     samples=[obj('XIAO_wall_coupon',support=True)]
-    if kit=='ld2450':samples.extend([obj('Swing_wall_coupon',support=True),obj('Swing_clamp_x2')])
+    if kit=='ld2450':samples.extend([obj('Swing_wall_coupon',support=True),obj('Swing_clamp_x2',support=True),obj('XIAO_heel_keeper')])
     plates=[plate('Bench test - wall clips and captive clamp',samples)]
 if args.face_pair:
     plates=[plate('52 mm three-tab carrier',[obj('Carrier')]),
-            plate('Matching barrel and roof',[obj('Sleeve',support=True)])]
+            plate('Matching barrel and roof',[obj('Sleeve',support=True),obj('XIAO_heel_keeper')])]
 if args.barrel:
-    plates=[plate('52 mm reinforced barrel - roof on plate',[obj('Sleeve',support=True)])]
+    plates=[plate('52 mm reinforced barrel - roof on plate',[obj('Sleeve',support=True),obj('XIAO_heel_keeper')])]
+if args.xiao_fit:
+    plates=[plate('XIAO - test the board and USB cable',[obj('XIAO_wall_coupon',support=True),obj('XIAO_heel_keeper')])]
+if args.wings:
+    pair=obj('Swing_clamp_x2',support=True)
+    pair['count']=2
+    plates=[plate('Two drywall wings - nut mouths on plate',[pair])]
 job=dump(temp/'assembly.json',dict(plates=plates))
 args=[str(app/'MacOS/BambuStudio'),'--debug','2','--load-settings',';'.join((machine,process)),'--load-filaments',';'.join(fils),'--load-assemble-list',job,'--outputdir',str(temp),'--export-3mf',project_name]
 subprocess.run(args,check=True)
