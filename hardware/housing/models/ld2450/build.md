@@ -6,6 +6,18 @@
 
 [Five-plate print project](../ld2450/ld2450.3mf) · [STL set and coupons](../ld2450/ld2450-stl.zip) · [Aligned two-material assembly](../ld2450/ld2450-aligned.3mf) · [Editable assembly](ld2450.FCStd) · [Assembly sequence and fit checks](../../ASSEMBLY.md) · [Hardware configuration](https://djlsbusa.com/smart-home/ceilingsense-duo/install/?radar=ld2450&pir=0&still=1)
 
+## Reinforced replacement barrel
+
+For the standard 52 mm housing with a three-tab carrier, print [the barrel alone](ld2450-barrel.3mf). Reuse the carrier, roof-mounted XIAO board position, clamp wings and fasteners. The integral barrel has a tapered collar and four ribs across the change from the round neck to the flat-sided shell. Immediately above the shelf, the solid cross-section increased from 177 to 310 mm². The assembly cleared the modeled carrier withdrawal path, screw seats and full wing travel. Break force and support release still need a print test.
+
+![CAD cross-sections showing new PLA around the neck and where the four gussets meet the barrel](collar-sections.png)
+
+1. Open the 3MF as a **project** in Bambu Studio. Use the supplied roof-down orientation, 0.4 mm nozzle, 0.20 mm layers and five barrel walls. Assign structural PLA to slot 1 and **Bambu Support For PLA** to slot 3. Check the AMS mapping before printing. The slim trees use one perimeter and 0.48 mm side clearance. Two dense interface layers use the specialty filament.
+2. Let the print cool and lift it off the plate. Hold the solid barrel wall close to the branch. Snip the exposed trunks into short sections, working around the outside before reaching through the open front. Peel the remaining interface sideways in small pieces. Keep twisting force off the flange, XIAO clips and screw bearings.
+3. Check the collar all the way around for a split or whitening. Dry-fit the three-tab face, both M3 screws and the clamp wings on the bench. Pass the parked assembly through a 52 mm test hole, run the wings down onto scrap drywall and release them again. Use an intact barrel for ceiling installation.
+
+On the standalone barrel slice, the tree bases used 69% less extruded filament length than the previous barrel-only plate. This comparison excludes interfaces, transition layers and purge. Actual removal force depends on the print.
+
 ## Three-tab face retention
 
 The tab beside the climate chamber seats in the third window of the matching 52 mm sleeve. Use the [two-plate replacement project](ld2450-face-pair.3mf) or print **Carrier.stl** and **Sleeve.stl** together to upgrade the face retention. The screw and nut quantities are the same. Seat the carrier evenly and check engagement at all three points. For removal, support the disk, release one notch at a time with a thin plastic pick and hold that edge slightly lowered while moving to the next. Check all three on the bench with the wiring installed.

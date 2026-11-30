@@ -12,3 +12,5 @@ The 2026-11-30 mechanical package is ready for first-article printing. [Variant 
 The 52 mm LD2450 carrier and sleeve now include a side-entry pigtail pocket. The matched two-piece [connector coupon](models/ld2450/ld2450-connector-fit.3mf) also sliced as its own PLA plate. The ordered Cermant cable still needs a bench fit. [Two connector options and dimensions](models/ld2450/build.md#ld2450-cable-fit)
 
 The 52 mm LD2450 hallway carrier and matching sleeve use three face snaps in revision 4.1. CAD checks the added hook in its seated and flexed positions. Confirm three-point retention and sequential release with the printed pair. [Placement and removal](models/ld2450/build.md#three-tab-face-retention)
+
+Revision 4.2 supplies the [reinforced 52 mm barrel](models/ld2450/ld2450-barrel.3mf) with slim tree supports. The bench guide covers support removal and inspection after cooling. The 4.1 print separated during support removal. Release and strength on the 4.2 print await a first article. [Bench guide](models/ld2450/build.md#reinforced-replacement-barrel)

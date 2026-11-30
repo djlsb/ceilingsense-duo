@@ -12,7 +12,10 @@ parser.add_argument('--connector-coupon', action='store_true',
                     help='Export just the 52 mm LD2450 plug-fit test plate.')
 parser.add_argument('--mount-test', action='store_true', help='Bench-test the XIAO wall mount and, for the 52 mm kit, a working clamp section.')
 parser.add_argument('--face-pair', action='store_true', help='52 mm replacement carrier and sleeve only.')
+parser.add_argument('--barrel', action='store_true', help='52 mm reinforced replacement barrel only.')
 args=parser.parse_args()
+if args.barrel and (args.kit!='ld2450' or args.face_pair or args.mount_test or args.connector_coupon):
+    parser.error('Select just --barrel with the 52 mm ld2450 kit.')
 if args.face_pair and (args.mount_test or args.connector_coupon or args.kit!='ld2450'):
     parser.error('Select the 52 mm kit and only the face-pair option.')
 if args.mount_test and args.connector_coupon:parser.error('Choose one test plate.')
@@ -20,7 +23,7 @@ kit=args.kit
 if args.connector_coupon and kit!='ld2450':
     parser.error('The plug-fit test plate belongs to the 52 mm LD2450 kit.')
 root=Path(__file__).resolve().parent.parent/'models'/kit
-project_name=kit+('-connector-fit.3mf' if args.connector_coupon else '-mount-test.3mf' if args.mount_test else '-face-pair.3mf' if args.face_pair else '.3mf') 
+project_name=kit+('-barrel.3mf' if args.barrel else '-connector-fit.3mf' if args.connector_coupon else '-mount-test.3mf' if args.mount_test else '-face-pair.3mf' if args.face_pair else '.3mf') 
 scratch=TemporaryDirectory(prefix='hallway-project-')
 temp=Path(scratch.name)
 app=Path('/Applications/BambuStudio.app/Contents')
@@ -52,6 +55,10 @@ pr.update(wall_loops='4',brim_type='no_brim',curr_bed_type='Textured PEI Plate',
           support_interface_top_layers='2',support_interface_bottom_layers='2',
           support_top_z_distance='0',support_bottom_z_distance='0',
           support_interface_spacing='0',support_bottom_interface_spacing='0')
+if kit=='ld2450':
+    pr.update(flush_into_support='0', support_object_xy_distance='0.48',
+              tree_support_tip_diameter='0.8',tree_support_wall_count='1',
+              tree_support_branch_distance='6',independent_support_layer_height='0')
 process=dump(temp/'process.json',pr)
 materials=[('Generic PLA @BBL H3C','#ECEBE6'),('Generic PETG @BBL H3C','#C6E6E9'),
            ('Bambu Support For PLA @BBL H3C','#B4C3A4')]
@@ -62,6 +69,10 @@ def obj(name,slot=1,support=False):
     if support:
         d['print_params']={'enable_support':'1','support_type':'normal(auto)',
                            'support_on_build_plate_only':'1' if name=='Lux_saddle' else '0'}
+        if kit=='ld2450':
+            d['print_params'].update(support_type='tree(auto)',support_style='tree_slim')
+            if name=='Sleeve':
+                d['print_params'].update(wall_loops='5')
     if slot==2:
         d['print_params']={'sparse_infill_density':'100%','wall_loops':'8',
                            'top_surface_pattern':'concentric','bottom_surface_pattern':'concentric'}
@@ -89,6 +100,8 @@ if args.mount_test:
 if args.face_pair:
     plates=[plate('52 mm three-tab carrier',[obj('Carrier')]),
             plate('Matching barrel and roof',[obj('Sleeve',support=True)])]
+if args.barrel:
+    plates=[plate('52 mm reinforced barrel - roof on plate',[obj('Sleeve',support=True)])]
 job=dump(temp/'assembly.json',dict(plates=plates))
 args=[str(app/'MacOS/BambuStudio'),'--debug','2','--load-settings',';'.join((machine,process)),'--load-filaments',';'.join(fils),'--load-assemble-list',job,'--outputdir',str(temp),'--export-3mf',project_name]
 subprocess.run(args,check=True)

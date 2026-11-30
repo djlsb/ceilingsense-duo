@@ -43,8 +43,7 @@
       "slicer_message": "Success.",
       "per_plate_material": [
         [
-          "GFL99",
-          "GFS02"
+          "GFL99"
         ],
         [
           "GFG99"
@@ -65,12 +64,8 @@
       "support_toolpath_checks": [
         {
           "plate": 1,
-          "support_base_slots": [
-            1
-          ],
-          "support_interface_slots": [
-            3
-          ]
+          "support_base_slots": [],
+          "support_interface_slots": []
         },
         {
           "plate": 2,
@@ -107,6 +102,20 @@
       "sleeve_clearance_mm": 0.3,
       "trim_latch_rotation_deg": 26,
       "cable_physical_fit": "pending",
+      "ld2450-barrel": {
+        "slicer_result": "Success",
+        "toolpath_checks": [
+          {
+            "plate": 1,
+            "support_base_slots": [
+              1
+            ],
+            "support_interface_slots": [
+              3
+            ]
+          }
+        ]
+      },
       "ld2450-connector-fit": {
         "slicer_result": "Success",
         "toolpath_checks": [
@@ -156,7 +165,52 @@
       },
       "face_snap_count": 3,
       "added_snap_angle_deg": -38,
-      "physical_three_snap_fit": "pending"
+      "physical_three_snap_fit": "pending",
+      "barrel_revision_4_2": {
+        "section_area_mm2_at_assembly_z_mm": {
+          "rev4.2": {
+            "10.0": 165.53,
+            "11.0": 228.63,
+            "12.0": 330.75,
+            "12.65": 330.9,
+            "13.0": 509.94,
+            "14.9": 575.24,
+            "15.0": 309.99,
+            "16.0": 305.47,
+            "17.0": 299.95,
+            "18.0": 284.01,
+            "20.0": 239.91,
+            "22.0": 183.45,
+            "24.0": 172.42
+          },
+          "rev4.1": {
+            "10.0": 141.59,
+            "11.0": 141.59,
+            "12.0": 166.32,
+            "12.65": 166.32,
+            "13.0": 425.82,
+            "14.9": 483.67,
+            "15.0": 176.92,
+            "16.0": 172.41,
+            "17.0": 172.41,
+            "18.0": 172.41,
+            "20.0": 172.41,
+            "22.0": 172.41,
+            "24.0": 172.41
+          }
+        },
+        "barrel_support_base_extrusion_mm": {
+          "4.1": 7178.81,
+          "4.2": 2233.14
+        },
+        "support_style": "tree_slim",
+        "support_interface_material": "Bambu Support For PLA",
+        "support_side_clearance_mm": 0.48,
+        "barrel_walls": 5,
+        "all_revised_project_plates_sliced_and_toolpaths_checked": 10,
+        "carrier_withdrawal_across_reinforcement": "axial sweep, including light board and saddle, clear",
+        "physical_status": "Prior print fractured during support removal. Revised support removal, retention, strength and field fit await a physical test."
+      }
     },
     "ld2460": {
       "validated_STL_meshes": 12,

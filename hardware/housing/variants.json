@@ -1,6 +1,6 @@
 {
   "product": "DJLsb CeilingSense Duo",
-  "revision": "Duo mechanical 4 family, 52 mm hallway kit revision 4.1",
+  "revision": "Duo mechanical 4 family, 52 mm hallway kit revision 4.2",
   "default": "ld2450",
   "variants": [
     {
@@ -47,12 +47,13 @@
       "aligned_3mf": "models/ld2450/ld2450-aligned.3mf",
       "connector_fit_project": "models/ld2450/ld2450-connector-fit.3mf",
       "connector_fit_image": "models/ld2450/connector-fit.png",
-      "mechanical_revision": "Duo mechanical 4.1 — three-tab 52 mm carrier and sleeve",
+      "mechanical_revision": "Duo mechanical 4.2 — reinforced 52 mm barrel with three-tab face",
       "mount_guide": "ASSEMBLY.md#clamp-install-and-service",
       "mount_coupon_project": "models/ld2450/ld2450-mount-test.3mf",
       "face_snap_count": 3,
       "face_snap_image": "models/ld2450/third-tab.png",
-      "face_pair_project": "models/ld2450/ld2450-face-pair.3mf"
+      "face_pair_project": "models/ld2450/ld2450-face-pair.3mf",
+      "barrel_project": "models/ld2450/ld2450-barrel.3mf"
     },
     {
       "id": "ld2460",
@@ -385,8 +386,8 @@
       "plate_estimates": [
         {
           "plate": 1,
-          "time": "25m 15s",
-          "model_g": 1.21
+          "time": "18m 33s",
+          "model_g": 1.14
         },
         {
           "plate": 2,
@@ -400,13 +401,13 @@
         },
         {
           "plate": 4,
-          "time": "3h 8m 34s",
-          "model_g": 43.8
+          "time": "2h 36m 20s",
+          "model_g": 28.73
         },
         {
           "plate": 5,
-          "time": "1h 36m 14s",
-          "model_g": 13.3
+          "time": "1h 23m 33s",
+          "model_g": 11.68
         }
       ]
     },

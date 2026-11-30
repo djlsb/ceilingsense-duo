@@ -153,6 +153,42 @@ relief=combine([turn_pocket,guide,*turn_keys])
 tube=cut(tube,[relief,rotate(relief,180)])
 tube=combine([tube,bearing,rotate(bearing,180)])
 sleeve=combine([nose,clamp_coords(step.fuse(tube))])
+# Hallway barrel: a tapered inside collar carries the front ring into the two
+# curved barrel walls. Four outside gussets tie both D-flats to the screw shelf.
+# Keep the screw seats, wing track, connector and snap entries open.
+if USE_SIDE_SOCKET:
+    collar_start, collar_bore, barrel_bore = 9.65, 22.85, 23.90
+    def tapered_bore(z, height, lower, upper):
+        return Part.makeCone(lower,upper,height,V(0,0,z))
+    bore=combine([tapered_bore(collar_start,2.35,24.50,collar_bore),
+                  cyl(0,0,12.0,collar_bore,5.0),
+                  tapered_bore(17.0,5.0,collar_bore,barrel_bore)])
+    low=cyl(0,0,collar_start,25.55,14.95-collar_start)
+    high=profile(25.55,18.65,14.90,4.0).fuse(
+        tapered_bore(18.90,3.1,25.55,25.10).common(box(-27,-18.65,18.89,54,37.3,3.12)))
+    ring=low.fuse(high).cut(bore)
+    # Above the shelf, add material only along curved sides, outside the
+    # existing free aperture at the flats.
+    ring=ring.cut(box(-27,-28,14.97,54,10.55,9)).cut(box(-27,17.45,14.97,54,10.55,9))
+    for side in (0,180):
+        screw_space=rotate(cyl(DOG_X,DOG_Y,9.5,3.45,15),side)
+        ring=ring.cut(screw_space)
+    gussets=[]
+    for x in (-12,8):
+        for sign in (-1,1):
+            section=[(18.1,14.4),(21.4,14.4),(21.4,16.0),(18.65,24.0),(18.1,24.0)]
+            poly=Part.makePolygon([V(x,sign*y,z) for y,z in section+[section[0]]])
+            gussets.append(Part.Face(poly).extrude(V(4,0,0)))
+    reinforcement=clamp_coords(combine([ring,*gussets]).common(cyl(0,0,9.5,25.55,15)))
+    # Leave full radial passage behind each face snap, including its flex path.
+    for angle in trim_angles:
+        reinforcement=reinforcement.cut(rotate(box(21.8,-3.6,8.3,5,7.2,3.50),angle))
+    # The air pod and its lid spring withdraw in this vertical corridor.
+    reinforcement=reinforcement.cut(box(-8.5,-21.4,9.4,23.5,10.5,15))
+    # Reserve the vertical withdrawal path of the light board and its saddle.
+    optical_corridor=translate(rotate(box(-11.2,-12.0,9.4,22.4,19.6,15),60),*OPT)
+    reinforcement=reinforcement.cut(optical_corridor)
+    sleeve=combine([sleeve,reinforcement])
 sleeve=cut(sleeve,[box(x,-2.9,1.09,3.0,5.8,1.0) for x in (27.9+EXTRA,-30.9-EXTRA)])
 if USE_SIDE_SOCKET:
     latch_windows = []

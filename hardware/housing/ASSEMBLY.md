@@ -4,7 +4,7 @@ Choose the populated build in [the index](README.md) before making a hole. The 5
 
 ## Print and bench-fit
 
-Open the selected five-plate 3MF as a project in Bambu Studio. It targets an H3C with 0.4 mm nozzles and 0.20 mm layers. For another printer, import the millimetre STLs or select that printer and reslice. Keep the supplied orientations and four structural walls. Use structural PLA for support bases and **Bambu Support For PLA** for every support interface. The project assigns these to filament slots 1 and 3, respectively. Slot 2 is the clear PETG optic. Check these assignments when remapping to your AMS. The supported parts use two dense interface layers and a zero contact gap. The PETG optics print without supports. Inspect the snap reliefs, countersinks and USB opening in preview. Print the components at 100% scale.
+Open the selected five-plate 3MF as a project in Bambu Studio. It targets an H3C with 0.4 mm nozzles and 0.20 mm layers. For another printer, import the millimetre STLs or select that printer and reslice. Keep the supplied orientations. Use five walls for the reinforced 52 mm barrel and four for the other structural parts. Use structural PLA for support bases and **Bambu Support For PLA** for every support interface. The project assigns these to filament slots 1 and 3, respectively. Slot 2 is the clear PETG optic. Check these assignments when remapping to your AMS. The supported parts use two dense interface layers and a zero contact gap. The PETG optics print without supports. Inspect the snap reliefs, countersinks and USB opening in preview. Print the components at 100% scale.
 
 | Plate | Material and parts | First-article check |
 |---|---|---|
@@ -84,3 +84,5 @@ python3 cad/print_project.py closet-pir-2460-2410c
 ```
 
 Use configuration IDs from variants.json. The four print-kit owner IDs generate meshes and can be passed to print_project.py. The other IDs generate their corresponding populated CAD assemblies and use the shared print kit in the index. Bambu Studio and its H3C profiles are required to regenerate projects. Use the STL ZIP and the included orientations for other slicers.
+
+For the 52 mm barrel, follow the [tree removal and collar inspection steps](models/ld2450/build.md#reinforced-replacement-barrel).
