@@ -1,0 +1,10 @@
+{
+  "matter": {
+    "path": "ceilingsense-matter.bin",
+    "sha256": "2e3436b96bf460af2f0fa94c75c8e4e6633b3d167ebccd438016d96861cee607"
+  },
+  "bluetooth": {
+    "path": "ceilingsense-bluetooth.bin",
+    "sha256": "d23e7ad022f8345d5b7549374744b08a31725c1666a2efb01c4ecc825adfdbbb"
+  }
+}
