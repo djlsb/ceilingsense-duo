@@ -1,5 +1,10 @@
 # Assembly and fit test
 
+For the side-facing USB-C mount and screw-driven drywall wings, open the [side USB assembly guide](models/side-usb/README.md). It includes the current complete kits, replacement barrels and bench tests. The 52 mm hallway kit uses the existing component disk and M3 hardware.
+
+## Roof-USB assembly instructions
+
+
 Choose the populated build in [the index](README.md) before making a hole. The 52 mm R7-derived carrier fits the standard LD2450/LD2410C pair. The LD2460 measures 49.50 × 32.00 mm in Hi-Link’s drawing, giving a 58.94 mm board diagonal before clips, plugs or a second sensor. It uses the 88 mm chassis. Closet PIR configurations without an LD2460 share the 76 mm chassis. The larger layouts require the corresponding cutout. All dimensions are millimetres.
 
 ## Print and bench-fit

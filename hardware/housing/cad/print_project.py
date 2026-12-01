@@ -15,7 +15,11 @@ parser.add_argument('--face-pair', action='store_true', help='52 mm replacement 
 parser.add_argument('--barrel', action='store_true', help='52 mm reinforced replacement barrel only.')
 parser.add_argument('--xiao-fit',action='store_true',help='Actual 52 mm USB wall and removable heel keeper.')
 parser.add_argument('--wings', action='store_true', help='Matched pair of common swing wings, nut mouths up.')
+parser.add_argument('--side-usb',action='store_true',help='Print the side USB mount and cam-driven wings, with a separate bench-test plate.')
+parser.add_argument('--full',action='store_true',help='Include the component disk, optics and remaining parts with --side-usb.')
 args=parser.parse_args()
+if args.full and not args.side_usb:parser.error('Use --full with --side-usb.')
+if args.side_usb and any((args.wings,args.xiao_fit,args.barrel,args.face_pair,args.mount_test,args.connector_coupon)):parser.error('Choose only --side-usb.')
 if args.wings and (args.kit!='ld2450' or args.barrel or args.face_pair or args.mount_test or args.connector_coupon or args.xiao_fit):
     parser.error('Use ld2450 --wings for the common pair.')
 if args.xiao_fit and (args.kit!='ld2450' or args.barrel or args.face_pair or args.mount_test or args.connector_coupon):
@@ -30,6 +34,10 @@ if args.connector_coupon and kit!='ld2450':
     parser.error('The plug-fit test plate belongs to the 52 mm LD2450 kit.')
 root=Path(__file__).resolve().parent.parent/'models'/kit
 project_name=kit+('-wings.3mf' if args.wings else '-xiao-fit.3mf' if args.xiao_fit else '-barrel.3mf' if args.barrel else '-connector-fit.3mf' if args.connector_coupon else '-mount-test.3mf' if args.mount_test else '-face-pair.3mf' if args.face_pair else '.3mf') 
+original_root=root
+if args.side_usb:
+    root=root.parent/'side-usb'/kit
+    project_name='Full-kit.3mf' if args.full else 'Side-USB-and-cams.3mf'
 scratch=TemporaryDirectory(prefix='hallway-project-')
 temp=Path(scratch.name)
 app=Path('/Applications/BambuStudio.app/Contents')
@@ -61,7 +69,7 @@ pr.update(wall_loops='4',brim_type='no_brim',curr_bed_type='Textured PEI Plate',
           support_interface_top_layers='2',support_interface_bottom_layers='2',
           support_top_z_distance='0',support_bottom_z_distance='0',
           support_interface_spacing='0',support_bottom_interface_spacing='0')
-if kit=='ld2450':
+if kit=='ld2450' or args.side_usb:
     pr.update(flush_into_support='0', support_object_xy_distance='0.48',
               tree_support_tip_diameter='0.8',tree_support_wall_count='1',
               tree_support_branch_distance='6',independent_support_layer_height='0')
@@ -70,16 +78,23 @@ materials=[('Generic PLA @BBL H3C','#ECEBE6'),('Generic PETG @BBL H3C','#C6E6E9'
            ('Bambu Support For PLA @BBL H3C','#B4C3A4')]
 fils=[dump(temp/('fil'+str(i)+'.json'),dict(profile('filament',name),filament_colour=[color]))
       for i,(name,color) in enumerate(materials)]
+if args.full:
+    with zipfile.ZipFile(original_root/(kit+'-stl.zip')) as meshes:
+        for member in meshes.namelist():
+            if Path(member).name!=member or not member.endswith('.stl'):raise ValueError(member)
+            meshes.extract(member,temp/'original')
 def obj(name,slot=1,support=False):
-    d=dict(path=str(root/'STL'/(name+'.stl')),count=1,filaments=[slot])
+    path=root/'STL'/(name+'.stl')
+    if args.full and not path.exists():path=temp/'original'/(name+'.stl')
+    d=dict(path=str(path),count=1,filaments=[slot])
     if support:
         d['print_params']={'enable_support':'1','support_type':'normal(auto)',
                            'support_on_build_plate_only':'1' if name=='Lux_saddle' else '0'}
-        if kit=='ld2450':
+        if kit=='ld2450' or args.side_usb:
             d['print_params'].update(support_type='tree(auto)',support_style='tree_slim')
-            if name=='Sleeve':
+            if name in ('Sleeve','Side_USB_barrel','Cam_test','USB_test'):
                 d['print_params'].update(wall_loops='5')
-    if name=='Swing_clamp_x2':
+    if name in ('Swing_clamp_x2','Cam_wing'):
         # The tapered free end has a shallow external underside. Bed-only trees
         # can reach it from below while the blind nut pocket opens at the top.
         d['print_params']={'enable_support':'1','support_type':'tree(auto)',
@@ -123,6 +138,15 @@ if args.wings:
     pair=obj('Swing_clamp_x2')
     pair['count']=2
     plates=[plate('Two drywall wings - nut mouths up',[pair])]
+if args.side_usb:
+    pair=obj('Cam_wing')
+    pair['count']=2
+    if args.full:
+        plates[3]=plate('04 - Side USB barrel and cam hardware',[obj('Side_USB_barrel',support=True),pair,obj('Air_pod_lid')])
+        plates[4]['objects']=[o for o in plates[4]['objects'] if Path(o['path']).stem not in ('XIAO_wall_coupon','Swing_wall_coupon','XIAO_heel_keeper')]
+        plates[4]['objects']+=[obj('Cam_test',support=True),obj('USB_test',support=True),obj('Cam_wing')]
+    else:plates=[plate('1 - Bench test with one M3 screw and XIAO',[obj('Cam_test',support=True),obj('Cam_wing'),obj('USB_test',support=True)]),
+            plate('2 - Side USB barrel and two driven wings',[obj('Side_USB_barrel',support=True),pair])]
 job=dump(temp/'assembly.json',dict(plates=plates))
 args=[str(app/'MacOS/BambuStudio'),'--debug','2','--load-settings',';'.join((machine,process)),'--load-filaments',';'.join(fils),'--load-assemble-list',job,'--outputdir',str(temp),'--export-3mf',project_name]
 subprocess.run(args,check=True)

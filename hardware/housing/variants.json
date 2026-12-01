@@ -412,7 +412,14 @@
           "time": "1h 46m 7s",
           "model_g": 15.81
         }
-      ]
+      ],
+      "side_usb": {
+        "print_project": "models/side-usb/ld2450/Full-kit.3mf",
+        "replacement_and_bench": "models/side-usb/ld2450/Side-USB-and-cams.3mf",
+        "stl_archive": "models/side-usb/ld2450/Full-kit-STLs.zip",
+        "assembled_cad": "models/side-usb/ld2450/Side-USB-assembly.FCStd",
+        "checks": "models/side-usb/ld2450/checks.json"
+      }
     },
     "ld2460": {
       "cutout_mm": 88,
@@ -444,7 +451,14 @@
           "time": "1h 7m 43s",
           "model_g": 11.07
         }
-      ]
+      ],
+      "side_usb": {
+        "print_project": "models/side-usb/ld2460/Full-kit.3mf",
+        "replacement_and_bench": "models/side-usb/ld2460/Side-USB-and-cams.3mf",
+        "stl_archive": "models/side-usb/ld2460/Full-kit-STLs.zip",
+        "assembled_cad": "models/side-usb/ld2460/Side-USB-assembly.FCStd",
+        "checks": "models/side-usb/ld2460/checks.json"
+      }
     },
     "closet-pir-2450-2410c": {
       "cutout_mm": 76,
@@ -476,7 +490,14 @@
           "time": "1h 5m 28s",
           "model_g": 10.23
         }
-      ]
+      ],
+      "side_usb": {
+        "print_project": "models/side-usb/closet-pir-2450-2410c/Full-kit.3mf",
+        "replacement_and_bench": "models/side-usb/closet-pir-2450-2410c/Side-USB-and-cams.3mf",
+        "stl_archive": "models/side-usb/closet-pir-2450-2410c/Full-kit-STLs.zip",
+        "assembled_cad": "models/side-usb/closet-pir-2450-2410c/Side-USB-assembly.FCStd",
+        "checks": "models/side-usb/closet-pir-2450-2410c/checks.json"
+      }
     },
     "closet-pir-2460-2410c": {
       "cutout_mm": 88,
@@ -508,7 +529,14 @@
           "time": "1h 12m 41s",
           "model_g": 11.93
         }
-      ]
+      ],
+      "side_usb": {
+        "print_project": "models/side-usb/closet-pir-2460-2410c/Full-kit.3mf",
+        "replacement_and_bench": "models/side-usb/closet-pir-2460-2410c/Side-USB-and-cams.3mf",
+        "stl_archive": "models/side-usb/closet-pir-2460-2410c/Full-kit-STLs.zip",
+        "assembled_cad": "models/side-usb/closet-pir-2460-2410c/Side-USB-assembly.FCStd",
+        "checks": "models/side-usb/closet-pir-2460-2410c/checks.json"
+      }
     }
   },
   "validation": "validation.json",
@@ -517,5 +545,16 @@
   "support_interface_filament": "Bambu Support For PLA",
   "hardware_guide": "HARDWARE.md",
   "common_wing_project": "models/ld2450/ld2450-wings.3mf",
-  "common_wing_print_orientation": "Rectangular nut opening up and screw bore horizontal."
+  "common_wing_print_orientation": "Rectangular nut opening up and screw bore horizontal.",
+  "side_usb": {
+    "guide": "models/side-usb/README.md",
+    "status": "CAD checked and sliced. First physical trial pending.",
+    "rear_depth_housing_mm": 57.9,
+    "modeled_straight_plug_projection_beyond_barrel_side_mm": 21.5,
+    "drywall_range_mm": [
+      12,
+      32
+    ],
+    "fit_projects": "Use print_kits[variant.kit].side_usb"
+  }
 }

@@ -1,5 +1,10 @@
 # Hardware for one CeilingSense Duo
 
+The [side USB barrel](models/side-usb/README.md) uses the M3 fasteners listed below and two integral XIAO clips. Print two matching cam wings per barrel.
+
+## Roof-USB housing hardware
+
+
 This list applies to mechanical revision 4 with the integral roof, wall-mounted XIAO and guided drywall wings. Select the sensor combination before ordering boards. Counts below are for one complete unit. The fit-test parts reuse the same fasteners.
 
 ## Fasteners

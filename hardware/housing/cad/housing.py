@@ -569,6 +569,8 @@ else:
         mount_roots.append(box(x,board_y+XIAO_T+.12,HEEL-.15,.5,inner_flat-board_y-XIAO_T-.02,.8))
         mount_roots.append(box(-4.98 if x<0 else 4.60,board_y+XIAO_T+.12,PCB_NOSE-.6,.38,inner_flat-board_y-XIAO_T-.02,.6))
     mount=combine([roof,*mount_roots,*wall_springs])
+shell_before_controller=sleeve
+
 sleeve=combine([sleeve,clamp_coords(mount)])
 # Gerber Edge.Cuts: 17.78 x 20.955 mm, 1.905 mm corner radii, Seeed v1.0.
 pcb=box(-XIAO_W/2,board_y,HEEL,XIAO_W,XIAO_T,XIAO_L)

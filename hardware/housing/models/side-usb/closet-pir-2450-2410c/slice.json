@@ -1,0 +1,26 @@
+[
+  {
+    "plate": 1,
+    "estimated_time": "1h 30m 17s",
+    "wing_count": 1,
+    "support_base_slots": [
+      1
+    ],
+    "support_interface_slots": [
+      3
+    ],
+    "wing_pocket_and_bore_support_samples": 0
+  },
+  {
+    "plate": 2,
+    "estimated_time": "3h 27m 51s",
+    "wing_count": 2,
+    "support_base_slots": [
+      1
+    ],
+    "support_interface_slots": [
+      3
+    ],
+    "wing_pocket_and_bore_support_samples": 0
+  }
+]

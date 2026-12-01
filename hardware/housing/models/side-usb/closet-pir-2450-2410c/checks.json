@@ -1,0 +1,16 @@
+{
+  "variant": "closet-pir-2450-2410c",
+  "turn_deg": 68.0,
+  "cam_drop_mm": 3.8,
+  "nominal_deployment_screw_turns": 7.79,
+  "run_endpoint_above_32mm_drywall_mm": 0.72,
+  "average_wing_area_beyond_cutout_mm2": 43.01,
+  "stepped_cam_check_interval_deg": 2,
+  "straight_travel_check_interval_mm": 0.5,
+  "drywall_range_mm": [
+    12,
+    32
+  ],
+  "board_fit": "nominal component, headers and USB overmold clearance; tipped insertion and six direction PCB retention checked",
+  "physical_test": "pending"
+}

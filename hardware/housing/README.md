@@ -1,5 +1,10 @@
 # DJLsb CeilingSense Duo housing
 
+For the side-facing USB-C mount and screw-driven drywall wings, open the [side USB assembly guide](models/side-usb/README.md). It includes the current complete kits, replacement barrels and bench tests. The 52 mm hallway kit uses the existing component disk and M3 hardware.
+
+## Earlier roof-USB housing
+
+
 The integral-roof barrel uses two captive swing clamps and a wall-mounted XIAO. Start with the [52 mm clamp and XIAO test plate](models/ld2450/ld2450-mount-test.3mf) and the [illustrated installation sequence](ASSEMBLY.md#clamp-install-and-service).
 
 For a replacement 52 mm barrel, use the [reinforced barrel and keeper project](models/ld2450/ld2450-barrel.3mf).

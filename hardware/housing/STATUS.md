@@ -1,5 +1,10 @@
 # Mechanical release status
 
+The earlier wings failed to deploy in a bench print. The [side USB barrel and driven cam wings](models/side-usb/README.md) are ready for the revised physical test. Four replacement and four complete projects sliced across 28 plates. Clip cycling, loaded clamp force, retraction and the actual cable through drywall await a trial.
+
+## Earlier releases
+
+
 The 2026-11-30 mechanical package is ready for first-article printing. [Variant index](variants.json) · [Assembly and coupon guide](ASSEMBLY.md) · [Validation results](validation.json)
 
 - Eight FreeCAD assemblies were reopened and checked against the fitted hardware selections. The two standard radar pairs use a closed face. The six Closet PIR builds use the exact Adafruit #4871 and its attached Fresnel dome.

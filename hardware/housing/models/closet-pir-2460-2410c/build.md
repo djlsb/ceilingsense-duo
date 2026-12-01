@@ -1,5 +1,10 @@
 # Closet PIR + LD2460 + LD2410C
 
+**Side USB-C and cam wings.** The roof is 57.9 mm behind the finished ceiling. Allow room beside the barrel for the cable. [Current print kit](../side-usb/closet-pir-2460-2410c/Full-kit.3mf) · [Replacement barrel and bench test](../side-usb/closet-pir-2460-2410c/Side-USB-and-cams.3mf) · [STL set](../side-usb/closet-pir-2460-2410c/Full-kit-STLs.zip) · [Mounting guide](../side-usb/README.md)
+
+## Earlier roof-USB housing
+
+
 ![CAD assembly views](assembly.png)
 
 **88 mm round cutout.** Trim Ø98.8 mm. Sleeve Ø87.1 mm. Modeled 12–32 mm drywall clamp range. Reserve 57.9 mm from the finished ceiling to the integral roof, or 81.2 mm to the back of the modeled USB plug, plus cable bend space. The trim is 3.1 mm proud. The provisional factory dome projects a further 4.73 mm.
