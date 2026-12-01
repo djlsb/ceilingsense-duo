@@ -222,15 +222,15 @@ def prism_xz(points,width):
     pts=[V(x,-width/2,z) for x,z in points]
     return Part.Face(Part.makePolygon(pts+[pts[0]])).extrude(V(0,width,0))
 
-def edge_clip(root,seat,width=HOOK_WIDTH):
+def edge_clip(root,seat,width=HOOK_WIDTH,edge_gap=HOOK_GAP):
     throat=seat+PCB_T+.24
-    back=HOOK_GAP+HOOK_THICK
-    # Rounded transition spreads bending into a wider footprint; the overhang
-    # on the retaining shoulder is limited to 0.62 mm.
-    return prism_xz([(HOOK_GAP,root),(back+.53,root),(back+.39,root+.28),
+    back=edge_gap+HOOK_THICK
+    # Rounded transition spreads bending into a wider footprint; the shoulder
+    # extends by edge_gap plus the retaining bite.
+    return prism_xz([(edge_gap,root),(back+.53,root),(back+.39,root+.28),
                      (back+.13,root+.67),(back+.03,root+.94),(back,root+1.2),
-                     (back,throat+1.35),(HOOK_GAP,throat+1.35),
-                     (-HOOK_BITE,throat+.43),(-HOOK_BITE,throat),(HOOK_GAP,throat)],width)
+                     (back,throat+1.35),(edge_gap,throat+1.35),
+                     (-HOOK_BITE,throat+.43),(-HOOK_BITE,throat),(edge_gap,throat)],width)
 
 def place_edge(shape,x,y,angle):
     return translate(rotate(shape,angle),x,y)

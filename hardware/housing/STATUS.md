@@ -1,5 +1,7 @@
 # Mechanical release status
 
+The [soldered XIAO mount](models/side-usb/README.md) uses two heel-corner hooks and a third hook on the unused D9 edge. The four current side-USB kits include this mount. Each has a standalone fit coupon for checking the populated board and cable before printing the barrel. Physical fit and clip life await a bench trial.
+
 The earlier wings failed to deploy in a bench print. The [side USB barrel and driven cam wings](models/side-usb/README.md) are ready for the revised physical test. Four replacement and four complete projects sliced across 28 plates. Clip cycling, loaded clamp force, retraction and the actual cable through drywall await a trial.
 
 ## Earlier releases

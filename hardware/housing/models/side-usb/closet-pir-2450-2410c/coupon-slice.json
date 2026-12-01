@@ -1,0 +1,14 @@
+[
+  {
+    "plate": 1,
+    "estimated_time": "25m 38s",
+    "wing_count": 0,
+    "support_base_slots": [
+      1
+    ],
+    "support_interface_slots": [
+      3
+    ],
+    "wing_pocket_and_bore_support_samples": null
+  }
+]

@@ -17,7 +17,10 @@ parser.add_argument('--xiao-fit',action='store_true',help='Actual 52 mm USB wall
 parser.add_argument('--wings', action='store_true', help='Matched pair of common swing wings, nut mouths up.')
 parser.add_argument('--side-usb',action='store_true',help='Print the side USB mount and cam-driven wings, with a separate bench-test plate.')
 parser.add_argument('--full',action='store_true',help='Include the component disk, optics and remaining parts with --side-usb.')
+parser.add_argument('--terminal-fit',action='store_true',help='Print only the soldered XIAO fit coupon for the selected side USB barrel.')
 args=parser.parse_args()
+if args.terminal_fit and (not args.side_usb or args.full):
+    parser.error('Use --terminal-fit with --side-usb for a single coupon.')
 if args.full and not args.side_usb:parser.error('Use --full with --side-usb.')
 if args.side_usb and any((args.wings,args.xiao_fit,args.barrel,args.face_pair,args.mount_test,args.connector_coupon)):parser.error('Choose only --side-usb.')
 if args.wings and (args.kit!='ld2450' or args.barrel or args.face_pair or args.mount_test or args.connector_coupon or args.xiao_fit):
@@ -147,6 +150,9 @@ if args.side_usb:
         plates[4]['objects']+=[obj('Cam_test',support=True),obj('USB_test',support=True),obj('Cam_wing')]
     else:plates=[plate('1 - Bench test with one M3 screw and XIAO',[obj('Cam_test',support=True),obj('Cam_wing'),obj('USB_test',support=True)]),
             plate('2 - Side USB barrel and two driven wings',[obj('Side_USB_barrel',support=True),pair])]
+if args.terminal_fit:
+    project_name='XIAO-terminal-fit.3mf'
+    plates=[plate('Side USB - soldered XIAO fit',[obj('USB_test',support=True)])]
 job=dump(temp/'assembly.json',dict(plates=plates))
 args=[str(app/'MacOS/BambuStudio'),'--debug','2','--load-settings',';'.join((machine,process)),'--load-filaments',';'.join(fils),'--load-assemble-list',job,'--outputdir',str(temp),'--export-3mf',project_name]
 subprocess.run(args,check=True)

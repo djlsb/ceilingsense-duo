@@ -11,6 +11,6 @@
     12,
     32
   ],
-  "board_fit": "nominal component, headers and USB overmold clearance; tipped insertion and six direction PCB retention checked",
+  "board_fit": "nominal component, individual solder leads and USB overmold clearance; tipped insertion and six direction PCB retention checked",
   "physical_test": "pending"
 }

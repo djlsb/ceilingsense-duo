@@ -560,8 +560,58 @@
           12,
           32
         ],
-        "board_fit": "nominal component, headers and USB overmold clearance; tipped insertion and six direction PCB retention checked",
-        "physical_test": "pending"
+        "board_fit": "nominal component, individual solder leads and USB overmold clearance; tipped insertion and six direction PCB retention checked",
+        "physical_test": "pending",
+        "terminal_fit": {
+          "variant": "ld2450",
+          "board": "Seeed Studio XIAO ESP32C6 PCB v1.0",
+          "occupied_pads_checked": [
+            "3V3",
+            "5V",
+            "D0",
+            "D1",
+            "D2",
+            "D3",
+            "D4",
+            "D5",
+            "D6",
+            "D7",
+            "GND"
+          ],
+          "available_pads": [
+            "D10",
+            "D8",
+            "D9"
+          ],
+          "component_courtyards_checked": 71,
+          "rock_angle_deg": 6,
+          "nose_entry_travel_mm": 0.75,
+          "minimum_sampled_distances_mm": {
+            "solder_approach_fixed": 0.574,
+            "solder_approach_hooks": 0.224,
+            "solder_slide_fixed": 0.572,
+            "solder_slide_hooks": 0.363,
+            "solder_seat_fixed": 0.447,
+            "solder_seat_hooks": 1.109,
+            "solder_seated_to_mount": 0.521,
+            "components_approach_fixed": 0.478,
+            "components_approach_hooks": 0.726,
+            "components_slide_fixed": 0.478,
+            "components_slide_hooks": 0.726,
+            "components_seat_fixed": 0.478,
+            "components_seat_hooks": 0.726,
+            "components_seated_to_mount": 0.478
+          },
+          "approach_travel_mm": 14,
+          "approach_sample_step_mm": 0.1,
+          "angle_sample_step_deg": 0.25,
+          "assumed_hook_displacement_mm": [
+            1.25,
+            1.25,
+            0.8
+          ],
+          "physical_fit": "pending soldered board and cable trial"
+        }
       },
       "ld2460": {
         "variant": "ld2460",
@@ -576,8 +626,58 @@
           12,
           32
         ],
-        "board_fit": "nominal component, headers and USB overmold clearance; tipped insertion and six direction PCB retention checked",
-        "physical_test": "pending"
+        "board_fit": "nominal component, individual solder leads and USB overmold clearance; tipped insertion and six direction PCB retention checked",
+        "physical_test": "pending",
+        "terminal_fit": {
+          "variant": "ld2460",
+          "board": "Seeed Studio XIAO ESP32C6 PCB v1.0",
+          "occupied_pads_checked": [
+            "3V3",
+            "5V",
+            "D0",
+            "D1",
+            "D2",
+            "D3",
+            "D4",
+            "D5",
+            "D6",
+            "D7",
+            "GND"
+          ],
+          "available_pads": [
+            "D10",
+            "D8",
+            "D9"
+          ],
+          "component_courtyards_checked": 71,
+          "rock_angle_deg": 6,
+          "nose_entry_travel_mm": 0.75,
+          "minimum_sampled_distances_mm": {
+            "solder_approach_fixed": 0.574,
+            "solder_approach_hooks": 0.224,
+            "solder_slide_fixed": 0.572,
+            "solder_slide_hooks": 0.363,
+            "solder_seat_fixed": 0.447,
+            "solder_seat_hooks": 1.109,
+            "solder_seated_to_mount": 0.521,
+            "components_approach_fixed": 0.478,
+            "components_approach_hooks": 0.726,
+            "components_slide_fixed": 0.478,
+            "components_slide_hooks": 0.726,
+            "components_seat_fixed": 0.478,
+            "components_seat_hooks": 0.726,
+            "components_seated_to_mount": 0.478
+          },
+          "approach_travel_mm": 14,
+          "approach_sample_step_mm": 0.1,
+          "angle_sample_step_deg": 0.25,
+          "assumed_hook_displacement_mm": [
+            1.25,
+            1.25,
+            0.8
+          ],
+          "physical_fit": "pending soldered board and cable trial"
+        }
       },
       "closet-pir-2450-2410c": {
         "variant": "closet-pir-2450-2410c",
@@ -592,8 +692,58 @@
           12,
           32
         ],
-        "board_fit": "nominal component, headers and USB overmold clearance; tipped insertion and six direction PCB retention checked",
-        "physical_test": "pending"
+        "board_fit": "nominal component, individual solder leads and USB overmold clearance; tipped insertion and six direction PCB retention checked",
+        "physical_test": "pending",
+        "terminal_fit": {
+          "variant": "closet-pir-2450-2410c",
+          "board": "Seeed Studio XIAO ESP32C6 PCB v1.0",
+          "occupied_pads_checked": [
+            "3V3",
+            "5V",
+            "D0",
+            "D1",
+            "D2",
+            "D3",
+            "D4",
+            "D5",
+            "D6",
+            "D7",
+            "GND"
+          ],
+          "available_pads": [
+            "D10",
+            "D8",
+            "D9"
+          ],
+          "component_courtyards_checked": 71,
+          "rock_angle_deg": 6,
+          "nose_entry_travel_mm": 0.75,
+          "minimum_sampled_distances_mm": {
+            "solder_approach_fixed": 0.574,
+            "solder_approach_hooks": 0.224,
+            "solder_slide_fixed": 0.572,
+            "solder_slide_hooks": 0.363,
+            "solder_seat_fixed": 0.447,
+            "solder_seat_hooks": 1.109,
+            "solder_seated_to_mount": 0.521,
+            "components_approach_fixed": 0.478,
+            "components_approach_hooks": 0.726,
+            "components_slide_fixed": 0.478,
+            "components_slide_hooks": 0.726,
+            "components_seat_fixed": 0.478,
+            "components_seat_hooks": 0.726,
+            "components_seated_to_mount": 0.478
+          },
+          "approach_travel_mm": 14,
+          "approach_sample_step_mm": 0.1,
+          "angle_sample_step_deg": 0.25,
+          "assumed_hook_displacement_mm": [
+            1.25,
+            1.25,
+            0.8
+          ],
+          "physical_fit": "pending soldered board and cable trial"
+        }
       },
       "closet-pir-2460-2410c": {
         "variant": "closet-pir-2460-2410c",
@@ -608,11 +758,61 @@
           12,
           32
         ],
-        "board_fit": "nominal component, headers and USB overmold clearance; tipped insertion and six direction PCB retention checked",
-        "physical_test": "pending"
+        "board_fit": "nominal component, individual solder leads and USB overmold clearance; tipped insertion and six direction PCB retention checked",
+        "physical_test": "pending",
+        "terminal_fit": {
+          "variant": "closet-pir-2460-2410c",
+          "board": "Seeed Studio XIAO ESP32C6 PCB v1.0",
+          "occupied_pads_checked": [
+            "3V3",
+            "5V",
+            "D0",
+            "D1",
+            "D2",
+            "D3",
+            "D4",
+            "D5",
+            "D6",
+            "D7",
+            "GND"
+          ],
+          "available_pads": [
+            "D10",
+            "D8",
+            "D9"
+          ],
+          "component_courtyards_checked": 71,
+          "rock_angle_deg": 6,
+          "nose_entry_travel_mm": 0.75,
+          "minimum_sampled_distances_mm": {
+            "solder_approach_fixed": 0.574,
+            "solder_approach_hooks": 0.224,
+            "solder_slide_fixed": 0.572,
+            "solder_slide_hooks": 0.363,
+            "solder_seat_fixed": 0.447,
+            "solder_seat_hooks": 1.109,
+            "solder_seated_to_mount": 0.521,
+            "components_approach_fixed": 0.478,
+            "components_approach_hooks": 0.726,
+            "components_slide_fixed": 0.478,
+            "components_slide_hooks": 0.726,
+            "components_seat_fixed": 0.478,
+            "components_seat_hooks": 0.726,
+            "components_seated_to_mount": 0.478
+          },
+          "approach_travel_mm": 14,
+          "approach_sample_step_mm": 0.1,
+          "angle_sample_step_deg": 0.25,
+          "assumed_hook_displacement_mm": [
+            1.25,
+            1.25,
+            0.8
+          ],
+          "physical_fit": "pending soldered board and cable trial"
+        }
       }
     },
-    "plates_sliced": 28,
+    "plates_sliced": 32,
     "support_interface_slot": 3,
     "filament": "Bambu Support For PLA",
     "physical_test": "pending"

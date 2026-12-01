@@ -1,6 +1,6 @@
 # DJLsb CeilingSense Duo housing
 
-For the side-facing USB-C mount and screw-driven drywall wings, open the [side USB assembly guide](models/side-usb/README.md). It includes the current complete kits, replacement barrels and bench tests. The 52 mm hallway kit uses the existing component disk and M3 hardware.
+For the side-facing USB-C mount and screw-driven drywall wings, open the [side USB assembly guide](models/side-usb/README.md). It includes the current complete kits, replacement barrels and bench tests. For the 52 mm hallway kit, try the [soldered XIAO fit coupon](models/side-usb/ld2450/XIAO-terminal-fit.3mf) with your board and USB cable before printing the barrel. The matching component disk and M3 hardware fit this revision.
 
 ## Earlier roof-USB housing
 

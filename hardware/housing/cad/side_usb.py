@@ -60,7 +60,7 @@ for side in (0,180):
 # Board axes: PCB length along X, width along Y, component side toward +Z.
 # The shell is printed roof-down. Short-edge hooks flex away from its heel.
 R=25.1+EXTRA
-nose_x=R-NOSE-1.50
+nose_x=R-NOSE-2.05
 heel_x=nose_x-XIAO_L
 back_z=50.60
 board_top=back_z+XIAO_T
@@ -69,31 +69,62 @@ roof_new=profile(R,18.65+EXTRA,roof_inner,2.2)
 # Proper cyclic permutation (x,y,z) -> (z,x,y).
 def mapped(shape):
     return translate(shape.rotated(V(),V(1,1,1),120),nose_x-PCB_NOSE,0,back_z-board_y)
-board={k:mapped(rotate(s,-CLAMP_ANGLE)) for k,s in env.items() if k.startswith(('XIAO_','External_'))}
+board={k:mapped(rotate(s,-CLAMP_ANGLE)) for k,s in env.items() if k.startswith(('XIAO_','External_')) and not k.startswith('XIAO_wire_row_')}
+# With USB along +X and the components on +Z, KiCad board Y runs toward -Y.
+for name in ('XIAO_Ceramic_antenna','XIAO_UFL','XIAO_Boot','XIAO_Reset'):
+    board[name]=board[name].mirror(V(),V(0,1,0))
+# U2 of Seeed's v1.0 PCB has two rows of through pads and edge castellations.
+# Keep the maximum build's joints clear on every shell, even with optional boards omitted.
+pad_columns=(('D0','D1','D2','D3','D4','D5','D6'),('5V','GND','3V3','D10','D9','D8','D7'))
+reserve_names={'D8','D9','D10'}
+terminal_z_min=back_z-9.0
+terminal_z_max=board_top+1.50
+terminals={}
+pad_centers={}
+for side_index,names in enumerate(pad_columns):
+    row_sign=1 if side_index==0 else -1
+    for index,name in enumerate(names):
+        x=heel_x+(108.3977-97.9837)+(3-index)*2.54
+        pad_centers[name]=(x,row_sign*7.62)
+        if name in reserve_names:continue
+        y=6.34 if row_sign==1 else -10.39
+        terminals[name]=box(x-1.2,y,terminal_z_min,2.4,4.05,terminal_z_max-terminal_z_min)
+board.update({'XIAO_joint_'+n:shape for n,shape in terminals.items()})
 shell=shell.fuse(roof_new)
 # Allow board nose corners and the switch bodies to reach the circular wall.
 shell=shell.cut(box(nose_x-2.0,-9.24,back_z-.35,2.30,18.48,3.8))
 shell=shell.cut(box(nose_x-1.0,-6.85,board_top+SHELL_H/2-4.35,8.0,13.70,8.7))
 seat=roof_inner-back_z-XIAO_T
 hook_w=HOOK_WIDTH
-hook_local=edge_clip(-.14,seat,hook_w)
+hook_local=edge_clip(-.14,seat,hook_w,edge_gap=.58)
 # Turn the carrier hook upside down at the roof. Its hook toe faces the board.
 hook=translate(rotate(hook_local,180,V(0,1,0)),heel_x,0,roof_inner)
-hooks=[translate(hook,y=y) for y in (-3.45,3.45)]
+# Grip both rounded heel corners outboard of the RF parts. A third full-width
+# snap bears on the D9 edge, centered in the three unused terminals.
+heel_centres=(-8.85,8.85)
+hooks=[translate(hook,y=y) for y in heel_centres]
+mid_x=pad_centers['D9'][0]
+side_hook=translate(rotate(translate(hook,x=-heel_x),90),mid_x,-XIAO_W/2,0)
+hooks.append(side_hook)
+hook_travel=[V(-1.25,0,0),V(-1.25,0,0),V(0,-.80,0)]
+entry_offset=.75
+entry_tilt=6
 mountbits=list(hooks)
 for sign in (-1,1):
-    y=sign*(XIAO_W/2+.25)
-    # Side fences flank the laminate. Ledges touch only the component-free edge.
-    start=y if sign>0 else y-1.65
-    mountbits.append(box(heel_x+4.0,start,back_z+.16,10.0,1.65,roof_inner-back_z+.10))
-    pad_y=XIAO_W/2-.72 if sign>0 else -XIAO_W/2-1.25
-    for x in (heel_x+3.5,nose_x-7.8):
-        mountbits.append(box(x,pad_y,board_top+.10,2.5,1.97,roof_inner-board_top+.15))
+    # Heel supports lie beyond the last solder pads, alongside the antenna and u.FL.
+    y=6.50 if sign>0 else -8.10
+    mountbits.append(box(heel_x-.45,y,board_top+.12,1.42,1.60,roof_inner-board_top+.12))
+    # Widely rooted nose ledges support the bare strip outboard of the switches.
+    y=8.36 if sign>0 else -10.20
+    mountbits.append(box(nose_x-1.20,y,board_top+.12,.96,1.84,roof_inner-board_top+.12))
+    # Short corner fences take the sideways load beyond the first terminal pair.
+    y=8.98 if sign>0 else -10.63
+    mountbits.append(box(nose_x-1.17,y,back_z+.16,.94,1.65,roof_inner-back_z+.10))
     # A rigid bridge traps the unpopulated underside strip at each nose corner.
     yy=sign*7.30-.55
     mountbits.append(box(nose_x-.65,yy,back_z-1.65,2.25,1.16,1.43))
-    mountbits.append(box(nose_x+.42,yy,back_z-1.65,1.32,1.16,roof_inner-back_z+1.8))
-    mountbits.append(box(nose_x+.16,yy,back_z-1.65,.42,1.16,2.95))
+    mountbits.append(box(nose_x+.68,yy,back_z-1.65,1.06,1.16,roof_inner-back_z+1.8))
+    mountbits.append(box(nose_x+.16,yy,back_z-1.65,.68,1.16,2.95))
 # Reserve the complete straight withdrawal path of the climate chamber lid.
 # Register its clearance to the original carrier axes so corner relief stays local.
 lid_box=cover.BoundBox
@@ -103,7 +134,7 @@ lid_clear=rotate(box(lid_box.XMin-.30,lid_box.YMin-.30,5.0,
 base_kept=local_shell.common(lid_clear)
 shell=combine([shell.cut(lid_clear),base_kept]) if base_kept.Volume>.001 else shell.cut(lid_clear)
 body=combine([shell,*mountbits])
-xiao_test=body.common(box(heel_x-3.2,-12,back_z-1.85,XIAO_L+6.2,24,USB_ROOF-back_z+2.0)).removeSplitter()
+xiao_test=body.common(box(heel_x-3.4,-12.6,back_z-1.85,XIAO_L+7.2,25.2,USB_ROOF-back_z+2.0)).removeSplitter()
 clamp_test=body.common(box(DOG_X-10.1,DOG_Y-10.1,HEAD_Z-1.20,23.6,13.65,USB_ROOF-HEAD_Z+1.22)).removeSplitter()
 
 def mesh_at_bed(name,shape):
@@ -134,7 +165,7 @@ def export_upgrade():
         points=[V(3.1754*math.cos(i*math.pi/3),3.1754*math.sin(i*math.pi/3),0) for i in range(6)]
         lock=Part.Face(Part.makePolygon(points+[points[0]])).extrude(V(0,0,4)).cut(cyl(0,0,-.1,1.5,4.2))
         feature('Distal_locknut_'+suffix,rotate(around(lock,0,BEARING_Z+2.90),side))
-    for k,s in board.items():feature(k,s,not k.startswith(('External_','XIAO_wire_row')))
+    for k,s in board.items():feature(k,s,not k.startswith(('External_','XIAO_wire_row','XIAO_joint_')))
     feature('Component_disk',rotate(face,-CLAMP_ANGLE),False)
     for k,s in [('Cam_coupon',clamp_test),('USB_coupon',xiao_test)]:feature(k,s,False)
     doc.recompute();doc.saveAs(str(OUTPUT/'Side-USB-assembly.FCStd'));A.closeDocument(doc.Name)

@@ -418,7 +418,9 @@
         "replacement_and_bench": "models/side-usb/ld2450/Side-USB-and-cams.3mf",
         "stl_archive": "models/side-usb/ld2450/Full-kit-STLs.zip",
         "assembled_cad": "models/side-usb/ld2450/Side-USB-assembly.FCStd",
-        "checks": "models/side-usb/ld2450/checks.json"
+        "checks": "models/side-usb/ld2450/checks.json",
+        "terminal_fit_coupon": "models/side-usb/ld2450/XIAO-terminal-fit.3mf",
+        "terminal_clearance_checks": "models/side-usb/ld2450/terminal-checks.json"
       }
     },
     "ld2460": {
@@ -457,7 +459,9 @@
         "replacement_and_bench": "models/side-usb/ld2460/Side-USB-and-cams.3mf",
         "stl_archive": "models/side-usb/ld2460/Full-kit-STLs.zip",
         "assembled_cad": "models/side-usb/ld2460/Side-USB-assembly.FCStd",
-        "checks": "models/side-usb/ld2460/checks.json"
+        "checks": "models/side-usb/ld2460/checks.json",
+        "terminal_fit_coupon": "models/side-usb/ld2460/XIAO-terminal-fit.3mf",
+        "terminal_clearance_checks": "models/side-usb/ld2460/terminal-checks.json"
       }
     },
     "closet-pir-2450-2410c": {
@@ -496,7 +500,9 @@
         "replacement_and_bench": "models/side-usb/closet-pir-2450-2410c/Side-USB-and-cams.3mf",
         "stl_archive": "models/side-usb/closet-pir-2450-2410c/Full-kit-STLs.zip",
         "assembled_cad": "models/side-usb/closet-pir-2450-2410c/Side-USB-assembly.FCStd",
-        "checks": "models/side-usb/closet-pir-2450-2410c/checks.json"
+        "checks": "models/side-usb/closet-pir-2450-2410c/checks.json",
+        "terminal_fit_coupon": "models/side-usb/closet-pir-2450-2410c/XIAO-terminal-fit.3mf",
+        "terminal_clearance_checks": "models/side-usb/closet-pir-2450-2410c/terminal-checks.json"
       }
     },
     "closet-pir-2460-2410c": {
@@ -535,7 +541,9 @@
         "replacement_and_bench": "models/side-usb/closet-pir-2460-2410c/Side-USB-and-cams.3mf",
         "stl_archive": "models/side-usb/closet-pir-2460-2410c/Full-kit-STLs.zip",
         "assembled_cad": "models/side-usb/closet-pir-2460-2410c/Side-USB-assembly.FCStd",
-        "checks": "models/side-usb/closet-pir-2460-2410c/checks.json"
+        "checks": "models/side-usb/closet-pir-2460-2410c/checks.json",
+        "terminal_fit_coupon": "models/side-usb/closet-pir-2460-2410c/XIAO-terminal-fit.3mf",
+        "terminal_clearance_checks": "models/side-usb/closet-pir-2460-2410c/terminal-checks.json"
       }
     }
   },
@@ -550,11 +558,12 @@
     "guide": "models/side-usb/README.md",
     "status": "CAD checked and sliced. First physical trial pending.",
     "rear_depth_housing_mm": 57.9,
-    "modeled_straight_plug_projection_beyond_barrel_side_mm": 21.5,
+    "modeled_straight_plug_projection_beyond_barrel_side_mm": 20.95,
     "drywall_range_mm": [
       12,
       32
     ],
-    "fit_projects": "Use print_kits[variant.kit].side_usb"
+    "fit_projects": "Use print_kits[variant.kit].side_usb",
+    "terminal_clearance_diagram": "models/side-usb/terminal-clearance.png"
   }
 }
